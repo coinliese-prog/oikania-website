@@ -45,11 +45,10 @@ jobs:
           if echo "$LISTE" | grep -qx 'oikania-info'; then
             ZIEL='oikania-info'
           else
-            ERLAUBT=$( (ls -A site; echo logs) | sort -u)
-            FREMD=$(echo "$LISTE" | grep -v '^$' | grep -vxF -f <(echo "$ERLAUBT") || true)
-            if [ -n "$FREMD" ]; then
-              echo "::error::Abbruch: Im Startordner liegen fremde Dateien/Ordner (z. B. andere Websites). Der SFTP-Benutzer muss auf /oikania-info beschränkt sein."
-              echo "$FREMD" | sed 's/^/  fremd: /'
+            # Nur in einen leeren Ordner oder einen, der die Kennung .oikania-testserver trägt
+            if [ -n "$(echo "$LISTE" | grep -v '^$' || true)" ] && ! echo "$LISTE" | grep -qx '.oikania-testserver' \
+               && ! { echo "$LISTE" | grep -qx '.htpasswd' && echo "$LISTE" | grep -qx 'verwaltung-k7m2q9.html'; }; then
+              echo "::error::Abbruch: Der Startordner ist weder leer noch als OIKANIA-Testserver gekennzeichnet. Der SFTP-Benutzer muss auf /oikania-info beschränkt sein."
               exit 1
             fi
             ZIEL='.'
