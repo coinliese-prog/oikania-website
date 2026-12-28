@@ -181,6 +181,8 @@ html body footer a { color: var(--on-stage) !important; }
 .gen-check{display:flex!important;grid-template-columns:none!important;gap:8px!important;align-items:center;font-weight:500!important}
 .gen-fuss{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
 .gen-fertig{text-align:center;display:grid;gap:12px;padding:10px 0}
+.gen-fertig[hidden],#genForm[hidden]{display:none}
+.gen-check input{width:auto!important;flex:none;margin:0}
 .gen-fertig .gen-gross{font-size:44px}
 .gen-fertig code{display:block;padding:12px;border-radius:12px;background:#f6f1e6;overflow-wrap:anywhere;font-size:14px}
 .gen-fertig .ek-aktionen{justify-content:center}
@@ -215,8 +217,10 @@ html body footer a { color: var(--on-stage) !important; }
 <label>Adresse deiner Seite *<input id="genSlug" type="text" maxlength="40" required></label></div>
 <span class="gen-adresse" id="genAdresseVoll"></span>
 <label>Deine persönliche Botschaft<textarea id="genBotschaft" rows="3" maxlength="600"></textarea></label>
-<div class="gen-zeile"><label>Telefon / WhatsApp<input id="genTelefon" type="tel" maxlength="40"></label>
+<div class="gen-zeile"><label>Telefon<input id="genTelefon" type="tel" maxlength="40"></label>
 <label>E-Mail<input id="genEmail" type="email" maxlength="120"></label></div>
+<div class="gen-zeile"><label><span>WhatsApp <small class="gen-adresse">(nur wenn andere Nummer als Telefon)</small></span><input id="genWhatsappNr" type="tel" maxlength="40" placeholder="leer = Telefonnummer"></label>
+<label>Telegram<input id="genTelegram" type="text" maxlength="80" placeholder="@name oder t.me-Link"></label></div>
 <label class="gen-check"><input id="genFoto" type="checkbox" checked> Mein Profilbild auf der Seite zeigen</label></div>
 <div class="gen-fuss"><button class="gen-link-btn" type="button" id="genLoeschen" hidden>Landingpage entfernen</button><span></span>
 <button class="btn primary" type="submit" id="genErzeugen">Landingpage erzeugen</button></div>
@@ -229,6 +233,6 @@ html body footer a { color: var(--on-stage) !important; }
 </div></div>
 <footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/stufen.js?v=20261228-1"></script>
-<script src="assets/programme.js?v=20261228-1"></script><script src="assets/einkommen.js?v=20261228-2"></script>
+<script src="assets/programme.js?v=20261228-1"></script><script src="assets/einkommen.js?v=20261228-3"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>

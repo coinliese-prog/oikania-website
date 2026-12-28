@@ -29,9 +29,14 @@
     var bild = d.foto && /^https?:\/\//i.test(d.foto)
       ? '<span class="lp-bild" style="background-image:url(&quot;' + esc(String(d.foto).replace(/"/g, '%22')) + '&quot;)"></span>'
       : '<span class="lp-bild">' + esc(window.initials ? initials(name) : 'OI') + '</span>';
-    var tel = String(d.telefon || '').replace(/[^\d+]/g, ''), wa = tel.replace(/^\+/, '').replace(/^00/, '').replace(/^0/, '49');
+    function nummer(x) { return String(x || '').replace(/[^\d+]/g, ''); }
+    function waNr(x) { return nummer(x).replace(/^\+/, '').replace(/^00/, '').replace(/^0/, '49'); }
+    var tel = nummer(d.telefon), wa = waNr(d.whatsapp || d.telefon);
+    var tg = String(d.telegram || '').trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9_+]/g, '');
     var kontakt = [];
-    if (tel) kontakt.push('<a href="tel:' + esc(tel) + '">Anrufen</a>', '<a href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent('Hallo ' + name + ', ich habe deine Empfehlung zu ' + p.name + ' gesehen.') + '" target="_blank" rel="noopener">WhatsApp</a>');
+    if (tel) kontakt.push('<a href="tel:' + esc(tel) + '">Anrufen</a>');
+    if (wa) kontakt.push('<a href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent('Hallo ' + name + ', ich habe deine Empfehlung zu ' + p.name + ' gesehen.') + '" target="_blank" rel="noopener">WhatsApp</a>');
+    if (tg) kontakt.push('<a href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">Telegram</a>');
     if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) kontakt.push('<a href="mailto:' + esc(d.email) + '?subject=' + encodeURIComponent('Deine Empfehlung: ' + p.name) + '">E-Mail</a>');
     main.innerHTML =
       '<section class="lp-held"><div>' +

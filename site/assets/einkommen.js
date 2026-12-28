@@ -78,6 +78,8 @@
     $('genBotschaft').value = seite.botschaft != null && seite.slug ? seite.botschaft : p.lp.botschaft;
     $('genTelefon').value = seite.slug ? seite.telefon : (profil.phone || '');
     $('genEmail').value = seite.slug ? seite.email : (profil.email || '');
+    $('genWhatsappNr').value = seite.slug ? (seite.whatsapp || '') : '';
+    $('genTelegram').value = seite.slug ? (seite.telegram || '') : (profil.telegram || '');
     $('genFoto').checked = seite.slug ? !!seite.mit_foto : true;
     $('genFertig').hidden = true;
     $('genForm').hidden = false;
@@ -113,7 +115,8 @@
       meine[id] = ref;
       var daten = { user_id: uid, programm: id, slug: slug, anzeigename: name.slice(0, 80),
         botschaft: $('genBotschaft').value.trim().slice(0, 600), telefon: $('genTelefon').value.trim().slice(0, 40),
-        email: $('genEmail').value.trim().slice(0, 120), mit_foto: $('genFoto').checked, aktiv: true, geaendert_am: new Date().toISOString() };
+        email: $('genEmail').value.trim().slice(0, 120),
+        whatsapp: $('genWhatsappNr').value.trim().slice(0, 40), telegram: $('genTelegram').value.trim().slice(0, 80), mit_foto: $('genFoto').checked, aktiv: true, geaendert_am: new Date().toISOString() };
       var l = await client.from('partner_landingpages').upsert(daten);
       if (l.error) {
         if (l.error.code === '23505') { toast('Diese Adresse ist bei ' + aktuell.name + ' schon vergeben. Bitte eine andere wählen.'); $('genSlug').focus(); return; }
@@ -156,7 +159,8 @@
     if (!s) return;
     uid = s.user.id;
     $('accountEmail').textContent = s.user.email || '';
-    var p = await client.from('profiles').select('full_name,avatar_url,role,phone,email').eq('id', uid).maybeSingle();
+    var p = await client.from('profiles').select('full_name,avatar_url,role,phone,email,telegram').eq('id', uid).maybeSingle();
+    if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role,phone,email').eq('id', uid).maybeSingle();
     if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role').eq('id', uid).maybeSingle();
     profil = p.data || {};
     if (!profil.email) profil.email = s.user.email || '';
