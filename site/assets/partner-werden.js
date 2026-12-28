@@ -155,9 +155,11 @@
     }
 
     function istLink(u) { return /^https?:\/\/\S+$/i.test(String(u || '').trim()); }
+    // Rückfall ohne Empfehler: Empfehlungslink des OIKANIA-Hauptkontos (Heiko, 28.12.)
+    var STRUKTURA_OIKANIA = 'https://app.structura-os.com/affiliate/BR5914';
     function backofficePunkt(x) {
-      var ziel = bo.empfehler || bo.werberLink;
-      var wer = bo.empfehler ? 'deinem eingetragenen Empfehler' : (bo.werberName || 'OIKANIA');
+      var ziel = bo.empfehler || bo.werberLink || STRUKTURA_OIKANIA;
+      var wer = bo.empfehler ? 'deinem eingetragenen Empfehler' : (bo.werberLink && bo.werberName ? bo.werberName : 'OIKANIA');
       return '<li class="' + (x.ok ? 'ok' : '') + '"><span class="pw-haken" aria-label="' + (x.ok ? 'erledigt' : 'offen') + '"></span>' +
         '<span class="pw-txt"><b>' + esc(x.titel) + '</b><span>' + esc(x.text) + '</span></span>' +
         '<button type="button" class="pw-los" data-bo-auf>' + (x.ok ? 'Ansehen' : x.los + ' →') + '</button>' +
@@ -187,7 +189,7 @@
         var empf = box.querySelector('[data-bo-empf]').value.trim();
         if (empf && !istLink(empf)) { meldung('Bitte den kompletten Link mit https:// eintragen.'); return; }
         if (empf !== (bo.empfehler || '')) { if (await boSpeichern('empfehler-struktura', empf)) bo.empfehler = empf; }
-        var ziel = empf || bo.werberLink;
+        var ziel = empf || bo.werberLink || STRUKTURA_OIKANIA;
         if (!ziel) { meldung('Bitte zuerst den Empfehlungslink deines Empfehlers eintragen.'); return; }
         window.open(ziel, '_blank', 'noopener');
         return;

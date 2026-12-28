@@ -77,7 +77,7 @@
     reg.textContent = p.bewerbung ? 'Als Förderpartner bewerben ↗' : 'Jetzt bei ' + p.name + ' registrieren ↗';
     $('genWerberHinweis').textContent = werber[p.id]
       ? (werberName ? 'Du wirst dabei ' + werberName + ' zugeordnet, der dich zu OIKANIA gebracht hat.' : 'Du wirst dabei OIKANIA zugeordnet.')
-      : '';
+      : (p.id === 'struktura' ? 'Du wirst dabei OIKANIA zugeordnet.' : '');
     $('genRef').value = meine[id] || '';
     // Neue Seite: Kontaktwege aus der zuletzt bearbeiteten Landingpage, sonst aus den Kontaktdaten im Profil
     var neu = !seite.slug, letzte = neu ? letzteSeite() : null, v = neu ? (letzte || {}) : seite;

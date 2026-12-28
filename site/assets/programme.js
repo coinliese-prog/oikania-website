@@ -25,7 +25,7 @@ window.OIKANIA_PROGRAMME = [
           vorteile: ['Ausgewählte Produkte', 'Für mehr Wohlbefinden im Alltag', 'Persönliche Empfehlung'],
           knopf: 'Jetzt Lebensfreude Plus entdecken',
           botschaft: 'Mir tun diese Produkte richtig gut. Ich zeige dir gern, was zu dir passt.' } },
-  { id: 'struktura', name: 'Struktura', bereich: 'Digitale Werkzeuge', farbe: '#1a1f41', url: '',
+  { id: 'struktura', name: 'Struktura', bereich: 'Digitale Werkzeuge', farbe: '#1a1f41', url: 'https://app.structura-os.com/affiliate/BR5914', // OIKANIA-Hauptkonto (Heiko, 28.12.)
     text: 'Empfiehl das Backoffice mit Kundenverwaltung und KI-Werkzeugen an andere Unternehmer.',
     lp: { titel: 'Dein digitales Backoffice mit KI',
           intro: 'Kundenverwaltung, Abläufe und KI-Werkzeuge an einem Ort, damit du mehr Zeit für deine Kunden hast.',
