@@ -31,7 +31,7 @@
       : '<span class="lp-bild">' + esc(window.initials ? initials(name) : 'OI') + '</span>';
     function nummer(x) { return String(x || '').replace(/[^\d+]/g, ''); }
     function waNr(x) { return nummer(x).replace(/^\+/, '').replace(/^00/, '').replace(/^0/, '49'); }
-    var tel = nummer(d.telefon), wa = waNr(d.whatsapp || d.telefon);
+    var tel = nummer(d.telefon), wa = waNr(d.whatsapp);
     var tg = String(d.telegram || '').trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9_+]/g, '');
     var kontakt = [];
     if (tel) kontakt.push('<a href="tel:' + esc(tel) + '">Anrufen</a>');

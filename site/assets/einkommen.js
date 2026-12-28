@@ -81,6 +81,8 @@
     $('genWhatsappNr').value = seite.slug ? (seite.whatsapp || '') : '';
     $('genTelegram').value = seite.slug ? (seite.telegram || '') : (profil.telegram || '');
     $('genFoto').checked = seite.slug ? !!seite.mit_foto : true;
+    var sicht = seite.sichtbar || {};
+    document.querySelectorAll('[data-zeigen]').forEach(function (c) { c.checked = sicht[c.getAttribute('data-zeigen')] !== false; });
     $('genFertig').hidden = true;
     $('genForm').hidden = false;
     $('genSchritt1').classList.toggle('erledigt', !!meine[id]);
@@ -100,6 +102,12 @@
     $('genWhatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(aktuell.lp.titel + ': ' + link);
   }
 
+  function sichtbarkeit() {
+    var o = {};
+    document.querySelectorAll('[data-zeigen]').forEach(function (c) { o[c.getAttribute('data-zeigen')] = c.checked; });
+    return o;
+  }
+
   async function erzeugen(e) {
     e.preventDefault();
     if (!aktuell) return;
@@ -116,7 +124,7 @@
       var daten = { user_id: uid, programm: id, slug: slug, anzeigename: name.slice(0, 80),
         botschaft: $('genBotschaft').value.trim().slice(0, 600), telefon: $('genTelefon').value.trim().slice(0, 40),
         email: $('genEmail').value.trim().slice(0, 120),
-        whatsapp: $('genWhatsappNr').value.trim().slice(0, 40), telegram: $('genTelegram').value.trim().slice(0, 80), mit_foto: $('genFoto').checked, aktiv: true, geaendert_am: new Date().toISOString() };
+        whatsapp: $('genWhatsappNr').value.trim().slice(0, 40), telegram: $('genTelegram').value.trim().slice(0, 80), mit_foto: $('genFoto').checked, sichtbar: sichtbarkeit(), aktiv: true, geaendert_am: new Date().toISOString() };
       var l = await client.from('partner_landingpages').upsert(daten);
       if (l.error) {
         if (l.error.code === '23505') { toast('Diese Adresse ist bei ' + aktuell.name + ' schon vergeben. Bitte eine andere wählen.'); $('genSlug').focus(); return; }
