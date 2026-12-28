@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OIKANIA 365 – Die Akademie für Leben und Unternehmertum</title>
+<meta name="description" content="OIKANIA 365: 12 Monatsthemen, 52 Wochen, 365 Tagesimpulse. Persönliche und unternehmerische Entwicklung in einer gemeinsamen Jahresreise. Start am 1. Januar 2027.">
+<link rel="canonical" href="https://oikania.com/akademie.html">
+<link rel="icon" type="image/png" href="assets/favicon-2026.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1a1f41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="OIKANIA">
+<meta property="og:title" content="OIKANIA 365 – Wachstum beginnt in dir.">
+<meta property="og:description" content="Die Akademie für Leben und Unternehmertum. Start am 1. Januar 2027.">
+<meta property="og:url" content="https://oikania.com/akademie.html">
+<meta property="og:image" content="https://oikania.com/assets/akademie-kreis.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Gleiche Farben, Schriften, Kopf- und Fußzeile wie die OIKANIA-Startseite (index.html). */
+:root {
+  --paper: #f3f4f8; --card: #ffffff; --ink: #171b34; --muted: #4f5470;
+  --forest: #1a1f41; --stage: #1a1f41; --on-stage: #eef0f8; --on-stage-muted: #bcc0da;
+  --brass: #b9822c; --brass-soft: #f3e6cf; --line: #d9dcea;
+  /* zarte Akzentflächen für die Werte-Karten (K-I-D-S / C-A-R-E) */
+  --t1: #fbeee3; --t2: #eeeafb; --t3: #e4f3ee; --t4: #fbf3dc;
+  --t1-ink: #a2552a; --t2-ink: #5b4aa8; --t3-ink: #2f7a62; --t4-ink: #8a6420;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+    --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+    --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+    --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+  --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+  --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+  --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--stage); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(34px, 4.6vw, 54px); }
+h3 { font-size: 26px; }
+h2 em, h1 em { color: var(--brass); }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; }
+.fine { font-size: 14px; color: var(--muted); }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 50; background: var(--card); padding: 10px 14px; border-radius: 8px; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; transition: transform .15s ease, background .15s ease; cursor: pointer; font-family: inherit; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--brass); color: #1a1407; }
+.btn-gold:hover { background: #d29a3d; }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-small { padding: 9px 16px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+.person .btn-ghost { color: var(--ink); border-color: var(--line); }
+@media (max-width: 420px) { .people { grid-template-columns: 1fr; } .person { grid-template-columns: 1fr; } }
+.sub-head { margin: 56px 0 22px; display: grid; gap: 10px; }
+.sub-head h3 { font-size: clamp(28px, 3vw, 36px); }
+
+/* Schluss */
+.final { background: var(--stage); color: var(--on-stage); text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; }
+.final .lead { color: var(--on-stage-muted); }
+.final .hero-actions { justify-content: center; }
+.final .start-badge { justify-self: center; }
+
+footer { background: var(--stage); color: var(--on-stage-muted); border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand img { width: 28px; height: 28px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { text-decoration: none; }
+
+/* OIKANIA 365 Akademie */
+.subnav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 73px); z-index: 15; }
+.subnav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.subnav .wrap::-webkit-scrollbar { display: none; }
+.subnav a { flex: none; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; color: var(--muted); }
+.subnav a:hover { background: var(--paper); color: var(--ink); }
+.subnav .tag { color: var(--brass); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; padding-left: 0; }
+section[id] { scroll-margin-top: 140px; }
+
+.hero { position: relative; color: var(--on-stage); background: var(--stage) url("assets/akademie-kreis.webp") center 40% / cover no-repeat; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,22,50,.92) 0%, rgba(17,22,50,.78) 45%, rgba(17,22,50,.35) 100%); }
+.hero .wrap { position: relative; display: grid; gap: 22px; padding-block: clamp(64px, 9vw, 120px) clamp(48px, 7vw, 88px); }
+.hero h1 { font-size: clamp(52px, 7.6vw, 104px); max-width: 12ch; }
+.hero .lead { color: #e2e5f4; max-width: 56ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn-ghost, .final .btn-ghost { color: var(--on-stage); }
+.start-badge { justify-self: start; display: inline-flex; gap: 10px; align-items: center; padding: 8px 16px; border-radius: 999px; background: rgba(185,130,44,.18); border: 1px solid rgba(226,180,94,.5); color: #f3d9a6; font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+.start-badge:before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #e2b45e; }
+.ich-wir { font-family: var(--display); font-style: italic; font-size: clamp(22px, 2.4vw, 30px); color: #f3d9a6; }
+.zahlen { display: flex; flex-wrap: wrap; gap: 14px 40px; margin-top: 18px; padding-top: 26px; border-top: 1px solid rgba(255,255,255,.18); }
+.zahlen div { display: grid; }
+.zahlen b { font-family: var(--display); font-weight: 400; font-size: clamp(44px, 5vw, 64px); line-height: 1; color: #fff; }
+.zahlen span { font-size: 14px; color: var(--on-stage-muted); letter-spacing: .04em; }
+
+.band { background: var(--card); border-block: 1px solid var(--line); }
+.zitat { font-family: var(--display); font-size: clamp(28px, 3.4vw, 42px); line-height: 1.2; max-width: 30ch; }
+.zitat em { color: var(--brass); }
+.intro-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 48px; align-items: center; }
+.intro-grid .lead + .lead { margin-top: 14px; }
+@media (max-width: 860px) { .intro-grid { grid-template-columns: 1fr; gap: 28px; } }
+
+.wege { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+.weg { border-radius: 22px; padding: clamp(24px, 3vw, 34px); display: grid; gap: 12px; align-content: start; border: 1px solid var(--line); background: var(--card); }
+.weg .kicker { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.weg h3 { font-size: clamp(30px, 3vw, 38px); }
+.weg .frage { font-family: var(--display); font-style: italic; font-size: 21px; color: var(--muted); }
+.weg ul { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.weg li { display: flex; gap: 10px; font-size: 16px; }
+.weg li:before { content: ""; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--brass); margin-top: 10px; }
+.weg.wir { background: var(--stage); color: var(--on-stage); border-color: var(--stage); }
+.weg.wir .frage { color: var(--on-stage-muted); }
+@media (max-width: 960px) { .wege { grid-template-columns: 1fr; } }
+
+.elemente { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.element { border-radius: 20px; padding: 24px; display: grid; gap: 8px; align-content: start; border: 1px solid var(--line); }
+.element .sym { font-size: 30px; }
+.element .zeit { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.element h3 { font-size: 30px; }
+.element .satz { font-family: var(--display); font-style: italic; font-size: 20px; }
+.element p { color: var(--muted); font-size: 15.5px; }
+.element:nth-child(1) { background: var(--t4); } .element:nth-child(1) .satz { color: var(--t4-ink); }
+.element:nth-child(2) { background: var(--t2); } .element:nth-child(2) .satz { color: var(--t2-ink); }
+.element:nth-child(3) { background: var(--t1); } .element:nth-child(3) .satz { color: var(--t1-ink); }
+.element:nth-child(4) { background: var(--t3); } .element:nth-child(4) .satz { color: var(--t3-ink); }
+@media (max-width: 1000px) { .elemente { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .elemente { grid-template-columns: 1fr; } }
+.ksg { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.ksg span { padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-weight: 600; font-size: 15px; }
+.ksg span b { color: var(--brass); font-weight: 600; }
+
+.monate { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.monat { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px 22px 20px; display: grid; gap: 8px; align-content: start; }
+.monat .kopf { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.monat .name { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.monat .chakra { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--muted); }
+.monat .chakra i { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.monat h3 { font-size: 25px; }
+.monat p { font-size: 15px; color: var(--muted); }
+.monat p b { color: var(--ink); font-weight: 600; }
+@media (max-width: 960px) { .monate { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .monate { grid-template-columns: 1fr; } }
+.hinweis { margin-top: 22px; font-size: 14px; color: var(--muted); max-width: 80ch; }
+
+.woche { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.tag { border-radius: 18px; padding: 20px 18px; background: var(--paper); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.tag .wt { font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.tag h3 { font-size: 22px; }
+.tag p { font-size: 14.5px; color: var(--muted); }
+.tag.live { background: var(--stage); color: var(--on-stage); border-color: var(--stage); }
+.tag.live p { color: var(--on-stage-muted); }
+.tag.live .wt { color: #e2b45e; }
+@media (max-width: 700px) { .woche { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .woche { grid-template-columns: 1fr; } }
+
+.kern { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.mensch { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: grid; gap: 12px; align-content: start; }
+.avatar { position: relative; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-weight: 700; font-size: 22px; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mensch h3 { font-size: 30px; }
+.mensch .rolle { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.mensch p { color: var(--muted); font-size: 16px; }
+@media (max-width: 960px) { .kern { grid-template-columns: 1fr; } }
+.weitere { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 18px; }
+.weitere div { border-radius: 16px; padding: 18px 20px; border: 1px dashed var(--line); }
+.weitere b { display: block; font-size: 17px; }
+.weitere span { font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) { .weitere { grid-template-columns: 1fr; } }
+
+.einstieg { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.punkte { display: grid; gap: 14px; }
+.punkt { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+.punkt .nr { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: #1a1407; font-weight: 700; }
+.punkt h3 { font-size: 24px; margin-bottom: 4px; }
+.punkt p { color: var(--muted); font-size: 16px; }
+.willkommen { background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: clamp(22px, 3vw, 32px); display: grid; gap: 14px; }
+.willkommen h3 { font-size: 28px; }
+.willkommen ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; counter-reset: t; }
+.willkommen li { counter-increment: t; display: grid; grid-template-columns: 64px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 16px; }
+.willkommen li:last-child { border-bottom: 0; }
+.willkommen li:before { content: "Tag " counter(t); font-size: 13px; font-weight: 700; color: var(--brass); letter-spacing: .04em; padding-top: 2px; }
+@media (max-width: 860px) { .einstieg { grid-template-columns: 1fr; } }
+
+.lfs { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.kompetenzen { display: flex; flex-wrap: wrap; gap: 8px; }
+.kompetenzen span { padding: 8px 14px; border-radius: 999px; background: var(--brass-soft); color: var(--ink); font-size: 15px; font-weight: 500; }
+.ergebnis { background: var(--stage); color: var(--on-stage); border-radius: 22px; padding: clamp(24px, 3vw, 34px); display: grid; gap: 14px; }
+.ergebnis h3 { font-size: 28px; }
+.ergebnis ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 10px; }
+.ergebnis li { display: flex; gap: 12px; color: #dfe2f2; }
+.ergebnis li:before { content: "✓"; flex: none; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; background: var(--brass); color: #1a1407; font-weight: 700; font-size: 13px; }
+@media (max-width: 860px) { .lfs { grid-template-columns: 1fr; } }
+
+.vergleich-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid var(--line); background: var(--card); }
+.vergleich { width: 100%; border-collapse: collapse; min-width: 620px; font-size: 16px; }
+.vergleich th, .vergleich td { padding: 14px 18px; text-align: center; border-bottom: 1px solid var(--line); }
+.vergleich th:first-child, .vergleich td:first-child { text-align: left; }
+.vergleich thead th { font-family: var(--display); font-weight: 400; font-size: 24px; background: var(--paper); }
+.vergleich thead th.hl { background: var(--stage); color: var(--on-stage); }
+.vergleich td.hl { background: rgba(185,130,44,.07); }
+.vergleich tbody tr:last-child td { border-bottom: 0; }
+.ja { color: var(--brass); font-weight: 700; }
+.nein { color: var(--muted); }
+
+.weg-zeit { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+.station { border-top: 3px solid var(--brass); padding: 16px 4px 0; display: grid; gap: 6px; align-content: start; }
+.station .wann { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.station h3 { font-size: 22px; }
+.station p { font-size: 15px; color: var(--muted); }
+@media (max-width: 1000px) { .weg-zeit { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 600px) { .weg-zeit { grid-template-columns: 1fr; } }
+.kreislauf { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 34px; font-family: var(--display); font-size: clamp(22px, 2.4vw, 30px); }
+.kreislauf span { padding: 6px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+
+.final { background: var(--stage); color: var(--on-stage); text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; }
+.final .lead { color: var(--on-stage-muted); }
+.final .hero-actions { justify-content: center; }
+.final .start-badge { justify-self: center; }
+</style>
+<link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#so-gehts">So funktioniert's</a>
+      <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#so-gehts">So funktioniert's</a>
+        <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<nav class="subnav" aria-label="OIKANIA 365">
+  <div class="wrap">
+    <a class="tag" href="#oben">OIKANIA 365</a>
+    <a href="#wege">Drei Wege</a>
+    <a href="#jahresreise">Jahresreise</a>
+    <a href="#woche">Deine Woche</a>
+    <a href="#wegbegleiter">Wegbegleiter</a>
+    <a href="#einstieg">Einstieg</a>
+    <a href="#angebote">Angebote</a>
+    <a href="#fahrplan">2027</a>
+  </div>
+</nav>
+
+<main id="inhalt">
+  <section class="hero" id="oben">
+    <div class="wrap">
+      <span class="start-badge">OIKANIA Akademie · Start 1. Januar 2027</span>
+      <h1>OIKANIA 365. <em>Wachstum beginnt in dir.</em></h1>
+      <p class="lead">Die Akademie für Leben und Unternehmertum. Wir begleiten dich ein ganzes Jahr dabei, ein erfülltes Leben zu führen, dein unternehmerisches Potenzial zu entfalten und gemeinsam eine lebenswerte Zukunft zu gestalten.</p>
+      <p class="ich-wir">ICH – persönlich. ICH – als Unternehmer. WIR – als Gemeinschaft.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="login.html?registrieren">Kostenlos Mitglied werden <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#jahresreise">Die Jahresreise ansehen</a>
+      </div>
+      <div class="zahlen" aria-label="Die Jahresreise in Zahlen">
+        <div><b>12</b><span>Monatsthemen</span></div>
+        <div><b>52</b><span>Entwicklungswochen</span></div>
+        <div><b>365</b><span>Tagesimpulse</span></div>
+        <div><b>1</b><span>gemeinsame Reise</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap intro-grid">
+      <p class="zitat">Keine Kursplattform mit hunderten Videos, sondern <em>ein echter Entwicklungsweg.</em></p>
+      <div>
+        <p class="lead">Der Mensch hinter dem Unternehmen ist genauso wichtig wie das Unternehmen selbst. Darum verbindet OIKANIA 365 persönliche, spirituelle und unternehmerische Entwicklung zu einer einzigen Jahresreise.</p>
+        <p class="lead">Jeden Tag ein kleiner Schritt, jede Woche ein Thema und über das Jahr hinweg eine echte persönliche Entwicklung. Getragen von einer Akademie von Herzmenschen für Menschen.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wege">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Zwei Entwicklungswege, eine Gemeinschaft</span>
+        <h2>Du entscheidest, <em>wo du wachsen willst.</em></h2>
+        <p class="lead">Beide Wege laufen parallel und ergänzen sich. Jeder Mensch setzt auf seiner Reise die Schwerpunkte, die gerade zu ihm passen.</p>
+      </div>
+      <div class="wege">
+        <article class="weg">
+          <span class="kicker">Lebensreise</span>
+          <h3>ICH – persönlich</h3>
+          <p class="frage">Wer bin ich und wie möchte ich leben?</p>
+          <ul>
+            <li>Persönlichkeitsentwicklung</li>
+            <li>Bewusstsein und Selbstführung</li>
+            <li>Körper, Geist und Seele</li>
+            <li>Herzöffnung und Lebensfreude</li>
+            <li>Beziehungen und Gemeinschaft</li>
+            <li>Sinn und Bestimmung</li>
+          </ul>
+        </article>
+        <article class="weg">
+          <span class="kicker">Unternehmerreise</span>
+          <h3>ICH – als Unternehmer</h3>
+          <p class="frage">Was möchte ich erschaffen und bewirken?</p>
+          <ul>
+            <li>Unternehmerpersönlichkeit</li>
+            <li>Vision und Positionierung</li>
+            <li>Kunden und Marketing</li>
+            <li>Geld und Wertschöpfung</li>
+            <li>Führung und Zusammenarbeit</li>
+            <li>Innovation und Zukunftskompetenzen</li>
+          </ul>
+        </article>
+        <article class="weg wir">
+          <span class="kicker">Gemeinschaft</span>
+          <h3>WIR – als Gemeinschaft</h3>
+          <p class="frage">Gemeinsam wachsen und Zukunft gestalten.</p>
+          <ul>
+            <li>Live-Sessions und Herzmeditation</li>
+            <li>Sprechstunden mit Raum für deine Fragen</li>
+            <li>Austausch, Kooperationen und Projekte</li>
+            <li>Herzöffnungsretreat und Begegnungen</li>
+            <li>Jedes Mitglied kann Lernender, Wissensgeber oder Mentor sein</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Die ganzheitliche Grundlage</span>
+        <h2>Vier Elemente, <em>vier Phasen im Jahr.</em></h2>
+        <p class="lead">Die vier Elemente geben jedem Quartal seinen Rahmen. Körper, Geist und Seele sowie die sieben Chakren als symbolische Entwicklungsebenen ergänzen die Reise um eine ganzheitliche Perspektive.</p>
+      </div>
+      <div class="elemente">
+        <article class="element"><span class="sym" aria-hidden="true">🌱</span><span class="zeit">Januar – März</span><h3>Erde</h3><p class="satz">Ich finde mein Fundament.</p><p>Sicherheit, Selbstvertrauen, Werte, Wurzeln und eine stabile Grundlage für mein Business.</p></article>
+        <article class="element"><span class="sym" aria-hidden="true">💧</span><span class="zeit">April – Juni</span><h3>Wasser</h3><p class="satz">Ich komme in den Fluss.</p><p>Veränderung, Emotionen, Beziehungen, Loslassen und innere Klarheit.</p></article>
+        <article class="element"><span class="sym" aria-hidden="true">🔥</span><span class="zeit">Juli – September</span><h3>Feuer</h3><p class="satz">Ich bringe meine Kraft ins Leben.</p><p>Wachstum, Mut, Tatkraft, Lebensfreude, Entscheidungen und Umsetzung.</p></article>
+        <article class="element"><span class="sym" aria-hidden="true">🍃</span><span class="zeit">Oktober – Dezember</span><h3>Luft</h3><p class="satz">Ich erkenne meinen weiteren Weg.</p><p>Vision, Inspiration, Kommunikation, Berufung und Sinn.</p></article>
+      </div>
+      <div class="ksg" aria-label="Körper, Geist und Seele">
+        <span><b>Körper</b> · Erleben</span><span><b>Geist</b> · Erkennen</span><span><b>Seele</b> · Sein</span><span>Erkennen · Erleben · Umsetzen · Integrieren</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="jahresreise">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Die Jahresreise 2027</span>
+        <h2>Zwölf Monatsthemen <em>als roter Faden.</em></h2>
+        <p class="lead">Die Reihenfolge folgt unserer Rauhnächte-Reise. Jedes persönliche Thema bekommt ein unternehmerisches Entwicklungsziel an die Seite. Jeder Tagesimpuls, jede Wochenbegleitung und jede Aufgabe zahlt auf das Monatsthema ein.</p>
+      </div>
+      <div class="monate">
+        <article class="monat"><div class="kopf"><span class="name">Januar</span><span class="chakra"><i style="background:#d9473f"></i>Wurzel</span></div><h3>Herkunft und Verwurzelung</h3><p><b>Unternehmerisch:</b> Werte, Fundament, Bestandsaufnahme</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Februar</span><span class="chakra"><i style="background:#e7b829"></i>Solarplexus</span></div><h3>Selbstvertrauen und innere Führung</h3><p><b>Unternehmerisch:</b> Eigenverantwortung, Leadership</p></article>
+        <article class="monat"><div class="kopf"><span class="name">März</span><span class="chakra"><i style="background:#3f9e5a"></i>Herz</span></div><h3>Ein offenes Herz entwickeln</h3><p><b>Unternehmerisch:</b> Sinnorientierte Kundenbeziehungen</p></article>
+        <article class="monat"><div class="kopf"><span class="name">April</span><span class="chakra"><i style="background:#e98a2f"></i>Sakral</span></div><h3>Alte Muster verändern</h3><p><b>Unternehmerisch:</b> Gewohnheiten, Zeitmanagement, Prozesse</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Mai</span><span class="chakra"><i style="background:#3f9e5a"></i>Herz</span></div><h3>Beziehungen und Verbundenheit</h3><p><b>Unternehmerisch:</b> Netzwerke, Kooperationen, Teamaufbau</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Juni</span><span class="chakra"><i style="background:#7a4fb3"></i>Stirn</span></div><h3>Gedanken ordnen und Klarheit finden</h3><p><b>Unternehmerisch:</b> Fokus, Prioritäten und Entscheidungen</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Juli</span><span class="chakra"><i style="background:#e7b829"></i>Solarplexus</span></div><h3>Mut zum Neuen</h3><p><b>Unternehmerisch:</b> Innovation, Wachstum, neue Projekte</p></article>
+        <article class="monat"><div class="kopf"><span class="name">August</span><span class="chakra"><i style="background:#e98a2f"></i>Sakral</span></div><h3>Freude, Dankbarkeit und Fülle</h3><p><b>Unternehmerisch:</b> Wertschöpfung, Geldbewusstsein, Erfolg</p></article>
+        <article class="monat"><div class="kopf"><span class="name">September</span><span class="chakra"><i style="background:#d9473f"></i>Wurzel</span></div><h3>Balance und Selbstführung</h3><p><b>Unternehmerisch:</b> Nachhaltiges Arbeiten, Delegieren</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Oktober</span><span class="chakra"><i style="background:#3d7fd1"></i>Hals</span></div><h3>Vision und Intuition</h3><p><b>Unternehmerisch:</b> Zukunftsstrategie und Kommunikation</p></article>
+        <article class="monat"><div class="kopf"><span class="name">November</span><span class="chakra"><i style="background:#7a4fb3"></i>Stirn</span></div><h3>Sinn und Berufung</h3><p><b>Unternehmerisch:</b> Positionierung und persönliche Mission</p></article>
+        <article class="monat"><div class="kopf"><span class="name">Dezember</span><span class="chakra"><i style="background:#c9c3d8"></i>Krone</span></div><h3>Vergebung und Integration</h3><p><b>Unternehmerisch:</b> Jahresbilanz, Abschluss und Neuausrichtung</p></article>
+      </div>
+      <p class="hinweis">Elemente und Chakren verstehen wir als spirituelle und symbolische Reflexionsmodelle, nicht als Heilversprechen. In den Folgejahren wiederholen sich die Monatsthemen mit neuen Impulsen, anderen Experten und zusätzlichen Vertiefungen. So kannst du auch mehrere Jahre dabei bleiben.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="woche">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Deine Woche in der Akademie</span>
+        <h2>Ein Rhythmus, <em>der Halt gibt.</em></h2>
+        <p class="lead">Jede Woche folgt demselben Ablauf. So hast du Orientierung, ohne dich von zu vielen Inhalten überfordert zu fühlen. Die Tagesimpulse dauern drei bis sieben Minuten, als Video, Audio oder Text, mit einer Frage oder einer kleinen Aufgabe.</p>
+      </div>
+      <div class="woche">
+        <article class="tag"><span class="wt">Montag</span><h3>Wochenkompass</h3><p>Einführung in das Wochenthema und eine konkrete Entwicklungsaufgabe.</p></article>
+        <article class="tag"><span class="wt">Dienstag</span><h3>Unternehmer­impuls</h3><p>Das Thema verbunden mit Business, Erfolg und praktischer Umsetzung.</p></article>
+        <article class="tag"><span class="wt">Mittwoch</span><h3>Körper, Geist, Seele</h3><p>Eine Übung, ein Ritual oder eine bewusste Selbstreflexion.</p></article>
+        <article class="tag live"><span class="wt">Donnerstag · Live</span><h3>Live-Session</h3><p>Gemeinsam in das Wochenthema eintauchen, mit Austausch und Übungen.</p></article>
+        <article class="tag live"><span class="wt">Freitag · Live</span><h3>Sprechstunde</h3><p>Raum für deine persönlichen Fragen und Erfahrungen in der Gruppe.</p></article>
+        <article class="tag"><span class="wt">Samstag</span><h3>Integration</h3><p>Erfolgs- und Seelentagebuch, Rückschau und eigene Umsetzung.</p></article>
+        <article class="tag live"><span class="wt">Sonntag · Live</span><h3>Herz­meditation</h3><p>Gemeinsam ankommen, innehalten und auf die neue Woche ausrichten.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="wegbegleiter">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Unsere Wegbegleiter</span>
+        <h2>Drei Menschen, <em>eine gemeinsame Vision.</em></h2>
+        <p class="lead">Das Kernteam verbindet drei Kompetenzen, die sich ergänzen. Weitere Experten bereichern das Angebot, ohne dass die Akademie ihre Identität verliert.</p>
+      </div>
+      <div class="kern">
+        <article class="mensch"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="rolle">Wachstum und Entwicklung</span><h3>Nadja Krämer</h3><p>Tägliche Impulse, persönliche und unternehmerische Entwicklung, Vernetzung und bewusste Zukunftsgestaltung.</p></article>
+        <article class="mensch"><span class="avatar" aria-hidden="true">RJ</span><span class="rolle">Bewusstsein und Spiritualität</span><h3>Rica Jannice</h3><p>Spirituelle Sessions, Chakren, Elemente, Rituale und die Verbindung von Körper, Geist und Seele.</p></article>
+        <article class="mensch"><span class="avatar" aria-hidden="true">DK</span><span class="rolle">Herzöffnung und Begleitung</span><h3>Daniel Kluge</h3><p>Sonntägliche Herzmeditation, wöchentliche Sprechstunde, persönliche Reflexion und individuelle Entwicklung.</p></article>
+      </div>
+      <div class="weitere">
+        <div><b>Heiko Liese</b><span>Unternehmerreise, Marketing, Strategie und Zukunftsgestaltung</span></div>
+        <div><b>Henry Krey</b><span>Lebensfreude, Lebensqualität und persönliche Entwicklung</span></div>
+        <div><b>Weitere Herzmenschen</b><span>Gastworkshops, Expertenprogramme und besondere Kompetenzen</span></div>
+      </div>
+      <p class="hinweis">Gemeinsame persönliche Analysen von Rica und Daniel, das Herzöffnungsretreat und ausgewählte Angebote weiterer Experten ergänzen die Jahresreise.</p>
+    </div>
+  </section>
+
+  <section class="section band" id="einstieg">
+    <div class="wrap einstieg">
+      <div>
+        <div class="section-head">
+          <span class="label">Jederzeit einsteigen</span>
+          <h2>Kein verpasster <em>Starttermin.</em></h2>
+        </div>
+        <div class="punkte">
+          <div class="punkt"><span class="nr">1</span><div><h3>Jederzeit beginnen</h3><p>Die Reise beginnt, wenn du bereit bist. Wer im Mai einsteigt, startet direkt mit dem Thema Beziehungen und muss nichts nacharbeiten.</p></div></div>
+          <div class="punkt"><span class="nr">2</span><div><h3>Im eigenen Tempo wachsen</h3><p>Du entscheidest, wie intensiv du die Angebote nutzt. Grundlagen und bisherige Impulse bleiben für dich zugänglich.</p></div></div>
+          <div class="punkt"><span class="nr">3</span><div><h3>Kostenfrei wiederholen</h3><p>Die Jahresreise darf ohne erneute Kursgebühr wiederholt werden. Niemand muss unter Zeitdruck lernen.</p></div></div>
+          <div class="punkt"><span class="nr">4</span><div><h3>Gemeinsam weiterwachsen</h3><p>Alle erleben das aktuelle Monatsthema gemeinsam, und mit neuen Experten und Kooperationen wächst die Akademie weiter.</p></div></div>
+        </div>
+      </div>
+      <aside class="willkommen">
+        <span class="label">Deine Willkommensreise</span>
+        <h3>Sieben Tage zum Ankommen</h3>
+        <ol>
+          <li>Willkommen bei OIKANIA – deine Reise beginnt</li>
+          <li>Wo stehe ich gerade in meinem Leben?</li>
+          <li>Körper, Geist und Seele</li>
+          <li>Die vier Elemente und sieben Chakren</li>
+          <li>Mein persönlicher und unternehmerischer Kompass</li>
+          <li>Meine Wünsche, Ziele und Potenziale</li>
+          <li>Mein nächster konkreter Schritt</li>
+        </ol>
+        <p class="fine">Parallel kannst du sofort an allen aktuellen Gemeinschaftsveranstaltungen teilnehmen.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap lfs">
+      <div>
+        <div class="section-head">
+          <span class="label">Dein OIKANIA Lebensführerschein</span>
+          <h2>Zwölf Lebens­kompetenzen, <em>ein Jahr.</em></h2>
+          <p class="lead">Keine formelle Prüfung, sondern die persönliche Dokumentation deiner Entwicklung. Dazu bekommst du konkrete unternehmerische Werkzeuge und Aufgaben.</p>
+        </div>
+        <div class="kompetenzen">
+          <span>Selbstwahrnehmung</span><span>Selbstvertrauen</span><span>Emotionale Kompetenz</span><span>Veränderungskompetenz</span><span>Beziehungskompetenz</span><span>Entscheidungsfähigkeit</span><span>Eigenverantwortung</span><span>Bewusster Umgang mit Geld</span><span>Selbstführung</span><span>Visionskraft</span><span>Sinnorientierung</span><span>Dankbarkeit und Integration</span>
+        </div>
+      </div>
+      <aside class="ergebnis">
+        <span class="label">Am Ende des Jahres hast du</span>
+        <h3>Nicht nur Videos geschaut, sondern etwas aufgebaut.</h3>
+        <ul>
+          <li>dein persönliches Entwicklungsjournal</li>
+          <li>einen überarbeiteten Lebenskompass mit deinen Werten</li>
+          <li>deine Stärken und Entwicklungspotenziale im Blick</li>
+          <li>deine wichtigsten Jahresziele und 90-Tage-Pläne</li>
+          <li>deinen eigenen Zukunftsplan für Leben und Unternehmen</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section band" id="angebote">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Deine Möglichkeiten</span>
+        <h2>Drei Stufen, <em>die aufeinander aufbauen.</em></h2>
+        <p class="lead">Starte mit den Grundlagen und vertiefe, wann immer du möchtest. Preise und Teilnahmebedingungen geben wir rechtzeitig vor dem Start bekannt.</p>
+      </div>
+      <div class="vergleich-wrap">
+        <table class="vergleich">
+          <thead><tr><th scope="col">Leistung</th><th scope="col">Basis</th><th scope="col" class="hl">OIKANIA 365 Plus</th><th scope="col">Premium</th></tr></thead>
+          <tbody>
+            <tr><td>Tägliche Impulse</td><td class="ja">✓</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Persönliches Journal</td><td class="ja">✓</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Herzmeditation am Sonntag</td><td class="ja">✓</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Wissensbibliothek</td><td>Grundlagen</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Wochenbegleitung live</td><td class="nein">–</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Gruppensprechstunde</td><td class="nein">–</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Lebensführerschein</td><td class="nein">–</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Unternehmertraining</td><td class="nein">–</td><td class="ja hl">✓</td><td class="ja">✓</td></tr>
+            <tr><td>Persönliches Mentoring</td><td class="nein">–</td><td class="nein hl">–</td><td class="ja">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="fahrplan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Mehr als eine Online-Akademie</span>
+        <h2>Dein Jahr <em>2027 mit OIKANIA.</em></h2>
+        <p class="lead">Die Rauhnächte führen direkt in die Akademie. Ein Online-Kongress öffnet die Tür für viele neue Menschen, und das Herzöffnungsretreat wird zum Höhepunkt der Jahresreise.</p>
+      </div>
+      <div class="weg-zeit">
+        <div class="station"><span class="wann">1. Januar</span><h3>Offizieller Start</h3><p>Begrüßung, Jahresausblick und die ersten Impulse.</p></div>
+        <div class="station"><span class="wann">1. – 7. Januar</span><h3>Übergangswoche</h3><p>Die Rauhnächte abschließen und Intentionen für 2027 formulieren.</p></div>
+        <div class="station"><span class="wann">Ab 8. Januar</span><h3>Jahresreise</h3><p>Erste Wochenbegleitung und das Januarthema „Meine Wurzeln“.</p></div>
+        <div class="station"><span class="wann">März – April</span><h3>OIKANIA NEXT</h3><p>Online-Kongress: Die Zukunft beginnt in dir.</p></div>
+        <div class="station"><span class="wann">November</span><h3>Herzöffnungs­retreat</h3><p>Begegnung, Erfahrung und intensive Vertiefung.</p></div>
+        <div class="station"><span class="wann">Dezember</span><h3>Jahresabschluss</h3><p>Gemeinsame Reflexion und Übergang in die nächsten Rauhnächte.</p></div>
+      </div>
+      <div class="kreislauf" aria-label="So wirkt OIKANIA 365">
+        <span>Der Kongress inspiriert</span><span>Die Akademie begleitet</span><span>Die Experten vertiefen</span><span>Das Retreat verbindet</span><span><em style="color:var(--brass)">Die Gemeinschaft trägt</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap">
+      <span class="start-badge">Start · 1. Januar 2027</span>
+      <h2>Wachstum von <em>innen nach außen.</em></h2>
+      <p class="lead">Werde jetzt kostenlos Mitglied bei OIKANIA und sei dabei, wenn die Jahresreise beginnt.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="login.html?registrieren">Kostenlos Mitglied werden <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="mailto:info@oikania.com?subject=OIKANIA%20365%20Akademie">Fragen? Schreib uns</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="assets/oikania-logo-2026.png" alt="" width="28" height="28">© 2026 OIKANIA · Akademie</span>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="mailto:info@oikania.com">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+<script src="assets/werber.js?v=20261228-2"></script>
+</body>
+</html>
