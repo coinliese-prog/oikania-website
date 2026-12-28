@@ -3,6 +3,7 @@
 // [PLATZHALTER] Texte, Adressen und Vorteile von Heiko bestätigen lassen.
 //   url      = allgemeine Registrierung beim Partner (wenn weder Werber noch OIKANIA einen Reflink haben)
 //   lp       = Inhalte der persönlichen Landingpage (für alle Programme gleich aufgebaut)
+// BAFA-Förderpartner entfernt (Heiko 28.12.): Förderung läuft über die persönliche OIKANIA-Startseite.
 window.OIKANIA_PROGRAMME = [
   { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f', url: 'https://voltag.oikania.com/',
     text: 'Empfiehl Strom- und Energielösungen von VOLTAG an Privat- und Geschäftskunden.',
@@ -31,14 +32,7 @@ window.OIKANIA_PROGRAMME = [
           intro: 'Kundenverwaltung, Abläufe und KI-Werkzeuge an einem Ort, damit du mehr Zeit für deine Kunden hast.',
           vorteile: ['Kunden und Kontakte im Blick', 'KI-Werkzeuge für den Alltag', 'Einfach starten'],
           knopf: 'Jetzt kostenlos ansehen',
-          botschaft: 'Ich organisiere mein Geschäft mit dem OIKANIA-Backoffice und spare viel Zeit. Probier es aus.' } },
-  { id: 'bafa', name: 'BAFA-Förderpartner', bereich: 'Fördermittel', farbe: '#b9822c', url: 'foerderung.html', bewerbung: true,
-    text: 'Biete deine Leistungen über BAFA- oder INQA-geförderte Pakete an und gewinne Kunden über Fördermittel.',
-    lp: { titel: 'Fördermittel für dein Unternehmen nutzen',
-          intro: 'Viele Beratungen und Weiterbildungen werden mit staatlichen Mitteln gefördert. Ich zeige dir, was für dich möglich ist.',
-          vorteile: ['Förderfähigkeit schnell prüfen', 'Ein großer Teil der Kosten kann gefördert werden', 'Begleitung durch den Antrag'],
-          knopf: 'Jetzt Förderung prüfen',
-          botschaft: 'Ich helfe Unternehmern, Fördermittel zu nutzen. Lass uns gemeinsam schauen, was für dich drin ist.' } }
+          botschaft: 'Ich organisiere mein Geschäft mit dem OIKANIA-Backoffice und spare viel Zeit. Probier es aus.' } }
 ];
 window.OIKANIA_PROGRAMM = function (id) {
   return (window.OIKANIA_PROGRAMME || []).filter(function (p) { return p.id === id; })[0] || null;
