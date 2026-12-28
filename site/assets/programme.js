@@ -25,13 +25,13 @@ window.OIKANIA_PROGRAMME = [
           vorteile: ['Ausgewählte Produkte', 'Für mehr Wohlbefinden im Alltag', 'Persönliche Empfehlung'],
           knopf: 'Jetzt Lebensfreude Plus entdecken',
           botschaft: 'Mir tun diese Produkte richtig gut. Ich zeige dir gern, was zu dir passt.' } },
-  { id: 'struktura', name: 'Struktura', bereich: 'Digitale Werkzeuge', farbe: '#1a1f41', url: 'https://app.structura-os.com/affiliate/BR5914', // OIKANIA-Hauptkonto (Heiko, 28.12.)
-    text: 'Empfiehl das Backoffice mit Kundenverwaltung und KI-Werkzeugen an andere Unternehmer.',
+  { id: 'struktura', name: 'OIKANIA', bereich: 'Backoffice & KI-Werkzeuge', farbe: '#1a1f41', url: 'https://app.structura-os.com/affiliate/BR5914', // OIKANIA-Hauptkonto (Heiko, 28.12.); id bleibt 'struktura'
+    text: 'Empfiehl das OIKANIA-Backoffice mit Kundenverwaltung und KI-Werkzeugen an andere Unternehmer.',
     lp: { titel: 'Dein digitales Backoffice mit KI',
           intro: 'Kundenverwaltung, Abläufe und KI-Werkzeuge an einem Ort, damit du mehr Zeit für deine Kunden hast.',
           vorteile: ['Kunden und Kontakte im Blick', 'KI-Werkzeuge für den Alltag', 'Einfach starten'],
           knopf: 'Jetzt kostenlos ansehen',
-          botschaft: 'Ich organisiere mein Geschäft damit und spare viel Zeit. Probier es aus.' } },
+          botschaft: 'Ich organisiere mein Geschäft mit dem OIKANIA-Backoffice und spare viel Zeit. Probier es aus.' } },
   { id: 'bafa', name: 'BAFA-Förderpartner', bereich: 'Fördermittel', farbe: '#b9822c', url: 'foerderung.html', bewerbung: true,
     text: 'Biete deine Leistungen über BAFA- oder INQA-geförderte Pakete an und gewinne Kunden über Fördermittel.',
     lp: { titel: 'Fördermittel für dein Unternehmen nutzen',

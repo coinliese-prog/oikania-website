@@ -140,6 +140,7 @@
         throw l.error;
       }
       seiten[id] = daten;
+      if (id === 'struktura') $('ekStartHinweis').textContent = 'Aktiv: Die Startseite zeigt unter diesem Link deinen Namen, und Anmeldungen laufen über deinen Backoffice-Empfehlungslink.';
       zeichnen();
       fertigZeigen(lpLink(id, slug));
     } catch (err) {
@@ -199,6 +200,10 @@
       if (x.werber_name) werberName = x.werber_name;
       if (x.programm && x.reflink) werber[x.programm] = x.reflink;
     });
+    $('ekAnsehen').href = link;
+    $('ekStartHinweis').textContent = meine.struktura
+      ? 'Aktiv: Die Startseite zeigt unter diesem Link deinen Namen, und Anmeldungen laufen über deinen Backoffice-Empfehlungslink.'
+      : 'Sobald du dich im Backoffice angemeldet und deinen Empfehlungslink eingetragen hast, wird die Startseite unter diesem Link mit deinem Namen personalisiert.';
     if (werberName) $('ekWerber').textContent = 'Du bist über ' + werberName + ' zu OIKANIA gekommen. Wer sich über deinen Link anmeldet, wird dir zugeordnet.';
     zeichnen();
   }

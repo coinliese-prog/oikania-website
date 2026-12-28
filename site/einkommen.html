@@ -143,6 +143,7 @@ html body footer a { color: var(--on-stage) !important; }
 .ek-ref code{display:block;margin-top:6px;padding:9px 12px;border-radius:10px;background:rgba(255,255,255,.08);font-size:14px;overflow-wrap:anywhere}
 .ek-ref button{background:#b9822c;color:#1a1407;border:0;font-weight:700;border-radius:999px;padding:11px 18px;cursor:pointer;font-size:15px}
 @media(max-width:640px){.ek-ref{grid-template-columns:1fr}}
+.ek-start{display:block;margin-top:4px;color:#f0d59c!important}.ek-ref-knoepfe{display:grid;gap:8px;justify-items:center}.ek-ref-knoepfe a{color:#eef0f8;font-size:14px}
 .ek-stand{display:flex;align-items:center;gap:14px;margin:18px 0 6px;font-weight:600}
 .ek-balken{flex:1;max-width:320px;height:10px;border-radius:99px;background:#ecedf5;overflow:hidden}.ek-balken i{display:block;height:100%;background:#b9822c;border-radius:99px}
 .ek-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:18px;margin-top:16px}
@@ -198,7 +199,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div>
 <section class="form-card">
 <div class="ek-kopf"><div class="eyebrow">Dein Fülle-Cockpit</div><h2>Zusätzliche Einkommensströme erschließen</h2><p>Hier findest du unsere strategischen Partner. Wähle einen Einkommensstrom und erstelle dir mit dem Generator deine persönliche Landingpage. Dafür meldest du dich zuerst beim Partner an und trägst deinen Reflink von dort ein. So rechnet der Partner deine Provision direkt mit dir ab, und wer dich zu OIKANIA gebracht hat, wird dabei berücksichtigt.</p></div>
-<div class="ek-ref" id="ekRef" hidden><div><b>Dein OIKANIA-Empfehlungslink</b><small id="ekWerber">Wer sich über diesen Link anmeldet, wird dir zugeordnet.</small><code id="ekRefLink"></code></div><button type="button" id="ekKopieren">Link kopieren</button></div>
+<div class="ek-ref" id="ekRef" hidden><div><b id="ekRefTitel">Deine persönliche OIKANIA-Startseite</b><small id="ekWerber">Wer sich über diesen Link anmeldet, wird dir zugeordnet.</small><small id="ekStartHinweis" class="ek-start"></small><code id="ekRefLink"></code></div><div class="ek-ref-knoepfe"><button type="button" id="ekKopieren">Link kopieren</button><a id="ekAnsehen" href="#" target="_blank" rel="noopener">Ansehen ↗</a></div></div>
 <div class="ek-stand"><span id="ekStandText">0 von 0 verbunden</span><span class="ek-balken"><i id="ekBalken" style="width:0"></i></span></div>
 <div class="ek-fehlt" id="ekFehlt" hidden>Der Landingpage-Generator wird gerade eingerichtet und ist in Kürze möglich.</div>
 <div class="ek-grid" id="ekGrid"></div>
@@ -233,6 +234,6 @@ html body footer a { color: var(--on-stage) !important; }
 </div></div>
 <footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/stufen.js?v=20261228-1"></script>
-<script src="assets/programme.js?v=20261228-2"></script><script src="assets/einkommen.js?v=20261228-6"></script>
+<script src="assets/programme.js?v=20261228-3"></script><script src="assets/einkommen.js?v=20261228-7"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>
