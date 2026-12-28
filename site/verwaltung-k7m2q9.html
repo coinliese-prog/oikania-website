@@ -206,10 +206,17 @@ function geruest(){
 async function laden(){
   var r=await sb.rpc('admin_partner_liste');
   if(r.error){meldung('Liste konnte nicht geladen werden: '+r.error.message);return}
-  alle=r.data||[]; zahlen(); zeigen();
+  alle=r.data||[];
+  // Mitgliedsstufen (SQL 20261228_mitgliedsstufen.sql); ohne SQL keine Stufen-Anzeige
+  stufen=null; var st=await sb.rpc('admin_stufen_liste');
+  if(!st.error&&Array.isArray(st.data)){stufen={};st.data.forEach(function(x){stufen[x.user_id]=x})}
+  zahlen(); zeigen();
 }
+var stufen=null;
+function istPremium(p){return !!(stufen&&stufen[p.id]&&stufen[p.id].aktiv)}
 function zahlen(){
   var z=[[alle.length,'Konten gesamt'],[alle.filter(sichtbar).length,'sichtbar auf der Partner-Seite'],[alle.filter(function(p){return !voll(p)&&!p.rolle}).length,'ohne Sucht/Bietet'],[alle.filter(function(p){return p.admin_gesperrt}).length,'ausgeblendet']];
+  if(stufen)z.push([alle.filter(istPremium).length,'Premium-Mitglieder']);
   document.getElementById('admZahlen').innerHTML=z.map(function(x){return '<div class="adm-zahl"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
 }
 function zeigen(){
@@ -222,6 +229,7 @@ function zeigen(){
   box.innerHTML=liste.map(function(p){
     var m=[];
     if(p.rolle)m.push('<span class="adm-marke admin">'+(p.rolle==='superadmin'?'Super-Admin':'Admin')+'</span>');
+    if(stufen)m.push(istPremium(p)?'<span class="adm-marke gut">★ Premium'+(stufen[p.id]&&stufen[p.id].premium_bis?' bis '+datum(stufen[p.id].premium_bis):'')+'</span>':'<span class="adm-marke">Community</span>');
     if(p.admin_gesperrt)m.push('<span class="adm-marke rot">Ausgeblendet</span>');
     else if(sichtbar(p))m.push('<span class="adm-marke gut">Sichtbar</span>');
     else if(!p.is_public)m.push('<span class="adm-marke">Profil privat</span>');
@@ -232,6 +240,7 @@ function zeigen(){
     var k=[], selbst=p.id===meineId;
     if(sichtbar(p))k.push('<a class="btn small" href="mitglieder.html?p='+esc(p.id)+'" target="_blank" rel="noopener">Ansehen</a>');
     if(!selbst&&(!p.rolle||rolle==='superadmin'))k.push(p.admin_gesperrt?'<button class="btn small primary" data-aktion="einblenden" data-id="'+esc(p.id)+'">Einblenden</button>':'<button class="btn small" data-aktion="ausblenden" data-id="'+esc(p.id)+'">Ausblenden</button>');
+    if(stufen&&!p.rolle)k.push(stufen[p.id]&&stufen[p.id].stufe==='premium'?'<button class="btn small" data-aktion="community" data-id="'+esc(p.id)+'">Auf Community setzen</button>':'<button class="btn small primary" data-aktion="premium" data-id="'+esc(p.id)+'">Premium freischalten</button>');
     if(!selbst&&p.rolle==='admin'&&rolle==='superadmin')k.push('<button class="btn small" data-aktion="adminweg" data-id="'+esc(p.id)+'">Admin-Rechte entziehen</button>');
     if(!selbst&&!p.rolle)k.push('<button class="btn small adm-rot" data-aktion="loeschen" data-id="'+esc(p.id)+'">Löschen</button>');
     return '<div class="adm-zeile'+(p.admin_gesperrt?' gesperrt':'')+'"><div><div class="adm-name">'+esc(p.full_name||'(noch kein Name)')+(selbst?' <small style="font-weight:500;color:var(--muted)">(du)</small>':'')+'</div><div class="adm-mail">'+esc([p.email,p.company,p.location].filter(Boolean).join(' · '))+'</div><div class="adm-marken">'+m.join('')+'</div></div>'+
@@ -242,6 +251,8 @@ async function aktion(was,id,knopf){
   var p=alle.find(function(x){return x.id===id}); if(!p)return; var name=p.full_name||p.email, r;
   if(was==='ausblenden'){if(!confirm(name+' ausblenden?\n\nProfil und Visitenkarte verschwinden von der Website. Der Partner kann sich weiter einloggen, sich aber nicht selbst wieder einblenden.'))return; r=await sb.rpc('admin_partner_sperren',{p_id:id,p_sperren:true})}
   else if(was==='einblenden'){r=await sb.rpc('admin_partner_sperren',{p_id:id,p_sperren:false})}
+  else if(was==='premium'){var bis=prompt('Premium für '+name+' freischalten.\n\nBis wann? Datum als TT.MM.JJJJ eintragen oder leer lassen für ohne Ablauf.','');if(bis===null)return;var d=null;if(bis.trim()){var m=bis.trim().match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})$/);if(!m){meldung('Datum bitte als TT.MM.JJJJ eintragen.');return}d=m[3]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[1]).slice(-2)}r=await sb.rpc('admin_stufe_setzen',{p_id:id,p_stufe:'premium',p_bis:d})}
+  else if(was==='community'){if(!confirm(name+' auf Community setzen?\n\nPremium-Bereiche werden gesperrt. Eingetragene Daten bleiben gespeichert.'))return; r=await sb.rpc('admin_stufe_setzen',{p_id:id,p_stufe:'community',p_bis:null})}
   else if(was==='adminweg'){if(!confirm(name+' die Admin-Rechte entziehen?'))return; r=await sb.rpc('admin_rolle_setzen',{p_email:p.email,p_rolle:'keine'})}
   else if(was==='loeschen'){
     var e=prompt('ENDGÜLTIG LÖSCHEN: '+name+'\n\nLogin-Konto, Profil, Visitenkarte, Angebote und Veranstaltungen werden gelöscht. Das kann nicht rückgängig gemacht werden.\n\nZur Bestätigung bitte die E-Mail-Adresse eintippen:\n'+p.email);
@@ -249,7 +260,7 @@ async function aktion(was,id,knopf){
     r=await sb.rpc('admin_partner_loeschen',{p_id:id})}
   if(knopf)knopf.disabled=true;
   if(r&&r.error){meldung('Nicht möglich: '+r.error.message);if(knopf)knopf.disabled=false;return}
-  meldung(was==='loeschen'?name+' wurde gelöscht.':was==='ausblenden'?name+' ist ausgeblendet.':was==='einblenden'?name+' ist wieder eingeblendet.':'Admin-Rechte entzogen.');
+  meldung(was==='loeschen'?name+' wurde gelöscht.':was==='ausblenden'?name+' ist ausgeblendet.':was==='einblenden'?name+' ist wieder eingeblendet.':was==='premium'?name+' ist jetzt Premium.':was==='community'?name+' ist jetzt Community.':'Admin-Rechte entzogen.');
   await laden();
 }
 function euro(v){return Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}

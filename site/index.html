@@ -751,9 +751,12 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   var c = window.OIKANIA_CONFIG || {};
   if (!c.SUPABASE_URL || !c.SUPABASE_ANON_KEY || /DEIN|PROJEKT-REF/.test(c.SUPABASE_URL)) { zeigen([]); return; }
   var heute = new Date().toISOString().slice(0, 10);
-  fetch(c.SUPABASE_URL + '/rest/v1/visitenkarten?select=id,firma,name,bietet,vorlage,farbe,logo_url,bild_url,link&bezahlt_bis=gte.' + heute, {
-    headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY }
-  }).then(function (r) { return r.ok ? r.json() : []; })
+  // Nur Premium-Karten (Sicht visitenkarten_startseite, SQL 20261228_mitgliedsstufen.sql); ohne SQL wie bisher alle bezahlten
+  var kopf = { headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY } };
+  var felder = '?select=id,firma,name,bietet,vorlage,farbe,logo_url,bild_url,link';
+  fetch(c.SUPABASE_URL + '/rest/v1/visitenkarten_startseite' + felder, kopf)
+    .then(function (r) { return r.ok ? r : fetch(c.SUPABASE_URL + '/rest/v1/visitenkarten' + felder + '&bezahlt_bis=gte.' + heute, kopf); })
+    .then(function (r) { return r.ok ? r.json() : []; })
     .then(function (d) { zeigen(Array.isArray(d) ? d : []); })
     .catch(function () { zeigen([]); });
 })();
@@ -836,7 +839,8 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 })();
 </script>
 <script src="assets/konto.js?v=20261117-1"></script>
-<script src="assets/partner-werden.js?v=20261228-1"></script>
+<script src="assets/partner-werden.js?v=20261228-2"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+<script src="assets/werber.js?v=20261228-1"></script>
 </body>
 </html>

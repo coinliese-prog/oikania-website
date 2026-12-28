@@ -141,7 +141,8 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="setup-warning">Supabase ist noch nicht konfiguriert. Trage URL und Publishable/Anon Key in <b>assets/config.js</b> ein.</div>
 <div class="dashboard-banner"><div><div class="eyebrow">Deine Sichtbarkeit im Netzwerk</div><h2>Mach dein Profil lebendig.</h2><p>Mit einem guten Profilbild, einem klaren „Suche/Biete“-Profil und konkreten Angeboten wird dein Auftritt im OIKANIA-Netzwerk deutlich greifbarer und einladender.</p></div><div class="dashboard-banner-visual"><img src="assets/nadja-portrait.png" alt="Nadja Krämer"><span class="photo-label">Gemeinsam. Offen. Verbunden.</span></div></div>
 <div class="dashboard-grid"><aside class="sidebar"><div class="me"><div class="avatar" id="sideAvatar">OI</div><strong id="sideName">OIKANIA Mitglied</strong><small id="sideRole"></small></div>
-<div class="side-menu"><a href="#basis">✦ Mein Profil</a><a href="#visitenkarte">▭ Partner-Visitenkarte</a><a href="#vernetzung">◎ Vernetzungsprofil</a><a href="#angebote">◇ Meine Angebote</a><a href="#veranstaltungen">▣ Veranstaltungen</a><a href="#kontakt">⌁ Kontaktdaten</a><a href="mitglieder.html">♙ Mitglieder entdecken</a></div>
+<div class="side-menu"><a href="#basis">✦ Mein Profil</a><a href="#visitenkarte">▭ Visitenkarte</a><a href="#vernetzung">◎ Vernetzungsprofil</a><a href="#angebote">◇ Meine Angebote</a><a href="#veranstaltungen">▣ Veranstaltungen</a><a href="#kontakt">⌁ Kontaktdaten</a><a href="mitglieder.html">♙ Mitglieder entdecken</a><a href="einkommen.html">✧ Meine Einkommensströme</a></div>
+<a class="btn primary" id="backofficeBtn" href="#" style="display:flex;justify-content:center;margin-top:14px;width:100%">Mein Backoffice ↗</a>
 <div class="help" style="margin-top:16px">Angemeldet als:<br><span id="accountEmail"></span></div></aside>
 <div class="content">
 <section class="form-card" id="basis"><h2>Basisdaten</h2><p>Deine digitale OIKANIA-Visitenkarte.</p>
@@ -153,7 +154,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="help" id="coverInfo">Querformat 5 : 2, ideal 1600 × 640 px. Wird automatisch verkleinert und sofort gespeichert. Ohne eigenes Bild erscheint das OIKANIA-Standardbild.</div></div>
 <div class="form-grid" style="margin-top:20px"><div><label>Vor- und Nachname <span class="pflicht">*</span></label><input id="fullName"></div><div><label>Unternehmen</label><input id="company"></div><div><label>Tätigkeit / Rolle</label><input id="role"></div><div><label>Ort / Region</label><input id="locationInput"></div><div><label>Primäres Zukunftsfeld</label><select id="topic"><option>Wirtschaft</option><option>Community</option><option>Marketing</option><option>Energie</option><option>Geld</option><option>Leben & Wohnen</option><option>Gesundheit</option><option>Spiritualität</option></select></div></div>
 </section>
-<section class="form-card vk-editor" id="visitenkarte"><div class="eyebrow">Partner-Visitenkarte · Startphase kostenlos</div><h2>Meine Partner-Visitenkarte</h2><p>Gestalte deine Karte im Format einer echten Visitenkarte. In der Startphase ist sie kostenlos und sofort nach dem Speichern auf der Startseite und im Mitgliederverzeichnis sichtbar. Danach kostet sie 199 € für 12 Monate, kein Abo.</p>
+<section class="form-card vk-editor" id="visitenkarte"><div class="eyebrow">Visitenkarte</div><h2>Meine Visitenkarte</h2><p>Deine digitale Visitenkarte im Format einer echten Karte. Teile sie per Link mit Kunden und Kontakten.</p>
 <div class="vk-editor-grid">
 <div class="vk-editor-form">
 <label>Vorlage</label>
@@ -211,6 +212,6 @@ html body footer a { color: var(--on-stage) !important; }
  };
 })();
 </script>
-<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261117-3"></script>
+<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261228-2"></script><script src="assets/stufen.js?v=20261228-1"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>

@@ -112,11 +112,7 @@
       var punkte = [
         { ok: voll(p.full_name) && voll(p.avatar_url), titel: 'Name und Profilbild', text: 'Damit andere sofort sehen, wer du bist.', ziel: '#basis', los: 'Ausfüllen' },
         { ok: voll(p.looking_for) && voll(p.offering), titel: 'Was du suchst und was du bietest', text: 'Das Herzstück: so finden dich die richtigen Menschen.', ziel: '#vernetzung', los: 'Ausfüllen' },
-        { ok: ['phone', 'website', 'social_url', 'telegram', 'instagram', 'facebook', 'tiktok'].some(function (f) { return voll(p[f]); }), titel: 'Kontaktwege ergänzen', text: 'Telefon, Website oder Social Media, damit Interessenten dich erreichen.', ziel: '#kontakt', los: 'Ergänzen' },
-        { ok: !!(r[1] && r[1].data), titel: 'Visitenkarte anlegen', text: 'Teile deine Karte mit Kunden und Kontakten.', ziel: '#visitenkarte', los: 'Gestalten' },
-        { ok: ((r[2] && r[2].count) || 0) > 0, titel: 'Erstes Angebot zeigen', text: 'Leistung, Produkt oder Kooperationsidee.', ziel: '#angebote', los: 'Anlegen' },
-        { ok: ((r[3] && r[3].count) || 0) > 0 || eventGesehen(), titel: 'Beim nächsten Event dabei sein', text: 'Online-Abende, Netzwerktreffen und Workshops.', ziel: 'veranstaltungen.html', los: 'Events ansehen', event: true },
-        { ok: geteilt(), titel: 'OIKANIA weiterempfehlen', text: 'Teile den Link mit Menschen, die gut ins Netzwerk passen.', teilen: true, los: 'Link teilen' }
+        { ok: voll(p.phone) && voll(p.email), titel: 'Telefon und beste E-Mail-Adresse', text: 'Damit Interessenten dich direkt erreichen.', ziel: '#kontakt', los: 'Ergänzen' }
       ];
       zeichnen(punkte);
     }
