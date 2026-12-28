@@ -60,7 +60,14 @@
       a.options.data = Object.assign({}, a.options.data, {
         vorname: $('vorname').value.trim(), nachname: $('nachname').value.trim(), sprache: $('sprache').value, gewuenschte_stufe: stufe()
       });
-      return orig(a);
+      // Bestätigungslink führt auf die Seite, auf der man sich registriert hat (Testserver statt oikania.com)
+      if (/(^|\.)oikania\.info$/i.test(location.hostname)) a.options.emailRedirectTo = location.origin + '/mein-profil.html';
+      return orig(a).then(function (r) {
+        if (r && r.error && /sending confirmation/i.test(r.error.message || '')) {
+          try { r.error.message = 'Die Bestätigungs-E-Mail konnte gerade nicht verschickt werden. Bitte versuche es später noch einmal oder schreib uns an info@oikania.com.'; } catch (e) {}
+        }
+        return r;
+      });
     };
   }
 })();
