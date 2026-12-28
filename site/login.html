@@ -1,0 +1,161 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mitglieder-Login – OIKANIA</title><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style><style id="oikania-pflicht">.pflicht{color:var(--brass,#b9822c);font-weight:700}.pflicht-hinweis{border:1px solid var(--brass,#b9822c);background:#fbf6ec;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;margin:12px 0}.feld-fehlt{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)!important}</style>
+
+<link rel="stylesheet" href="assets/partner-werden.css?v=20261117-3">
+<link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+</head><body><header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#so-gehts">So funktioniert's</a>
+      <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" aria-current="page" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#so-gehts">So funktioniert's</a>
+        <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" aria-current="page" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="auth-shell"><div class="wrap auth-layout"><div class="auth-visual"><img src="assets/nadja-community.png" alt="Menschen kommen miteinander ins Gespräch"><div class="auth-visual-copy"><h3>Willkommen im OIKANIA Netzwerk</h3><p>Pflege dein Profil, zeige, was du suchst und bietest, und werde für passende Menschen sichtbar.</p></div></div><div class="auth-card" style="margin:auto"><div class="auth-brandmark"><img src="assets/oikania-logo-2026.png" alt="OIKANIA Logo"></div><div class="eyebrow">OIKANIA Mitgliederbereich</div><h1>Willkommen.</h1><p>Einloggen, Profil pflegen und im Netzwerk sichtbar werden.</p>
+<div class="setup-warning">Supabase ist noch nicht konfiguriert. Bitte <b>assets/config.js</b> bearbeiten.</div>
+<div class="tabs"><button class="tab" data-mode="login">Einloggen</button><button class="tab" data-mode="signup">Registrieren</button></div>
+<div class="pflicht-hinweis" id="signupHinweis" style="display:none"><b>Nach der Registrierung:</b> Bitte trage in deinem Profil Name, Was suche ich? und Was biete ich? ein. Erst dann wirst du auf der Partner-Seite angezeigt.</div>
+<div class="form-row" id="nameRow" style="display:none"><label>Vor- und Nachname</label><input id="fullName"></div>
+<div class="form-row"><label>E-Mail</label><input id="email" type="email" autocomplete="email"></div>
+<div class="form-row"><label>Passwort</label><input id="password" type="password" autocomplete="current-password"></div>
+<div id="status" class="status"></div><button id="submitBtn" class="btn primary" style="width:100%" onclick="submitAuth()">Einloggen</button>
+<div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px"><span class="help" id="modeHelp"></span><button class="btn small" onclick="forgotPassword()">Passwort vergessen</button></div>
+</div></div></main><footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/auth.js"></script><script src="assets/konto.js?v=20261117-1"></script>
+<script>
+/* Hinweis zu den Pflichtfeldern nur im Tab „Registrieren“ zeigen */
+(function(){
+ var h=document.getElementById("signupHinweis"),tab=document.querySelector('.tab[data-mode="signup"]');
+ if(!h||!tab)return;
+ function zeigen(){h.style.display=tab.classList.contains("active")?"":"none"}
+ zeigen();
+ document.querySelectorAll(".tab").forEach(function(t){new MutationObserver(zeigen).observe(t,{attributes:true,attributeFilter:["class"]});t.addEventListener("click",function(){setTimeout(zeigen,0)})});
+})();
+</script>
+<script src="assets/partner-werden.js?v=20261117-3"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body></html>

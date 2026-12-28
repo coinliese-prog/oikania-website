@@ -1,0 +1,218 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Mein Profil – OIKANIA</title><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css?v=20260927-3"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style>
+<link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
+<link rel="stylesheet" href="assets/angebote.css?v=20261113-1">
+<style id="oikania-pflicht">.pflicht{color:var(--brass,#b9822c);font-weight:700}.pflicht-hinweis{border:1px solid var(--brass,#b9822c);background:#fbf6ec;padding:12px 14px;border-radius:12px;font-size:14px;line-height:1.55;margin:12px 0}.feld-fehlt{border-color:#c0392b!important;box-shadow:0 0 0 3px rgba(192,57,43,.15)!important}</style>
+
+<link rel="stylesheet" href="assets/partner-werden.css?v=20261117-3">
+<link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+</head><body><header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#so-gehts">So funktioniert's</a>
+      <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" aria-current="page" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#so-gehts">So funktioniert's</a>
+        <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" aria-current="page" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main class="dashboard"><div class="wrap"><div class="dashboard-head"><div><div class="eyebrow">Mein OIKANIA</div><h1>Mein Profil</h1><p>Zeig, wer Du bist, was Du suchst und was Du anderen anbieten kannst.</p></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="mitglieder.html">Mitglieder entdecken</a><button class="btn danger" onclick="signOut()">Abmelden</button></div></div>
+<div class="setup-warning">Supabase ist noch nicht konfiguriert. Trage URL und Publishable/Anon Key in <b>assets/config.js</b> ein.</div>
+<div class="dashboard-banner"><div><div class="eyebrow">Deine Sichtbarkeit im Netzwerk</div><h2>Mach dein Profil lebendig.</h2><p>Mit einem guten Profilbild, einem klaren „Suche/Biete“-Profil und konkreten Angeboten wird dein Auftritt im OIKANIA-Netzwerk deutlich greifbarer und einladender.</p></div><div class="dashboard-banner-visual"><img src="assets/nadja-portrait.png" alt="Nadja Krämer"><span class="photo-label">Gemeinsam. Offen. Verbunden.</span></div></div>
+<div class="dashboard-grid"><aside class="sidebar"><div class="me"><div class="avatar" id="sideAvatar">OI</div><strong id="sideName">OIKANIA Mitglied</strong><small id="sideRole"></small></div>
+<div class="side-menu"><a href="#basis">✦ Mein Profil</a><a href="#visitenkarte">▭ Partner-Visitenkarte</a><a href="#vernetzung">◎ Vernetzungsprofil</a><a href="#angebote">◇ Meine Angebote</a><a href="#veranstaltungen">▣ Veranstaltungen</a><a href="#kontakt">⌁ Kontaktdaten</a><a href="mitglieder.html">♙ Mitglieder entdecken</a></div>
+<div class="help" style="margin-top:16px">Angemeldet als:<br><span id="accountEmail"></span></div></aside>
+<div class="content">
+<section class="form-card" id="basis"><h2>Basisdaten</h2><p>Deine digitale OIKANIA-Visitenkarte.</p>
+<div class="pflicht-hinweis"><b>Wichtig:</b> Bitte fülle alle Felder mit <span class="pflicht">*</span> aus (Name, Was suche ich?, Was biete ich?, E-Mail und Telefon). Erst dann wird dein Profil auf der Partner-Seite angezeigt.</div>
+<div class="upload-row"><div class="avatar" id="avatarBox">OI</div><div style="flex:1;min-width:220px"><label>Profilbild</label><input id="avatarFile" type="file" accept="image/*"><button class="btn small" style="margin-top:8px" onclick="uploadAvatar()">Bild hochladen</button><div class="help">Quadratisch, ideal 400 × 400 px oder größer, JPG oder PNG, max. 3 MB. Ohne Bild werden deine Initialen gezeigt.</div><button class="btn small" type="button" id="avatarEntfernen" hidden style="margin-top:8px">Profilbild löschen</button></div></div>
+<div class="cover-row" style="margin-top:20px"><label>Titelbild im Mitgliederverzeichnis</label>
+<div id="coverVorschau" style="aspect-ratio:5/2;max-width:480px;border-radius:14px;background:#ecedf5 center/cover no-repeat;border:1px solid var(--line)"></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><input id="coverFile" type="file" accept="image/*" style="max-width:280px"><button class="btn small" type="button" id="coverEntfernen" hidden>Titelbild löschen</button></div>
+<div class="help" id="coverInfo">Querformat 5 : 2, ideal 1600 × 640 px. Wird automatisch verkleinert und sofort gespeichert. Ohne eigenes Bild erscheint das OIKANIA-Standardbild.</div></div>
+<div class="form-grid" style="margin-top:20px"><div><label>Vor- und Nachname <span class="pflicht">*</span></label><input id="fullName"></div><div><label>Unternehmen</label><input id="company"></div><div><label>Tätigkeit / Rolle</label><input id="role"></div><div><label>Ort / Region</label><input id="locationInput"></div><div><label>Primäres Zukunftsfeld</label><select id="topic"><option>Wirtschaft</option><option>Community</option><option>Marketing</option><option>Energie</option><option>Geld</option><option>Leben & Wohnen</option><option>Gesundheit</option><option>Spiritualität</option></select></div></div>
+</section>
+<section class="form-card vk-editor" id="visitenkarte"><div class="eyebrow">Partner-Visitenkarte · Startphase kostenlos</div><h2>Meine Partner-Visitenkarte</h2><p>Gestalte deine Karte im Format einer echten Visitenkarte. In der Startphase ist sie kostenlos und sofort nach dem Speichern auf der Startseite und im Mitgliederverzeichnis sichtbar. Danach kostet sie 199 € für 12 Monate, kein Abo.</p>
+<div class="vk-editor-grid">
+<div class="vk-editor-form">
+<label>Vorlage</label>
+<div class="vk-vorlagen" role="radiogroup" aria-label="Vorlage">
+<label class="vk-wahl"><input type="radio" name="vkVorlage" value="foto" checked><span>Foto</span></label>
+<label class="vk-wahl"><input type="radio" name="vkVorlage" value="klassisch"><span>Klassisch</span></label>
+<label class="vk-wahl"><input type="radio" name="vkVorlage" value="farbe"><span>Farbe</span></label>
+<label class="vk-wahl"><input type="radio" name="vkVorlage" value="geteilt"><span>Geteilt</span></label>
+</div>
+<label>Akzentfarbe</label>
+<div class="vk-farben"><input id="vkFarbe" type="color" value="#b9822c" aria-label="Eigene Farbe"><button type="button" data-farbe="#b9822c" style="background:#b9822c" aria-label="Gold"></button><button type="button" data-farbe="#1a1f41" style="background:#1a1f41" aria-label="Dunkelblau"></button><button type="button" data-farbe="#1f4e5f" style="background:#1f4e5f" aria-label="Petrol"></button><button type="button" data-farbe="#8b4a5c" style="background:#8b4a5c" aria-label="Beere"></button><button type="button" data-farbe="#6f8f6a" style="background:#6f8f6a" aria-label="Salbei"></button><button type="button" data-farbe="#b0583a" style="background:#b0583a" aria-label="Terrakotta"></button></div>
+<div class="form-grid"><div><label for="vkFirma">Dein Name</label><input id="vkFirma" maxlength="40" placeholder="z. B. Heike Muster"></div><div><label for="vkName">Tätigkeit / Rolle</label><input id="vkName" maxlength="40" placeholder="z. B. Energieberaterin"></div>
+<div class="full"><label for="vkBietet">Was ich biete <span class="help" id="vkZaehler">0/70</span></label><input id="vkBietet" maxlength="70" placeholder="z. B. Förderberatung und Sanierungsfahrpläne"></div>
+<div class="full"><label for="vkLink">Link beim Klick auf die Karte (optional)</label><input id="vkLink" type="url" placeholder="https://deine-website.de"></div>
+<div><label for="vkLogo">Logo</label><input id="vkLogo" type="file" accept="image/*"><div class="help">Quadratisch, ideal 500 × 500 px. Füllt den runden Bereich ganz aus, wie dein Profilbild, die Ecken werden dabei abgeschnitten. Ohne Logo erscheinen deine Initialen.</div></div>
+<div><label for="vkBild">Hintergrundbild</label><input id="vkBild" type="file" accept="image/*"><div class="help">Querformat im Kartenformat 85 : 55, ideal 1700 × 1100 px (mind. 1000 × 650 px). Für die Vorlagen Foto und Geteilt. Ohne Bild erscheint das OIKANIA-Standardbild.</div></div></div>
+</div>
+<div class="vk-editor-vorschau"><div class="vk-tisch" id="vkVorschau" aria-live="polite"></div><p class="help">Vorschau in Originalgröße, so sieht deine Karte auf der Startseite aus.</p><div class="vk-status aktiv" id="vkStatus">Kostenlos in der Startphase: Deine Karte ist nach dem Speichern sofort auf der Startseite und im Mitgliederverzeichnis sichtbar. Wir benachrichtigen dich rechtzeitig per Mail, ab wann 199 € für 12 Monate anfallen (kein Abo).</div></div>
+</div>
+<div class="vk-editor-aktionen"><button class="btn primary" type="button" id="vkSpeichern">Visitenkarte speichern</button><!-- [PLATZHALTER] Stripe-Zahlungslink eintragen (siehe supabase/ANLEITUNG.md, Abschnitt Bezahlung) -->
+<a class="btn" id="vkBezahlen" style="display:none" href="mailto:info@oikania.com?subject=Partner-Visitenkarte%20freischalten" data-stripe-link="https://buy.stripe.com/DEIN-LINK">Jetzt für 199 € freischalten</a></div>
+</section>
+<section class="form-card" id="vernetzung"><h2>Vernetzungsprofil</h2><p>Der Kern: schnell erkennen, wo eine Verbindung sinnvoll sein könnte.</p>
+<div class="form-grid"><div><label>Was suche ich? <span class="pflicht">*</span></label><textarea id="lookingFor"></textarea></div><div><label>Was biete ich? <span class="pflicht">*</span></label><textarea id="offering"></textarea></div><div class="full"><label>Über mich</label><textarea id="about" style="min-height:150px"></textarea></div></div></section>
+<section class="form-card" id="angebote"><h2>Meine Angebote</h2><p>Produkte, Leistungen, Veranstaltungen oder Kooperationsmöglichkeiten.</p><div id="offerEditor" class="offer-editor"></div><button class="btn small" style="margin-top:12px" onclick="addOffer()">+ Angebot hinzufügen</button></section>
+<section class="form-card event-manager" id="veranstaltungen">
+<div class="card-heading-row"><div><div class="eyebrow">Termine sichtbar machen</div><h2>Meine Veranstaltungen</h2><p>Lege hier eine oder mehrere Veranstaltungen an. Freigegebene Termine erscheinen automatisch im zentralen OIKANIA-Hauptkalender.</p></div><a class="btn small" href="veranstaltungen.html">Hauptkalender öffnen →</a></div>
+<div class="event-manager-actions"><button class="btn primary" type="button" id="addEventBtn">+ Veranstaltung anlegen</button><span class="help">Du kannst beliebig mehrere Veranstaltungen hinzufügen.</span></div>
+<div id="eventEditor" class="event-editor"><div class="help">Veranstaltungen werden geladen …</div></div>
+<div class="event-manager-footer"><button class="btn" type="button" id="addAnotherEventBtn">+ Weitere Veranstaltung</button><button class="btn primary" type="button" id="saveEventsBtn">Veranstaltungen speichern</button></div>
+</section>
+<section class="form-card" id="kontakt"><h2>Kontaktdaten</h2><p>Du entscheidest selbst, ob Kontaktdaten im öffentlichen Mitgliederprofil sichtbar sind.</p>
+<div class="form-grid"><div><label>E-Mail</label><input id="emailInput" type="email"></div><div><label>Telefon / WhatsApp</label><input id="phone"></div><div><label>Website</label><input id="website"></div><div><label>LinkedIn / Social Link</label><input id="socialUrl"></div><div><label>Telegram</label><input id="telegram" placeholder="@name oder Link"></div><div><label>Instagram</label><input id="instagram" placeholder="@name oder Link"></div><div><label>Facebook</label><input id="facebook" placeholder="@name oder Link"></div><div><label>TikTok</label><input id="tiktok" placeholder="@name oder Link"></div><div style="grid-column:1/-1"><label>Termin buchen</label><input id="terminUrl" type="url" placeholder="Link zu deinem Buchungskalender, z. B. calendly.com/deinname"><p class="help" style="margin-top:4px">Erscheint in deinem Profil als Button „Termin buchen“.</p></div></div><p class="help" style="margin-top:8px">Alle Kontaktfelder sind freiwillig. Leere Felder werden in deinem Profil nicht angezeigt.</p>
+<div style="display:grid;gap:9px;margin-top:16px"><label style="display:flex;gap:9px;align-items:center"><input id="isPublic" type="checkbox" style="width:auto"> Profil im Mitgliederverzeichnis anzeigen</label><label style="display:flex;gap:9px;align-items:center"><input id="contactVisible" type="checkbox" style="width:auto"> Kontaktdaten im Profil anzeigen</label></div></section>
+<div class="savebar"><button class="btn primary" onclick="saveProfile()">Profil speichern</button></div>
+</div></div></div></main><footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/profile.js?v=20261117-2"></script><script src="assets/visitenkarte.js?v=20261113-1"></script><script src="assets/visitenkarte-editor.js?v=20261117-1"></script><script src="assets/titelbild.js?v=20261019-2"></script><script src="assets/profilbild.js?v=20261113-1"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/angebote.js?v=20261113-1"></script><script src="assets/angebote-editor.js?v=20261113-1"></script>
+<script>
+/* Pflichtfelder prüfen, bevor das Profil gespeichert wird */
+(function(){
+ if(typeof window.saveProfile!=="function")return;
+ var felder=[["fullName","Vor- und Nachname"],["lookingFor","Was suche ich?"],["offering","Was biete ich?"]];
+ felder.forEach(function(f){var el=document.getElementById(f[0]);if(el)el.addEventListener("input",function(){el.classList.remove("feld-fehlt")})});
+ var original=window.saveProfile;
+ window.saveProfile=function(){
+  var fehlt=[];
+  felder.forEach(function(f){var el=document.getElementById(f[0]);if(el&&!el.value.trim()){el.classList.add("feld-fehlt");fehlt.push([el,f[1]])}});
+  if(fehlt.length){
+   if(typeof toast==="function")toast("Bitte fülle alle Pflichtfelder mit * aus: "+fehlt.map(function(x){return x[1]}).join(", "));
+   fehlt[0][0].scrollIntoView({behavior:"smooth",block:"center"});
+   try{fehlt[0][0].focus({preventScroll:true})}catch(e){fehlt[0][0].focus()}
+   return;
+  }
+  return original.apply(this,arguments);
+ };
+})();
+</script>
+<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261117-3"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body></html>

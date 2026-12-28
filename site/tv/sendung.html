@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OIKANIA TV</title>
+<meta name="description" content="OIKANIA TV ist das Netzwerkfernsehen von OIKANIA: rund um die Uhr Programm aus dem Netzwerk, die sechs Zukunftsfelder in der Mediathek und jeden Mittwoch um 18 Uhr der Infoabend live.">
+<link rel="canonical" href="https://oikania.com/tv/">
+<link rel="icon" type="image/png" href="../assets/favicon-2026.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#1a1f41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="OIKANIA">
+<meta property="og:title" content="OIKANIA TV – Netzwerkfernsehen">
+<meta property="og:description" content="Rund um die Uhr Programm aus dem Netzwerk, die Zukunftsfelder zum Nachschauen und jeden Mittwoch um 18 Uhr live.">
+<meta property="og:url" content="https://oikania.com/tv/">
+<meta property="og:image" content="https://oikania.com/tv/posters/infoabend-trailer.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* OIKANIA TV: gleiche Farbwelt wie die Startseite, der Sender selbst sitzt auf der dunklen Bühne. */
+:root {
+  --paper: #f3f4f8; --card: #ffffff; --ink: #171b34; --muted: #4f5470; --forest: #1a1f41;
+  --stage: #1a1f41; --deep: #0f1330; --on-stage: #eef0f8; --on-stage-muted: #bcc0da;
+  --brass: #b9822c; --brass-soft: #f3e6cf; --line: #d9dcea; --stage-line: #343a6b; --red: #d93a3f;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px)); --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+    --stage: #11142b; --deep: #0a0c1f; --brass: #e2b45e; --brass-soft: #3a2f1a; --line: #2a2f4d; --stage-line: #2c3156; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+  --stage: #11142b; --deep: #0a0c1f; --brass: #e2b45e; --brass-soft: #3a2f1a; --line: #2a2f4d; --stage-line: #2c3156; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(40px, 5vw, 64px); }
+h2 { font-size: clamp(34px, 4.6vw, 54px); }
+h3 { font-size: 26px; }
+p { margin: 0; }
+em { font-style: italic; }
+button { font: inherit; }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.lead { font-size: clamp(17px, 1.5vw, 19px); color: var(--muted); max-width: 62ch; }
+.section { padding-block: clamp(56px, 8vw, 100px); }
+.section-head { display: grid; gap: 14px; margin-bottom: 36px; max-width: 760px; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 22px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .15s ease, background .15s ease; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--brass); color: #1a1407; }
+.btn-gold:hover { background: #d29a3d; }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* Kopf wie auf oikania.com */
+header { position: sticky; top: 0; z-index: 20; background: var(--stage); color: var(--on-stage); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 44px; width: auto; }
+.brand b { display: block; font-size: 18px; letter-spacing: 0.14em; }
+.brand b i { font-family: var(--display); font-style: italic; font-weight: 400; letter-spacing: 0; color: var(--brass); font-size: 24px; margin-left: 6px; }
+.brand small { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-stage-muted); }
+.links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.links a { text-decoration: none; color: var(--on-stage-muted); }
+.links a:hover, .links a[aria-current] { color: var(--on-stage); }
+.links .btn { color: #1a1407; padding: 10px 18px; font-size: 15px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; padding: 10px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 15px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 10px); background: var(--stage); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 10px; display: grid; min-width: 220px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.menu-panel a { padding: 10px 12px; text-decoration: none; border-radius: 8px; }
+.menu-panel a:hover { background: rgba(255,255,255,.07); }
+@media (max-width: 900px) { .links { display: none; } .menu { display: block; } }
+
+/* Sender-Bühne */
+.tv { background: var(--stage); color: var(--on-stage); padding-block: 22px 56px; }
+.tv-grid { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 24px; align-items: start; }
+@media (max-width: 1000px) { .tv-grid { grid-template-columns: minmax(0, 1fr); } }
+.tv-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px 20px; margin-bottom: 16px; }
+.tv-head h1 em { color: var(--brass); }
+.tv-head p { color: var(--on-stage-muted); font-size: 15px; }
+
+.screen { position: relative; aspect-ratio: 16 / 9; background: var(--deep); border-radius: 14px 14px 0 0; }
+.frame { position: absolute; inset: 0; overflow: hidden; border-radius: inherit; background: var(--deep); }
+.frame video { position: absolute; inset: 0; width: 100%; height: 100%; display: block; background: var(--deep); }
+.frame .dock-bar { display: none; }
+.frame .lb-resize { display: none; }
+.static { position: absolute; inset: 0; pointer-events: none; opacity: 0; background-color: #1a1f41;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .8 0 0 0 0 .82 0 0 0 0 .9 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.static.on { animation: zap .45s steps(6) 1; }
+@keyframes zap { 0% { opacity: 1; background-position: 0 0; } 33% { background-position: 37px 91px; } 66% { opacity: .9; background-position: 113px 23px; } 100% { opacity: 0; background-position: 61px 140px; } }
+@media (prefers-reduced-motion: reduce) { .static.on { animation: none; } }
+.ctl { position: absolute; z-index: 3; display: flex; gap: 8px; right: 12px; bottom: 12px; }
+.ctl button { display: inline-flex; align-items: center; gap: 8px; border: 0; border-radius: 999px; padding: 9px 14px; background: rgba(11,14,36,.82); color: #fff; font-size: 14px; font-weight: 600; cursor: pointer; backdrop-filter: blur(4px); }
+.ctl button:hover { background: rgba(11,14,36,.95); }
+.ctl svg { width: 18px; height: 18px; }
+.cover { position: absolute; inset: 0; z-index: 4; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; padding: 24px; background: rgba(15,19,48,.86); }
+.cover.on { display: flex; }
+#cover-live { background: rgba(15,19,48,.95); }
+.live-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; z-index: 2; display: none; background: #0f1330; }
+.live-frame.on { display: block; }
+.frame.is-stream .ctl { display: none; }
+.cd[hidden] { display: none; }
+@media (max-width: 600px) { .cover { gap: 8px; padding: 12px; } .cover p:not(.serif), #live-dismiss { display: none; } .cover .serif { font-size: 22px; } .cover .btn { padding: 9px 16px; font-size: 14px; } .big-play { width: 56px; height: 56px; } .ctl .wide { display: none; } }
+.cover p { color: var(--on-stage-muted); max-width: 440px; font-size: 15px; }
+.cover .serif { font-family: var(--display); color: #fff; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.1; }
+.big-play { width: 76px; height: 76px; border-radius: 50%; border: 0; background: var(--brass); color: #1a1407; display: grid; place-items: center; cursor: pointer; }
+.big-play svg { width: 30px; height: 30px; margin-left: 4px; }
+
+.infobar { background: var(--deep); display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 6px 14px; align-items: center; padding: 14px 18px; }
+.badge { display: inline-flex; align-items: center; gap: 8px; color: #fff; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 6px 11px; border-radius: 4px; background: #2d335f; white-space: nowrap; }
+.badge.live { background: var(--red); }
+.badge.media { background: var(--brass); color: #1a1407; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { opacity: .35; } }
+.now-kind { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--on-stage-muted); }
+.now-title { font-size: 18px; font-weight: 600; line-height: 1.3; }
+.now-meta { color: var(--on-stage-muted); font-size: 14px; text-align: right; white-space: nowrap; }
+.back { grid-column: 1 / -1; justify-self: start; display: none; border: 1px solid var(--stage-line); background: transparent; color: var(--on-stage); border-radius: 999px; padding: 7px 14px; font-size: 14px; cursor: pointer; }
+.back.on { display: inline-flex; }
+.progress { grid-column: 1 / -1; height: 3px; background: var(--stage-line); border-radius: 2px; overflow: hidden; }
+.progress i { display: block; height: 100%; width: 0; background: var(--brass); }
+@media (max-width: 560px) { .infobar { grid-template-columns: auto minmax(0,1fr); } .now-meta { grid-column: 1 / -1; text-align: left; } }
+.ticker { background: #fff; color: #1a1f41; border-radius: 0 0 14px 14px; overflow: hidden; display: flex; }
+.ticker > span { flex-shrink: 0; background: var(--brass); color: #1a1407; font-weight: 700; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; padding: 12px 14px; }
+.ticker .clip { overflow: hidden; flex: 1; min-width: 0; }
+.ticker .track { display: flex; width: max-content; animation: tick 50s linear infinite; }
+.ticker .track span { white-space: nowrap; padding: 12px 28px 12px 0; font-size: 15px; }
+@keyframes tick { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .ticker .track, .dot { animation: none; } }
+
+.side { display: grid; gap: 16px; }
+.panel { border: 1px solid var(--stage-line); border-radius: 14px; padding: 18px; display: grid; gap: 12px; }
+.countdown { background: linear-gradient(160deg, #262c5c, var(--deep)); }
+.countdown.is-live { border-color: var(--red); }
+.cd { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+.cd div { background: rgba(255,255,255,.06); border-radius: 10px; padding: 8px 4px; }
+.cd b { display: block; font-family: var(--display); font-size: 34px; line-height: 1; font-weight: 400; font-variant-numeric: tabular-nums; }
+.cd small { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-stage-muted); }
+.panel h2 { font-size: 30px; }
+.panel .sub { color: var(--on-stage-muted); font-size: 14px; }
+.epg { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.epg li { display: grid; grid-template-columns: 52px minmax(0,1fr); gap: 12px; padding: 9px 10px; border-radius: 10px; }
+.epg li.now { background: #2d335f; box-shadow: inset 3px 0 0 var(--brass); }
+.epg .t { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--on-stage-muted); }
+.epg li.now .t { color: var(--brass); }
+.epg .k { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--on-stage-muted); }
+.epg .n { display: block; font-size: 15px; line-height: 1.35; }
+.epg .live-row { box-shadow: inset 3px 0 0 var(--red); }
+.epg .live-row .t { color: #ff8a8d; }
+
+/* Mini-Fenster: läuft weiter, wenn der große Bildschirm aus dem Blick scrollt */
+.frame.docked { position: fixed; inset: auto; right: 16px; bottom: 16px; width: 320px; aspect-ratio: auto; height: auto; z-index: 1000; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); box-shadow: 0 14px 36px rgba(0,0,0,.4); display: flex; flex-direction: column; }
+.frame.docked .dock-bar { display: flex; align-items: center; gap: 8px; padding: 7px 8px 7px 10px; color: #fff; font-size: 12px; font-weight: 600; background: var(--deep); cursor: move; touch-action: none; user-select: none; -webkit-user-select: none; }
+.frame.docked .dock-bar .t { flex: 1; min-width: 0; color: var(--on-stage-muted); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.frame.docked .dock-bar .lv { color: var(--brass); letter-spacing: .1em; }
+.frame.docked .dock-bar button { background: none; border: 0; color: #fff; cursor: pointer; font-size: 16px; line-height: 1; padding: 4px 6px; opacity: .8; }
+.frame.docked .dock-bar button:hover { opacity: 1; }
+.frame.docked .vid { position: relative; aspect-ratio: 16 / 9; }
+.frame.docked .lb-resize { display: block; position: absolute; right: 0; bottom: 0; width: 22px; height: 22px; cursor: nwse-resize; touch-action: none; z-index: 5; background: linear-gradient(135deg, transparent 50%, rgba(255,255,255,.55) 50%, rgba(255,255,255,.55) 60%, transparent 60%, transparent 70%, rgba(255,255,255,.55) 70%, rgba(255,255,255,.55) 80%, transparent 80%); }
+.frame.docked .ctl { right: 26px; bottom: 6px; }
+.frame.docked .ctl button { padding: 6px 9px; font-size: 12px; }
+.frame.docked .ctl .wide { display: none; }
+.frame.docked .cover .serif { font-size: 20px; }
+.frame.docked .cover .badge { display: none; }
+.frame.docked .cover .serif { font-size: 17px; }
+.frame.docked .cover p, .frame.docked .cover .btn-ghost { display: none; }
+.frame.docked .cover .btn { padding: 8px 14px; font-size: 13px; }
+.frame.dragging { opacity: .92; }
+.vid { position: absolute; inset: 0; }
+@media (max-width: 700px) { .frame.docked { width: 200px; right: 10px; bottom: 10px; } .frame.docked .dock-bar .t { display: none; } }
+
+/* Mediathek */
+.chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+.chip { min-height: 44px; padding: 10px 18px; border-radius: 999px; border: 1.5px solid var(--forest); background: transparent; color: var(--forest); font-size: 15px; font-weight: 500; cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--forest); color: var(--paper); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 20px; }
+.card { display: flex; flex-direction: column; background: var(--card); border-radius: 16px; overflow: hidden; color: var(--ink); border: 1px solid var(--line); cursor: pointer; text-align: left; padding: 0; transition: transform .15s ease, box-shadow .15s ease; }
+.card:hover { transform: translateY(-2px); box-shadow: 0 14px 34px rgba(26,31,65,.12); }
+@media (prefers-reduced-motion: reduce) { .card { transition: none; } .card:hover { transform: none; } }
+.card .th { aspect-ratio: 16 / 9; position: relative; background: #1a1f41; }
+.card img { width: 100%; height: 100%; object-fit: cover; }
+.card .d { position: absolute; right: 10px; bottom: 10px; background: rgba(11,14,36,.85); color: #fff; font-size: 13px; font-weight: 600; padding: 3px 8px; border-radius: 4px; }
+.card .pl { position: absolute; left: 10px; bottom: 10px; width: 40px; height: 40px; border-radius: 50%; background: var(--brass); display: grid; place-items: center; }
+.card .b { padding: 16px 18px 20px; display: grid; gap: 6px; }
+.card .m { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.card .n { font-size: 18px; font-weight: 600; line-height: 1.3; }
+
+/* Wochenplan */
+.band { background: var(--card); border-block: 1px solid var(--line); }
+.week { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.slot { border: 1px solid var(--line); border-radius: 18px; padding: 24px; display: grid; gap: 10px; align-content: start; background: var(--paper); }
+.slot .when { font-family: var(--display); font-size: 34px; line-height: 1; }
+.slot .when small { font-family: var(--body); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); display: block; margin-bottom: 8px; }
+.slot p { color: var(--muted); font-size: 16px; }
+.slot .tag { justify-self: start; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--brass-soft); color: var(--ink); }
+.slot.hot { border-color: var(--brass); }
+@media (max-width: 1000px) { .week { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .week { grid-template-columns: 1fr; } }
+
+/* 60 Sekunden Bühne */
+.stage-row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+.stage-row .copy { display: grid; gap: 16px; justify-items: start; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.steps li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; padding: 20px; border-radius: 16px; background: var(--card); border: 1px solid var(--line); }
+.steps .num { font-family: var(--display); font-size: 40px; line-height: 1; color: var(--brass); }
+.steps strong { display: block; font-size: 17px; margin-bottom: 4px; }
+.steps span { font-size: 15px; color: var(--muted); }
+@media (max-width: 860px) { .stage-row { grid-template-columns: 1fr; } }
+
+.final { background: var(--stage); color: var(--on-stage); text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(38px, 5.6vw, 66px); max-width: 18ch; }
+.final h2 em { color: var(--brass); }
+.final .lead { color: var(--on-stage-muted); }
+.final .row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+
+footer { background: var(--stage); color: var(--on-stage-muted); border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand img { width: 28px; height: 28px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--on-stage); }
+</style>
+<link rel="stylesheet" href="../assets/menue.css?v=20261118-1">
+</head>
+<body>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="../index.html"><img src="../assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="../index.html#so-gehts">So funktioniert's</a>
+      <a href="../index.html#zukunftsfelder">Zukunftsfelder</a>
+      <a href="../foerder-check.html">Förder-Check</a>
+      <a href="../tv/" aria-current="page">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+      <a href="../kids.html">KIDS &amp; CARE</a>
+      <a href="../mitglieder.html">Mitgliederbereich</a>
+      <a href="../login.html" data-konto>Login</a>
+      <a class="ok-btn" href="../veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="../index.html">Startseite</a>
+        <a href="../index.html#so-gehts">So funktioniert's</a>
+        <a href="../index.html#zukunftsfelder">Zukunftsfelder</a>
+        <a href="../foerder-check.html">Förder-Check</a>
+        <a href="../tv/" aria-current="page">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+        <a href="../kids.html">KIDS &amp; CARE</a>
+        <a href="../mitglieder.html">Mitgliederbereich</a>
+        <a href="../login.html" data-konto>Login</a>
+        <a class="ok-btn" href="../veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<nav class="ok-sub" aria-label="OIKANIA TV"><div class="ok-sub-in"><a class="ok-sub-tag" href="#">OIKANIA TV</a><a href="#programm">Programm</a><a href="#mediathek">Mediathek</a><a href="#wochenplan">Wochenplan</a><a href="#buehne">60 Sekunden Bühne</a></div></nav>
+
+<main>
+  <section class="tv" id="programm" aria-label="Laufendes Programm">
+    <div class="wrap">
+      <div class="tv-head">
+        <h1>OIKANIA <em>TV</em></h1>
+        <p id="sync-note">Netzwerkfernsehen: Alle sehen in diesem Moment dasselbe Programm.</p>
+      </div>
+      <div class="tv-grid">
+        <div>
+          <div class="screen" id="screen">
+            <div class="frame" id="frame">
+              <div class="dock-bar" id="dock-bar">
+                <span class="lv">TV</span><span class="t" id="dock-title">OIKANIA TV</span>
+                <button type="button" id="dock-up" aria-label="Zurück zum großen Bild">⤢</button>
+                <button type="button" id="dock-close" aria-label="Mini-Fenster schließen">×</button>
+              </div>
+              <div class="vid">
+                <video id="vid" playsinline muted preload="metadata" aria-label="OIKANIA TV Programm"></video>
+                <iframe class="live-frame" id="live-frame" title="OIKANIA TV live" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+                <div class="static" id="static" aria-hidden="true"></div>
+                <div class="cover" id="cover-play">
+                  <button type="button" class="big-play" id="big-play" aria-label="Sender einschalten"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></button>
+                  <p class="serif">Sender einschalten</p>
+                </div>
+                <div class="cover" id="cover-live">
+                  <span class="badge live"><span class="dot"></span>Jetzt live</span>
+                  <p class="serif">Der Infoabend läuft gerade.</p>
+                  <p>Mit deiner persönlichen Einladung bist du sofort dabei, stellst Fragen und lernst die Mitglieder kennen. Kostenfrei und ohne Verpflichtung.</p>
+                  <a class="btn btn-gold" href="../index.html#infoabend">Einladung anfordern <span aria-hidden="true">→</span></a>
+                  <button type="button" class="btn btn-ghost" id="live-dismiss" style="color:#fff">Programm weiterschauen</button>
+                </div>
+                <div class="ctl">
+                  <button type="button" id="sound" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4z"/><path id="snd-wave" d="M23 9l-6 6M17 9l6 6"/></svg><span class="wide" id="sound-txt">Ton an</span></button>
+                  <button type="button" id="full" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button>
+                </div>
+                <div class="lb-resize" id="lb-resize" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+          <div class="infobar">
+            <span class="badge" id="badge"></span>
+            <span style="display:grid;gap:2px;min-width:0"><span class="now-kind" id="now-kind"></span><span class="now-title" id="now-title"></span></span>
+            <span class="now-meta" id="now-meta"></span>
+            <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+            <button type="button" class="back" id="back"><span aria-hidden="true">←</span>&nbsp;Zurück zum laufenden Programm</button>
+          </div>
+          <div class="ticker" aria-label="Aus dem Netzwerk">
+            <span>Aus dem Netzwerk</span>
+            <div class="clip"><div class="track" id="track"></div></div>
+          </div>
+        </div>
+
+        <aside class="side">
+          <div class="panel countdown" id="cd-panel" aria-live="polite">
+            <span class="label" id="cd-label">Nächste Live-Sendung</span>
+            <h2 id="cd-title">Infoabend, Mittwoch 18 Uhr</h2>
+            <div class="cd" id="cd" role="timer" aria-label="Zeit bis zur nächsten Live-Sendung">
+              <div><b id="cd-d">0</b><small>Tage</small></div>
+              <div><b id="cd-h">00</b><small>Std</small></div>
+              <div><b id="cd-m">00</b><small>Min</small></div>
+              <div><b id="cd-s">00</b><small>Sek</small></div>
+            </div>
+            <a class="btn btn-gold" id="cd-btn" href="../index.html#infoabend">Einladung anfordern <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="panel">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px"><h2>Jetzt &amp; gleich</h2><span class="sub" id="clock"></span></div>
+            <ol class="epg" id="epg"></ol>
+            <p class="sub">Rund um die Uhr laufen Beiträge aus dem Netzwerk. Mittwochs um 18 Uhr wird live gesendet.</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="mediathek">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Mediathek</span>
+        <h2>Sechs Zukunftsfelder, <em>zum Nachschauen.</em></h2>
+        <p class="lead">Die Zukunftsfelder kurz erklärt, Ausschnitte vom Infoabend und Vorstellungen aus dem Netzwerk. Wähle ein Feld oder einen Beitrag, er startet oben im Player.</p>
+      </div>
+      <div class="chips" role="group" aria-label="Zukunftsfeld wählen" id="chips"></div>
+      <div class="grid" id="eps"></div>
+    </div>
+  </section>
+
+  <section class="section band" id="wochenplan">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Wochenplan</span>
+        <h2>Einmal die Woche live. <em>Sonst immer auf Sendung.</em></h2>
+      </div>
+      <div class="week">
+        <div class="slot hot">
+          <div class="when"><small>Mittwoch</small>18:00</div>
+          <h3>Infoabend live</h3>
+          <p>OIKANIA kostenfrei kennenlernen, Fragen stellen, Mitglieder treffen.</p>
+          <span class="tag">Öffentlich · kostenfrei</span>
+        </div>
+        <div class="slot">
+          <div class="when"><small>Mittwoch</small>20:00</div>
+          <h3>Mitgliedertreffen</h3>
+          <p>Austausch unter Mitgliedern im geschützten Bereich.</p>
+          <span class="tag">Nur für Mitglieder</span>
+        </div>
+        <div class="slot">
+          <div class="when"><small>Mittwochabend</small>Bald</div>
+          <h3>KI-Stammtisch</h3>
+          <p>Offene Runde: Wer mag, kommt mit Kamera und Mikro dazu und teilt, was mit KI gerade funktioniert.</p>
+          <span class="tag">In Vorbereitung</span>
+        </div>
+        <div class="slot">
+          <div class="when"><small>Rund um die Uhr</small>24/7</div>
+          <h3>Programm aus dem Netzwerk</h3>
+          <p>Zukunftsfelder, 60 Sekunden Bühne, Aufzeichnungen und Neues aus der Gründungsphase.</p>
+          <span class="tag">Läuft gerade</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="buehne">
+    <div class="wrap stage-row">
+      <div class="copy">
+        <span class="label">Für Mitglieder</span>
+        <h2>60 Sekunden Bühne. <em>Gefunden werden, im Programm.</em></h2>
+        <p class="lead">Sag in einer Minute, was du suchst und was du bietest. Wir senden deinen Beitrag im Programm und verlinken ihn auf deiner Visitenkarte. Teile deinen Clip mit deinem eigenen Link: Wer darüber zum Infoabend kommt, wird dir zugeordnet.</p>
+        <a class="btn btn-gold" href="../mein-profil.html">Meinen Beitrag einreichen <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="steps">
+        <li><span class="num">1</span><span><strong>Aufnehmen</strong>Querformat, ruhiger Hintergrund, Handy reicht. Höchstens 60 Sekunden.</span></li>
+        <li><span class="num">2</span><span><strong>Einreichen</strong>Zukunftsfeld wählen, „Sucht“ und „Bietet“ in je einem Satz. Eigenes Angebot wird als Werbung gekennzeichnet.</span></li>
+        <li><span class="num">3</span><span><strong>Gesendet werden</strong>Nach kurzer Prüfung läuft dein Beitrag im Programm und bleibt in der Mediathek.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap">
+      <h2>Nicht nur zuschauen. <em>Live dabei sein.</em></h2>
+      <p class="lead">Jeden Mittwoch um 18 Uhr senden wir den Infoabend live. Mit Einladung bist du direkt dabei, stellst Fragen und lernst die Mitglieder kennen. Kostenfrei, ohne Verpflichtung.</p>
+      <div class="row">
+        <a class="btn btn-gold" href="../index.html#infoabend">Einladung anfordern <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="../veranstaltungen.html">Alle Events</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="../assets/oikania-logo-2026.png" alt="" width="28" height="28">© 2026 OIKANIA TV · Gemeinsam Zukunft gestalten</span>
+    <nav aria-label="Rechtliches">
+      <a href="mailto:info@oikania.com">Kontakt</a>
+      <a href="../impressum.html">Impressum</a>
+      <a href="../datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+/* ===== Einstellungen =====
+   LIVE_API / LIVE_PLAYER: eigener Live-Server livetv.oikania.com. Die Seite fragt alle 20 Sekunden,
+   ob gerade gesendet wird. Wenn ja, zeigt der Player die Live-Sendung statt des Programms.
+   LIVE_HLS: Sobald der eigene Live-Server läuft, hier die HLS-Adresse eintragen,
+   z. B. 'https://live.oikania.com/hls/sendung/index.m3u8'. Dann spielt der Player
+   mittwochs ab 18 Uhr den Livestream statt des Hinweises auf die Einladung.
+   Vorschau des Live-Modus ohne Mittwoch: tv/?live=1 aufrufen. */
+var TV = {
+  LIVE_API: 'https://livetv.oikania.com/api/status',
+  LIVE_PLAYER: 'https://livetv.oikania.com/watch/?embed=1',
+  LIVE_HLS: '',
+  LIVE_DAY: 3,              // 0 = Sonntag … 3 = Mittwoch
+  LIVE_START: 18 * 60,      // 18:00 Uhr (Berliner Zeit)
+  LIVE_END: 19 * 60 + 30,   // 19:30 Uhr
+  EPOCH: Date.UTC(2026, 9, 1) // Bezugspunkt der Sendeschleife, nicht ändern
+};
+
+// Beiträge: Datei (ohne Endung) in videos/ und posters/, Länge in Sekunden
+var C = {
+  film:      { f: 'erklaerfilm-system', s: 60.48 },
+  live:      { f: 'infoabend-live', s: 25.52 },
+  trailer:   { f: 'infoabend-trailer', s: 17 },
+  buehne:    { f: 'buehne-60-sekunden', s: 15 },
+  karte:     { f: 'visitenkarte', s: 15 },
+  energie:   { f: 'feld-energie', s: 13.52 },
+  geld:      { f: 'feld-geld', s: 13.52 },
+  community: { f: 'feld-community', s: 13.52 },
+  wohnen:    { f: 'feld-leben-wohnen', s: 13.52 },
+  wirtschaft:{ f: 'feld-wirtschaft', s: 13.52 },
+  marketing: { f: 'feld-marketing', s: 13.52 }
+};
+// Sendeschleife: läuft rund um die Uhr, für alle Zuschauer synchron
+var LOOP = [
+  { c: 'trailer',    k: 'Infoabend', t: 'Was du als Mitglied bekommst' },
+  { c: 'energie',    k: 'Zukunftsfeld · Energie', t: 'Mehr Unabhängigkeit in der Versorgung' },
+  { c: 'buehne',     k: '60 Sekunden Bühne', t: 'Neue Mitglieder stellen sich vor' },
+  { c: 'geld',       k: 'Zukunftsfeld · Geld', t: 'Gemeinschaftliche Modelle, offen besprochen' },
+  { c: 'karte',      k: 'Gründungsphase', t: 'Partner-Visitenkarte jetzt kostenlos' },
+  { c: 'community',  k: 'Zukunftsfeld · Community', t: 'Aus Begegnungen werden Kooperationen' },
+  { c: 'wohnen',     k: 'Zukunftsfeld · Leben & Wohnen', t: 'Wohnen, Arbeiten und Gemeinschaft zusammen denken' },
+  { c: 'film',       k: 'Erklärfilm', t: 'So sendet OIKANIA TV' },
+  { c: 'wirtschaft', k: 'Zukunftsfeld · Wirtschaft', t: 'Unternehmertum, KI und Vernetzung' },
+  { c: 'marketing',  k: 'Zukunftsfeld · Marketing', t: 'Reichweite teilen statt allein kämpfen' }
+];
+var EPS = [
+  { field: 'Community', format: 'Infoabend', title: 'Ein Ort, an dem dein Können sichtbar wird', c: 'trailer' },
+  { field: 'Community', format: 'Infoabend · Ausschnitt', title: 'So läuft der Infoabend am Mittwoch', c: 'live' },
+  { field: 'Energie', format: 'Feld erklärt', title: 'Intelligente Versorgung für mehr Unabhängigkeit', c: 'energie' },
+  { field: 'Geld', format: 'Feld erklärt', title: 'Gemeinschaftliche Modelle, offen besprochen', c: 'geld' },
+  { field: 'Community', format: 'Feld erklärt', title: 'Aus Begegnungen werden Kooperationen', c: 'community' },
+  { field: 'Leben & Wohnen', format: 'Feld erklärt', title: 'Wohnen, Arbeiten und Gemeinschaft zusammen denken', c: 'wohnen' },
+  { field: 'Wirtschaft', format: 'Feld erklärt', title: 'Unternehmertum, KI und Vernetzung', c: 'wirtschaft' },
+  { field: 'Marketing', format: 'Feld erklärt', title: 'Reichweite teilen statt allein kämpfen', c: 'marketing' },
+  { field: 'Wirtschaft', format: 'Erklärfilm', title: 'So sendet OIKANIA TV', c: 'film' },
+  { field: 'Energie', format: '60 Sekunden Bühne', title: 'Sucht Partner für ein PV-Projekt mit Speicher', c: 'buehne' },
+  { field: 'Marketing', format: 'Sonderaktion', title: 'Deine Partner-Visitenkarte, jetzt kostenlos', c: 'karte' }
+];
+var FIELDS = ['Alle', 'Energie', 'Geld', 'Community', 'Leben & Wohnen', 'Wirtschaft', 'Marketing'];
+var TICK = [['Sucht', 'Partner für ein PV-Projekt mit Speicher'], ['Bietet', 'KI-Automatisierung für kleine Betriebe'], ['Neue Verbindung', 'Zwei Mitglieder, ein gemeinsames Angebot'], ['Mittwoch 18:00', 'Infoabend live, online und kostenfrei'], ['Gründungsphase', 'Partner-Visitenkarte jetzt kostenlos']];
+
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var v = $('vid'), frame = $('frame'), screen = $('screen');
+  var TOTAL = LOOP.reduce(function (a, x) { return a + C[x.c].s; }, 0);
+  var mode = 'prog', cur = -1, curEp = null, liveDismissed = false, started = false, hls = null;
+  var forceLive = /[?&]live=1/.test(location.search);
+
+  function src(c) { return 'videos/' + C[c].f + '.mp4'; }
+  function poster(c) { return 'posters/' + C[c].f + '.jpg'; }
+  function hm(d) { return d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' }); }
+  function mmss(s) { s = Math.round(s); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+
+  // Wo steht die Sendeschleife gerade?
+  function where(t) {
+    var pos = (((t - TV.EPOCH) / 1000) % TOTAL + TOTAL) % TOTAL;
+    for (var i = 0; i < LOOP.length; i++) { var d = C[LOOP[i].c].s; if (pos < d) return { i: i, off: pos }; pos -= d; }
+    return { i: 0, off: 0 };
+  }
+
+  // Berliner Zeit und Live-Fenster
+  function berlin(d) {
+    var p = {}; new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', weekday: 'short', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' })
+      .formatToParts(d).forEach(function (x) { p[x.type] = x.value; });
+    var wd = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(p.weekday);
+    return { wd: wd, sec: (+p.hour) * 3600 + (+p.minute) * 60 + (+p.second) };
+  }
+  function liveState(now) {
+    var b = berlin(now), start = TV.LIVE_START * 60, end = TV.LIVE_END * 60;
+    var days = (TV.LIVE_DAY - b.wd + 7) % 7;
+    var live = forceLive || (days === 0 && b.sec >= start && b.sec < end);
+    if (days === 0 && b.sec >= end) days = 7;
+    var until = days * 86400 + start - b.sec;
+    if (until < 0) until += 7 * 86400;
+    return { live: live, until: until };
+  }
+
+  function zap() { var s = $('static'); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); }
+
+  function setInfo(badgeType, kind, title, meta) {
+    var b = $('badge'); b.className = 'badge' + (badgeType === 'live' ? ' live' : badgeType === 'media' ? ' media' : '');
+    b.textContent = '';
+    if (badgeType === 'live') { var d = document.createElement('span'); d.className = 'dot'; b.appendChild(d); }
+    b.appendChild(document.createTextNode(badgeType === 'live' ? 'Live' : badgeType === 'media' ? 'Mediathek' : 'Jetzt'));
+    $('now-kind').textContent = kind; $('now-title').textContent = title; $('now-meta').textContent = meta || '';
+    $('dock-title').textContent = title;
+  }
+
+  function play() {
+    if (mode === 'live' && $('live-frame').classList.contains('on')) return;
+    var p = v.play();
+    if (p && p.catch) p.catch(function () { $('cover-play').classList.add('on'); });
+  }
+
+  function load(file, off, posterUrl) {
+    zap();
+    if (hls) { hls.destroy(); hls = null; }
+    v.poster = posterUrl || '';
+    v.src = file;
+    v.addEventListener('loadedmetadata', function once() {
+      v.removeEventListener('loadedmetadata', once);
+      if (off > 0.3) { try { v.currentTime = off; } catch (e) {} }
+      play();
+    });
+    v.load();
+  }
+
+  // Laufendes Programm einschalten
+  function tune(nextIfEnded) {
+    hideStream();
+    mode = 'prog'; curEp = null;
+    v.controls = false;
+    $('back').classList.remove('on');
+    var w = where(Date.now());
+    if (nextIfEnded && w.i === cur && w.off > C[LOOP[cur].c].s - 2) { w = { i: (cur + 1) % LOOP.length, off: 0 }; }
+    cur = w.i;
+    var item = LOOP[cur];
+    setInfo('prog', item.k, item.t, 'seit ' + hm(new Date(Date.now() - w.off * 1000)) + ' Uhr · ' + mmss(C[item.c].s));
+    load(src(item.c), w.off, poster(item.c));
+    renderEpg();
+  }
+
+  // Mediathek-Beitrag abspielen
+  function playEp(i) {
+    var e = EPS[i];
+    hideStream();
+    mode = 'media'; curEp = i;
+    v.controls = true;
+    $('back').classList.add('on');
+    $('cover-live').classList.remove('on');
+    setInfo('media', e.field + ' · ' + e.format, e.title, mmss(C[e.c].s));
+    load(src(e.c), 0, poster(e.c));
+    v.muted = false; syncSound();
+  }
+
+  // Live-Sendung vom eigenen Server (LiveKit, eingebettete Zuschauerseite)
+  var stream = null;
+  function hideStream() {
+    var f = $('live-frame');
+    if (f.classList.contains('on')) { f.classList.remove('on'); f.src = 'about:blank'; }
+    frame.classList.remove('is-stream');
+  }
+  function showStream() {
+    if (!stream) return;
+    mode = 'live'; curEp = null;
+    v.pause(); v.controls = false;
+    $('back').classList.remove('on');
+    $('cover-live').classList.remove('on'); $('cover-play').classList.remove('on');
+    var f = $('live-frame');
+    if (!f.classList.contains('on')) { zap(); f.src = TV.LIVE_PLAYER; f.classList.add('on'); }
+    frame.classList.add('is-stream');
+    started = true;
+    var t = stream.startedAt ? new Date(stream.startedAt) : null;
+    setInfo('live', 'Live · OIKANIA TV', stream.title || 'Live aus dem Netzwerk', t && !isNaN(t) ? 'seit ' + hm(t) + ' Uhr' : 'jetzt');
+    $('bar').style.width = '100%';
+  }
+  function applyStream(s) {
+    var was = !!stream;
+    stream = s && s.live ? s : null;
+    if (stream && (!was || mode === 'live')) { if (mode !== 'media') showStream(); }
+    else if (!stream && was) { if (mode === 'live') tune(); }
+    tick();
+  }
+  function checkStream() {
+    if (!TV.LIVE_API || !window.fetch) return;
+    fetch(TV.LIVE_API, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(applyStream)
+      .catch(function () { applyStream(null); });
+  }
+
+  // Live-Sendung (eigener Server, HLS)
+  function playLive() {
+    mode = 'live'; v.controls = false;
+    $('back').classList.remove('on');
+    setInfo('live', 'Live · Infoabend', 'OIKANIA kostenfrei kennenlernen', 'Mittwoch 18:00 Uhr');
+    zap();
+    if (v.canPlayType('application/vnd.apple.mpegurl')) { v.src = TV.LIVE_HLS; play(); return; }
+    var s = document.createElement('script');
+    s.src = 'https://cdnjs.cloudflare.com/ajax/libs/hls.js/1.5.13/hls.min.js';
+    s.onload = function () {
+      if (!window.Hls || !Hls.isSupported()) { tune(); return; }
+      hls = new Hls({ liveSyncDurationCount: 3 });
+      hls.on(Hls.Events.ERROR, function (_, d) { if (d.fatal) { hls.destroy(); hls = null; tune(); } });
+      hls.loadSource(TV.LIVE_HLS); hls.attachMedia(v); play();
+    };
+    s.onerror = function () { tune(); };
+    document.head.appendChild(s);
+  }
+
+  v.addEventListener('ended', function () {
+    if (mode === 'media') { if (stream) showStream(); else tune(); return; }
+    if (mode === 'prog') tune(true);
+  });
+  v.addEventListener('playing', function () { started = true; $('cover-play').classList.remove('on'); });
+  v.addEventListener('timeupdate', function () {
+    if (!v.duration || !isFinite(v.duration)) return;
+    $('bar').style.width = (100 * v.currentTime / v.duration) + '%';
+  });
+  // Uhr-Abgleich: falls der Player hinterherhängt, wieder auf Sendezeit springen
+  setInterval(function () {
+    if (mode !== 'prog' || v.paused || cur < 0) return;
+    var w = where(Date.now());
+    if (w.i === cur && Math.abs(w.off - v.currentTime) > 4) { try { v.currentTime = w.off; } catch (e) {} }
+  }, 15000);
+
+  $('big-play').addEventListener('click', function () { $('cover-play').classList.remove('on'); if (mode === 'prog') tune(); else play(); });
+  $('back').addEventListener('click', function () { if (stream) showStream(); else tune(); });
+  $('live-dismiss').addEventListener('click', function () { liveDismissed = true; $('cover-live').classList.remove('on'); });
+
+  function syncSound() {
+    $('sound').setAttribute('aria-pressed', String(!v.muted));
+    $('sound-txt').textContent = v.muted ? 'Ton an' : 'Ton aus';
+    $('sound').setAttribute('aria-label', v.muted ? 'Ton einschalten' : 'Ton ausschalten');
+    $('snd-wave').setAttribute('d', v.muted ? 'M23 9l-6 6M17 9l6 6' : 'M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14');
+  }
+  $('sound').addEventListener('click', function () { v.muted = !v.muted; if (v.paused) play(); syncSound(); });
+  v.addEventListener('volumechange', syncSound);
+  $('full').addEventListener('click', function () {
+    var el = frame;
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (el.requestFullscreen) el.requestFullscreen().catch(function () {});
+    else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+  });
+
+  // Programmvorschau (EPG) mit echten Uhrzeiten
+  function renderEpg() {
+    var now = Date.now(), w = where(now), ol = $('epg'); ol.textContent = '';
+    var t = now - w.off * 1000, ls = liveState(new Date(now));
+    var liveAt = now + ls.until * 1000, liveShown = false;
+    for (var n = 0; n < 7; n++) {
+      var i = (w.i + n) % LOOP.length, item = LOOP[i];
+      if (!liveShown && !ls.live && t >= liveAt) { ol.appendChild(row(new Date(liveAt), 'Live', 'Infoabend: OIKANIA kennenlernen', 'live-row')); liveShown = true; break; }
+      ol.appendChild(row(new Date(t), item.k, item.t, n === 0 && mode === 'prog' ? 'now' : ''));
+      t += C[item.c].s * 1000;
+    }
+    $('clock').textContent = hm(new Date(now)) + ' Uhr';
+  }
+  function row(d, k, title, cls) {
+    var li = document.createElement('li'); if (cls) li.className = cls;
+    var tt = document.createElement('span'); tt.className = 't'; tt.textContent = hm(d);
+    var x = document.createElement('span');
+    var kk = document.createElement('span'); kk.className = 'k'; kk.textContent = k;
+    var nn = document.createElement('span'); nn.className = 'n'; nn.textContent = title;
+    x.appendChild(kk); x.appendChild(nn); li.appendChild(tt); li.appendChild(x);
+    if (cls === 'now') li.setAttribute('aria-current', 'true');
+    return li;
+  }
+
+  // Countdown und Live-Umschaltung
+  var wasLive = null;
+  function tick() {
+    var ls = liveState(new Date()), onAir = !!stream;
+    var s = ls.until, d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    $('cd-panel').classList.toggle('is-live', ls.live || onAir);
+    if (onAir) {
+      $('cd-label').textContent = 'Gerade auf Sendung'; $('cd-title').textContent = stream.title || 'OIKANIA TV live';
+      $('cd').hidden = true; $('cd-btn').firstChild.nodeValue = 'Jetzt live zuschauen '; $('cd-btn').setAttribute('href', '#programm');
+    } else if (ls.live) {
+      $('cd-label').textContent = 'Gerade auf Sendung'; $('cd-title').textContent = 'Infoabend live';
+      $('cd').hidden = true; $('cd-btn').firstChild.nodeValue = 'Jetzt dabei sein '; $('cd-btn').setAttribute('href', '../index.html#infoabend');
+    } else {
+      $('cd-label').textContent = 'Nächste Live-Sendung';
+      $('cd-title').textContent = d === 0 ? 'Infoabend, heute 18 Uhr' : d === 1 ? 'Infoabend, morgen 18 Uhr' : 'Infoabend, Mittwoch 18 Uhr';
+      $('cd').hidden = false; $('cd-btn').firstChild.nodeValue = 'Einladung anfordern '; $('cd-btn').setAttribute('href', '../index.html#infoabend');
+      $('cd-d').textContent = d; $('cd-h').textContent = String(h).padStart(2, '0');
+      $('cd-m').textContent = String(m).padStart(2, '0'); $('cd-s').textContent = String(sec).padStart(2, '0');
+    }
+    var key = ls.live + '|' + onAir;
+    if (key !== wasLive) {
+      wasLive = key;
+      if (onAir) { $('cover-live').classList.remove('on'); }
+      else if (ls.live && TV.LIVE_HLS) { if (mode !== 'media') playLive(); }
+      else if (ls.live) { if (!liveDismissed && mode !== 'media') $('cover-live').classList.add('on'); }
+      else { $('cover-live').classList.remove('on'); if (mode === 'live' && !stream) tune(); }
+    }
+  }
+
+  // Mediathek
+  var field = 'Alle';
+  function renderEps() {
+    var ch = $('chips'); ch.textContent = '';
+    FIELDS.forEach(function (f) {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip'; b.textContent = f;
+      b.setAttribute('aria-pressed', String(f === field));
+      b.addEventListener('click', function () { field = f; renderEps(); });
+      ch.appendChild(b);
+    });
+    var g = $('eps'); g.textContent = '';
+    EPS.forEach(function (e, i) {
+      if (field !== 'Alle' && e.field !== field) return;
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'card';
+      b.innerHTML = '<span class="th"><img alt="" loading="lazy" width="960" height="540"><span class="d"></span><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="#1a1407" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span></span><span class="b"><span class="m"></span><span class="n"></span></span>';
+      b.querySelector('img').src = poster(e.c);
+      b.querySelector('.d').textContent = mmss(C[e.c].s);
+      b.querySelector('.m').textContent = e.field + ' · ' + e.format;
+      b.querySelector('.n').textContent = e.title;
+      b.setAttribute('aria-label', e.title + ' abspielen');
+      b.addEventListener('click', function () { undock(true); playEp(i); $('programm').scrollIntoView({ behavior: 'smooth' }); });
+      g.appendChild(b);
+    });
+  }
+
+  // Laufband
+  var tr = $('track'); TICK.concat(TICK).forEach(function (t) {
+    var s = document.createElement('span'), st = document.createElement('strong'); st.textContent = t[0];
+    s.appendChild(st); s.appendChild(document.createTextNode(' · ' + t[1])); tr.appendChild(s);
+  });
+
+  // Mini-Fenster: verschiebbar, Größe änderbar, Position gemerkt (Schlüssel oikLive)
+  var dismissed = false, docked = false;
+  function applySaved() {
+    try {
+      var s = JSON.parse(localStorage.getItem('oikLive') || 'null');
+      if (s && s.l) { frame.style.left = s.l; frame.style.top = s.t; frame.style.width = s.w; frame.style.right = 'auto'; frame.style.bottom = 'auto'; clamp(); }
+    } catch (e) {}
+  }
+  function dock() { if (docked || dismissed || !started) return; docked = true; frame.classList.add('docked'); applySaved(); }
+  function undock(scrollBack) { if (!docked) return; docked = false; frame.classList.remove('docked'); frame.removeAttribute('style'); }
+  function clamp() {
+    var r = frame.getBoundingClientRect(), W = innerWidth, H = innerHeight;
+    if (r.width > W - 8) { frame.style.width = (W - 8) + 'px'; r = frame.getBoundingClientRect(); }
+    frame.style.left = Math.min(Math.max(0, r.left), Math.max(0, W - r.width)) + 'px';
+    frame.style.top = Math.min(Math.max(0, r.top), Math.max(0, H - r.height)) + 'px';
+    frame.style.right = 'auto'; frame.style.bottom = 'auto';
+  }
+  function save() { try { localStorage.setItem('oikLive', JSON.stringify({ l: frame.style.left, t: frame.style.top, w: frame.style.width })); } catch (e) {} }
+  function fix() { var r = frame.getBoundingClientRect(); frame.style.left = r.left + 'px'; frame.style.top = r.top + 'px'; frame.style.right = 'auto'; frame.style.bottom = 'auto'; frame.style.width = r.width + 'px'; }
+  function drag(el, move) {
+    el.addEventListener('pointerdown', function (e) {
+      if (!docked || e.target.closest('button')) return;
+      e.preventDefault(); fix();
+      var sx = e.clientX, sy = e.clientY, r = frame.getBoundingClientRect();
+      frame.classList.add('dragging'); el.setPointerCapture(e.pointerId);
+      function mv(ev) { move(ev.clientX - sx, ev.clientY - sy, r); }
+      function up() { frame.classList.remove('dragging'); el.removeEventListener('pointermove', mv); el.removeEventListener('pointerup', up); el.removeEventListener('pointercancel', up); clamp(); save(); }
+      el.addEventListener('pointermove', mv); el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up);
+    });
+  }
+  drag($('dock-bar'), function (dx, dy, r) { frame.style.left = (r.left + dx) + 'px'; frame.style.top = (r.top + dy) + 'px'; });
+  drag($('lb-resize'), function (dx, dy, r) {
+    var w = Math.max(180, Math.min(innerWidth * 0.95, (innerHeight - 60) * 16 / 9, r.width + (Math.abs(dx) > Math.abs(dy * 16 / 9) ? dx : dy * 16 / 9)));
+    frame.style.width = w + 'px';
+  });
+  addEventListener('resize', function () { if (docked && frame.style.left) clamp(); });
+  $('dock-close').addEventListener('click', function () { dismissed = true; undock(); if (mode === 'prog' || mode === 'live') v.muted = true; });
+  $('dock-up').addEventListener('click', function () { undock(); $('programm').scrollIntoView({ behavior: 'smooth' }); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) {
+      var vis = en[0].intersectionRatio;
+      if (vis < 0.3 && !v.paused) dock();
+      if (vis >= 0.3) { undock(); dismissed = false; }
+    }, { threshold: [0, 0.3, 0.6] }).observe(screen);
+  }
+
+  // Start
+  renderEps(); syncSound(); tune(); tick(); renderEpg(); checkStream();
+  setInterval(checkStream, 20000);
+  setInterval(tick, 1000);
+  setInterval(renderEpg, 10000);
+})();
+</script>
+<script src="../assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+# Lädt den Ordner site/ automatisch auf den Testserver oikania.info (IONOS, SFTP).
+# Läuft bei jeder Änderung an site/ auf main und lässt sich unter "Actions" auch von Hand starten.
+# Zugangsdaten nur als Repository-Secrets: SFTP_SERVER, SFTP_BENUTZER, SFTP_PASSWORT.
+# Es wird nichts auf dem Server gelöscht, nur neu geschrieben oder überschrieben.
+name: Testserver oikania.info
+
+on:
+  push:
+    branches: [main]
+    paths: ['site/**', '.github/workflows/testserver.yml']
+  workflow_dispatch:
+
+concurrency:
+  group: testserver
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: lftp installieren
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Hochladen nach oikania.info
+        env:
+          SFTP_SERVER: ${{ secrets.SFTP_SERVER }}
+          SFTP_BENUTZER: ${{ secrets.SFTP_BENUTZER }}
+          SFTP_PASSWORT: ${{ secrets.SFTP_PASSWORT }}
+        run: |
+          set -euo pipefail
+          for v in SFTP_SERVER SFTP_BENUTZER SFTP_PASSWORT; do
+            [ -n "${!v}" ] || { echo "::error::Secret $v fehlt (Settings > Secrets and variables > Actions)"; exit 1; }
+          done
+          HOST="${SFTP_SERVER#sftp://}"; HOST="${HOST%%/*}"
+          export LFTP_PASSWORD="$SFTP_PASSWORT"
+          OPTS='set sftp:auto-confirm yes; set net:max-retries 2; set net:timeout 30; set cmd:fail-exit yes'
+          run() { lftp --env-password -u "$SFTP_BENUTZER" "sftp://$HOST" -e "$OPTS; $1; bye"; }
+
+          # Sicherheitsprüfung: Wohin wird geschrieben?
+          LISTE=$(run 'cls -1a' | sed 's#/$##' | grep -vxE '\.|\.\.' || true)
+          echo "Startordner enthält:"; echo "$LISTE" | sed 's/^/  /'
+          if echo "$LISTE" | grep -qx 'oikania-info'; then
+            ZIEL='oikania-info'
+          else
+            ERLAUBT=$( (ls -A site; echo logs) | sort -u)
+            FREMD=$(echo "$LISTE" | grep -v '^$' | grep -vxF -f <(echo "$ERLAUBT") || true)
+            if [ -n "$FREMD" ]; then
+              echo "::error::Abbruch: Im Startordner liegen fremde Dateien/Ordner (z. B. andere Websites). Der SFTP-Benutzer muss auf /oikania-info beschränkt sein."
+              echo "$FREMD" | sed 's/^/  fremd: /'
+              exit 1
+            fi
+            ZIEL='.'
+          fi
+          echo "Ziel: $ZIEL"
+          run "mirror -R --no-perms --parallel=4 --exclude-glob .DS_Store site/ $ZIEL/"
+          echo "Fertig: https://oikania.info/"

@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OIKANIA KIDS &amp; CARE</title>
+<meta name="description" content="OIKANIA KIDS &amp; CARE: Mit 1 € im Monat oder mehr Kinderprojekte und soziale Projekte vor Ort unterstützen. Projektpaten begleiten jedes Vorhaben.">
+<link rel="canonical" href="https://oikania.com/kids.html">
+<link rel="icon" type="image/png" href="assets/favicon-2026.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1a1f41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="OIKANIA">
+<meta property="og:title" content="OIKANIA KIDS &amp; CARE – 1 € im Monat. Oder mehr.">
+<meta property="og:description" content="Kinderprojekte und soziale Projekte vor Ort unterstützen, begleitet von Projektpaten.">
+<meta property="og:url" content="https://oikania.com/kids.html">
+<meta property="og:image" content="https://oikania.com/assets/kids-garten.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Gleiche Farben, Schriften, Kopf- und Fußzeile wie die OIKANIA-Startseite (index.html). */
+:root {
+  --paper: #f3f4f8; --card: #ffffff; --ink: #171b34; --muted: #4f5470;
+  --forest: #1a1f41; --stage: #1a1f41; --on-stage: #eef0f8; --on-stage-muted: #bcc0da;
+  --brass: #b9822c; --brass-soft: #f3e6cf; --line: #d9dcea;
+  /* zarte Akzentflächen für die Werte-Karten (K-I-D-S / C-A-R-E) */
+  --t1: #fbeee3; --t2: #eeeafb; --t3: #e4f3ee; --t4: #fbf3dc;
+  --t1-ink: #a2552a; --t2-ink: #5b4aa8; --t3-ink: #2f7a62; --t4-ink: #8a6420;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+    --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+    --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+    --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+  --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+  --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+  --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--stage); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(34px, 4.6vw, 54px); }
+h3 { font-size: 26px; }
+h2 em, h1 em { color: var(--brass); }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; }
+.fine { font-size: 14px; color: var(--muted); }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 50; background: var(--card); padding: 10px 14px; border-radius: 8px; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; transition: transform .15s ease, background .15s ease; cursor: pointer; font-family: inherit; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--brass); color: #1a1407; }
+.btn-gold:hover { background: #d29a3d; }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-small { padding: 9px 16px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* Kopfzeile wie Startseite */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--stage); color: var(--on-stage); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 44px; width: auto; max-width: 160px; object-fit: contain; }
+.brand b { display: block; font-size: 18px; letter-spacing: 0.14em; }
+.brand small { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-stage-muted); }
+.links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.links a { text-decoration: none; color: var(--on-stage-muted); white-space: nowrap; }
+.links a:hover, .links a[aria-current] { color: var(--on-stage); }
+.links .btn { color: #1a1407; padding: 10px 18px; font-size: 15px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; padding: 10px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 15px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 10px); background: var(--stage); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 10px; display: grid; min-width: 220px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.menu-panel a { padding: 10px 12px; text-decoration: none; border-radius: 8px; }
+.menu-panel a:hover { background: rgba(255,255,255,.07); }
+@media (max-width: 1300px) { .links { display: none; } .menu { display: block; } }
+
+/* Unterseiten-Leiste KIDS & CARE */
+.subnav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 73px); z-index: 15; }
+.subnav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.subnav .wrap::-webkit-scrollbar { display: none; }
+.subnav a { flex: none; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; color: var(--muted); }
+.subnav a:hover { background: var(--paper); color: var(--ink); }
+.subnav .tag { color: var(--brass); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; padding-left: 0; }
+
+/* Bühne mit Foto */
+.hero { position: relative; color: var(--on-stage); background: var(--stage) url("assets/kids-hero.webp") center 30% / cover no-repeat; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(17,22,50,.86) 0%, rgba(17,22,50,.62) 32%, rgba(17,22,50,.25) 58%, rgba(17,22,50,.78) 100%); }
+.hero .wrap { position: relative; display: grid; gap: 22px; padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px); }
+.hero h1 { font-size: clamp(46px, 6.6vw, 86px); }
+.hero .lead { color: #e2e5f4; max-width: 56ch; }
+.hero .lead strong { color: #fff; }
+.hero .fine { color: var(--on-stage-muted); }
+.hero .fine a { color: var(--on-stage); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn-ghost, .final .btn-ghost { color: var(--on-stage); }
+#kontakt .btn-ghost { color: var(--ink); }
+.entries { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(40px, 10vw, 140px); }
+.entry { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 34px); border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: rgba(26,31,65,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.entry.care { background: rgba(20,58,52,.82); }
+.entry h2 { font-size: clamp(34px, 4vw, 48px); }
+.entry p { color: #dfe2f2; }
+.entry .btn { justify-self: start; }
+@media (max-width: 760px) { .entries { grid-template-columns: 1fr; } }
+
+/* 1 € im Monat */
+.abo { background: var(--card); border-block: 1px solid var(--line); }
+.abo-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+.abo-copy { display: grid; gap: 16px; }
+.amount { border: 1.5px solid var(--brass); border-radius: 22px; padding: clamp(24px, 3vw, 36px); background: var(--paper); display: grid; gap: 10px; justify-items: start; }
+.amount .price { font-family: var(--display); font-size: clamp(64px, 8vw, 96px); line-height: 1; color: var(--brass); }
+.amount .unit { font-weight: 600; }
+/* Spendenstand „Schon im Topf“ (Daten: Supabase-Funktion spendenstand, Quelle PayPal) */
+.topf { width: 100%; display: grid; gap: 6px; padding: 0 0 20px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.topf[hidden] { display: none; }
+.topf .label { display: flex; align-items: center; gap: 8px; }
+.topf .live { width: 8px; height: 8px; border-radius: 50%; background: #2f9e6e; box-shadow: 0 0 0 0 rgba(47,158,110,.5); animation: puls 2s infinite; }
+@keyframes puls { 70% { box-shadow: 0 0 0 8px rgba(47,158,110,0); } 100% { box-shadow: 0 0 0 0 rgba(47,158,110,0); } }
+.topf .summe { font-family: var(--display); font-size: clamp(52px, 6.4vw, 76px); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.topf .info { font-size: 15px; color: var(--muted); }
+.topf .info b { color: var(--ink); font-weight: 600; }
+.topf .stand { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .topf .live { animation: none; } }
+@media (max-width: 860px) { .abo-grid { grid-template-columns: 1fr; } }
+
+/* Werte */
+.values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.value { border-radius: 18px; padding: 26px; display: grid; gap: 10px; align-content: start; border: 1px solid var(--line); }
+.value .letter { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 26px; background: var(--card); }
+.value h3 { font-style: italic; }
+.value p { color: var(--muted); font-size: 16px; }
+.value:nth-child(1) { background: var(--t1); } .value:nth-child(1) .letter { color: var(--t1-ink); }
+.value:nth-child(2) { background: var(--t2); } .value:nth-child(2) .letter { color: var(--t2-ink); }
+.value:nth-child(3) { background: var(--t3); } .value:nth-child(3) .letter { color: var(--t3-ink); }
+.value:nth-child(4) { background: var(--t4); } .value:nth-child(4) .letter { color: var(--t4-ink); }
+@media (max-width: 1000px) { .values { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+
+/* Foto-Geschichte */
+.story { display: grid; grid-template-columns: 1.15fr .85fr; border-radius: 24px; overflow: hidden; background: var(--stage); color: var(--on-stage); margin: 0; }
+.story img { width: 100%; height: 100%; object-fit: cover; min-height: 280px; }
+.story figcaption { padding: clamp(26px, 4vw, 48px); display: grid; gap: 14px; align-content: center; }
+.story h3 { font-size: clamp(30px, 3.4vw, 42px); }
+.story h3 em { color: var(--brass); }
+.story p { color: var(--on-stage-muted); }
+@media (max-width: 800px) { .story { grid-template-columns: 1fr; } }
+
+/* Projektblog */
+.blog-band { background: var(--card); border-block: 1px solid var(--line); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filters button { font: 600 14px var(--body); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--stage); color: var(--on-stage); border-color: var(--stage); }
+.posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.post { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--paper); display: grid; gap: 10px; align-content: start; }
+.post[hidden] { display: none; }
+.post .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.post .meta .label { font-size: 12px; }
+.post .cat { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 2px 9px; border-radius: 999px; background: var(--t2); color: var(--t2-ink); }
+.post .cat.care { background: var(--t3); color: var(--t3-ink); }
+.post p { color: var(--muted); font-size: 16px; }
+.post details summary { cursor: pointer; font-weight: 600; color: var(--brass); font-size: 15px; }
+.post details p { margin-top: 10px; }
+.post details a { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--brass); }
+@media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
+
+/* Menschen */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.person { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.avatar { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-weight: 700; font-size: 16px; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person h3 { font-size: 24px; }
+.person .role { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+.person .role b { color: var(--brass); font-weight: 600; letter-spacing: .06em; }
+.person .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.person .btn { padding: 7px 14px; font-size: 14px; }
+.person .btn-ghost { color: var(--ink); border-color: var(--line); }
+@media (max-width: 420px) { .people { grid-template-columns: 1fr; } .person { grid-template-columns: 1fr; } }
+.sub-head { margin: 56px 0 22px; display: grid; gap: 10px; }
+.sub-head h3 { font-size: clamp(28px, 3vw, 36px); }
+
+/* Schluss */
+.final { background: var(--stage); color: var(--on-stage); text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; }
+.final .lead { color: var(--on-stage-muted); }
+.final .hero-actions { justify-content: center; }
+
+footer { background: var(--stage); color: var(--on-stage-muted); border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand img { width: 28px; height: 28px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--on-stage); }
+section[id] { scroll-margin-top: 140px; }
+.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--brass-soft);color:var(--brass);font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.links a:has(.soon){position:relative;white-space:nowrap}
+.links .soon{position:absolute;left:50%;bottom:100%;margin:0 0 3px;transform:translateX(-50%);font-size:10px;padding:0 6px}
+.menu-panel a:has(.soon){white-space:nowrap;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:3px}
+.menu-panel .soon{margin-left:0}
+</style>
+<link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#so-gehts">So funktioniert's</a>
+      <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+      <a href="kids.html" aria-current="page">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#so-gehts">So funktioniert's</a>
+        <a href="index.html#zukunftsfelder">Zukunftsfelder</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="tv/">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+        <a href="kids.html" aria-current="page">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<nav class="subnav" aria-label="KIDS &amp; CARE">
+  <div class="wrap">
+    <a class="tag" href="#oben">KIDS &amp; CARE</a>
+    <a href="#unterstuetzen">1 € im Monat</a>
+    <a href="#kids">KIDS</a>
+    <a href="#care">CARE</a>
+    <a href="#projektblog">Projektblog</a>
+    <a href="#kontakt">Kontakt &amp; Partner</a>
+  </div>
+</nav>
+
+<main id="inhalt">
+  <section class="hero" id="oben">
+    <div class="wrap">
+      <span class="label">OIKANIA KIDS &amp; CARE</span>
+      <h1>1 € im Monat. <em>Oder mehr.</em></h1>
+      <p class="lead">Was wäre, wenn jeder Mensch in Europa monatlich 1 € für Kinderprojekte und soziale Projekte geben würde? Rechnerisch wären das rund <strong>744 Millionen Euro im Monat</strong> oder <strong>8,9 Milliarden Euro im Jahr</strong>.</p>
+      <p class="fine">Gedankenexperiment vor möglichen Kosten. Grundlage: <a href="https://data.un.org/legacy/en/reg/g150.html" rel="noopener">UN-Bevölkerungsdaten für Europa, 2025</a>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="#unterstuetzen">Monatlich unterstützen <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#projektblog">Projekte ansehen</a>
+      </div>
+      <div class="entries">
+        <article class="entry kids">
+          <h2>OIKANIA <em>KIDS</em></h2>
+          <p>Projekte, bei denen Kinder ihre Ideen einbringen und mitentscheiden.</p>
+          <a class="btn btn-gold btn-small" href="#kids">Kinderprojekte entdecken <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="entry care">
+          <h2>OIKANIA <em>CARE</em></h2>
+          <p>Soziale Projekte, die Menschen im Alltag unterstützen und zusammenbringen.</p>
+          <a class="btn btn-gold btn-small" href="#care">Soziale Projekte entdecken <span aria-hidden="true">→</span></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section abo" id="unterstuetzen">
+    <div class="wrap abo-grid">
+      <div class="abo-copy">
+        <span class="label">Unterstützen</span>
+        <h2>Jeden Monat <em>1 € oder mehr geben</em></h2>
+        <p class="lead">Unterstütze mit einem Beitrag Kinderprojekte von KIDS und soziale Projekte von CARE.</p>
+        <p class="lead">Unsere Projektpaten sollen dafür sorgen, dass jeder Euro seinem vorgesehenen Zweck zugutekommt. Sie begleiten die Projekte vor Ort und machen nachvollziehbar, welche Mittel angekommen sind und wofür sie eingesetzt wurden.</p>
+      </div>
+      <div class="amount">
+        <div class="topf" id="spendentopf" hidden aria-live="polite">
+          <span class="label">Bisheriges Guthaben</span>
+          <p class="summe" id="topf-summe">0 €</p>
+          <p class="info">aus <b id="topf-anzahl">0</b> <span id="topf-wort">Spenden</span></p>
+          <p class="stand" id="topf-stand"></p>
+        </div>
+        <p class="price">1 €</p>
+        <p class="unit">Unser Wunschbeitrag pro Monat</p>
+        <a class="btn btn-gold" href="https://www.paypal.com/donate/?hosted_button_id=2PVBXHY7X67ZG" rel="noopener">Mit PayPal spenden <span aria-hidden="true">→</span></a>
+        <p class="fine">Du bestätigst deine Spende direkt bei PayPal.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kids" aria-labelledby="kids-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">OIKANIA KIDS</span>
+        <h2 id="kids-titel">Wofür <em>KIDS</em> steht</h2>
+        <p class="lead">Kinder sollen erleben, dass ihre Ideen etwas verändern können. KIDS schafft Raum zum Zuhören, Ausprobieren und Mitgestalten.</p>
+      </div>
+      <div class="values">
+        <article class="value"><span class="letter" aria-hidden="true">K</span><h3>Kreativität</h3><p>Kinder dürfen ausprobieren, Fragen stellen und eigene Lösungen finden. Auch eine verrückte Idee darf der Anfang sein.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">I</span><h3>Individualität</h3><p>Jedes Kind bringt eigene Interessen und Stärken mit. Wir geben Kindern Raum, sie in ihrem Tempo zu entdecken.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">D</span><h3>Dialog</h3><p>Wir hören zu, fragen nach und beziehen Kinder bei Entscheidungen ein, die ihren Alltag betreffen.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">S</span><h3>Selbstvertrauen</h3><p>Kinder erleben, dass ihr Beitrag zählt. Sie dürfen sich etwas zutrauen, Fehler machen und es erneut versuchen.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <figure class="story">
+      <img src="assets/kids-garten.webp" alt="Kinder und Erwachsene lachen beim gemeinsamen Pflanzen im Nachbarschaftsgarten" width="1000" height="563" loading="lazy">
+      <figcaption>
+        <span class="label">Gemeinsam vor Ort</span>
+        <h3>Wie fühlt sich <em>Zusammenhalt</em> an?</h3>
+        <p>Wenn ein Kind seine Idee zeigen darf. Wenn jemand beim Pflanzen mit anpackt. Und wenn aus einem kurzen Hallo ein Nachmittag wird, an den sich alle gern erinnern.</p>
+      </figcaption>
+    </figure>
+  </div>
+
+  <section class="section" id="care" aria-labelledby="care-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">OIKANIA CARE</span>
+        <h2 id="care-titel">Wofür <em>CARE</em> steht</h2>
+        <p class="lead">CARE bringt Menschen zusammen, die vor Ort etwas für andere tun möchten. Du kannst eine Idee einbringen oder mit Zeit, Erfahrung und Material helfen.</p>
+      </div>
+      <div class="values">
+        <article class="value"><span class="letter" aria-hidden="true">C</span><h3>Chancen</h3><p>Wir öffnen Menschen den Zugang zu Unterstützung, Begegnung und neuen Möglichkeiten.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">A</span><h3>Achtsamkeit</h3><p>Wir hören zu und fragen, welche Hilfe sich die Menschen selbst wünschen.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">R</span><h3>Respekt</h3><p>Wir begegnen Menschen auf Augenhöhe und beziehen sie in Entscheidungen ein, die sie betreffen.</p></article>
+        <article class="value"><span class="letter" aria-hidden="true">E</span><h3>Engagement</h3><p>Wir bringen Zeit, Erfahrung und Mittel ein, damit aus einer Idee konkrete Hilfe vor Ort wird.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section blog-band" id="projektblog" aria-labelledby="blog-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Projektblog</span>
+        <h2 id="blog-titel">Was gerade <em>entsteht</em></h2>
+        <p class="lead">Wähle eine Kategorie und erfahre, worum es geht und wie du mitmachen kannst.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Kategorie wählen">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle anzeigen</button>
+        <button type="button" data-filter="kids" aria-pressed="false">Kinderprojekte</button>
+        <button type="button" data-filter="care" aria-pressed="false">Soziale Projekte</button>
+      </div>
+      <!-- Neuen Beitrag: einen <article class="post"> kopieren, data-cat auf "kids" oder "care" setzen, Texte ändern. -->
+      <div class="posts">
+        <article class="post" data-cat="kids">
+          <div class="meta"><span><span class="cat">KIDS</span> <span class="label">Auftakt · vorgesehen</span></span><time datetime="2026-11-12T17:00:00+01:00">Do., 12. November 2026 · 17 Uhr</time></div>
+          <h3>Wie alles beginnt</h3>
+          <p>Beim ersten Kennenlernen finden wir heraus, was jede Person mitbringt und wo wir gemeinsam anfangen können.</p>
+          <details><summary>Beitrag lesen</summary><p>Drei Fragen begleiten uns beim Auftakt: Was haben wir schon? Was können wir vorleben? Was können wir verändern? Aus den Antworten wählen wir einen ersten Schritt, der Kindern im Alltag mehr Raum für ihre Ideen gibt.</p></details>
+        </article>
+        <article class="post" data-cat="kids">
+          <div class="meta"><span><span class="cat">KIDS</span> <span class="label">Projektidee · Dialog</span></span><span>Kinderstimmen im Alltag</span></div>
+          <h3>Was würdest du ändern?</h3>
+          <p>Eine einfache Frage öffnet das Gespräch darüber, was Kinder in ihrer Schule oder ihrem Ort verändern möchten.</p>
+          <details><summary>Beitrag lesen</summary><p>In einer kleinen Gesprächsrunde könnten Kinder ihre Wünsche erzählen, aufschreiben oder zeichnen. Gemeinsam wählen sie eine Idee aus und besprechen mit Erwachsenen, was es für einen ersten Versuch braucht. Danach erfahren sie, was aus ihrem Vorschlag geworden ist.</p></details>
+        </article>
+        <article class="post" data-cat="kids">
+          <div class="meta"><span><span class="cat">KIDS</span> <span class="label">Projektidee · Kreativität</span></span><span>Gemeinsam ausprobieren</span></div>
+          <h3>Eine Werkstatt für Ideen</h3>
+          <p>Wie wäre ein Nachmittag, an dem Kinder selbst entscheiden, was sie bauen, erfinden oder gestalten?</p>
+          <details><summary>Beitrag lesen</summary><p>Papier, Karton, Stifte und Fundstücke können als Ausgangspunkt reichen. Erwachsene stellen Material bereit und helfen bei Bedarf. Am Ende entscheiden die Kinder selbst, ob sie zeigen möchten, was sie gebaut oder unterwegs entdeckt haben.</p></details>
+        </article>
+        <article class="post" data-cat="care">
+          <div class="meta"><span><span class="cat care">CARE</span> <span class="label">Projektidee</span></span><span>Nachbarschaft und Begegnung</span></div>
+          <h3>Ein Tisch für die Nachbarschaft</h3>
+          <p>Ein offener Treff für Menschen, die sich in ihrer Nachbarschaft mehr Austausch wünschen.</p>
+          <details><summary>Beitrag lesen</summary><p>Ein erster Nachmittag könnte in einem Gemeindehaus oder einem Café stattfinden. Gesucht wären ein Ort und Menschen, die den Treff gemeinsam vorbereiten und begleiten möchten.</p><a href="mailto:info@oikania.com?subject=OIKANIA%20CARE%20%E2%80%93%20Nachbarschaftstreff">Kontakt zum Projekt →</a></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="kontakt" aria-labelledby="kontakt-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Mitmachen</span>
+        <h2 id="kontakt-titel">Kontakt und <em>Mitmachen</em></h2>
+        <p class="lead">Schreib uns, welche Projektidee du hast oder bei welchem Projekt du mitmachen möchtest. Nenne gern den Ort und was du beitragen kannst.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="mailto:info@oikania.com?subject=OIKANIA%20%E2%80%93%20Projekt%20vorschlagen">Projekt vorschlagen</a>
+          <a class="btn btn-ghost" href="mailto:info@oikania.com?subject=OIKANIA%20%E2%80%93%20Bewerbung%20zur%20Projektmitarbeit">Für ein Projekt bewerben</a>
+        </div>
+      </div>
+
+      <div class="sub-head"><h3>Deine Ansprechpartner</h3></div>
+      <div class="people">
+        <article class="person"><span class="avatar" aria-hidden="true">SF</span><div><h3>Sandra Isabell Frenzel</h3><p class="role"><b>OIKANIA KIDS</b></p><div class="buttons"><a class="btn btn-gold" href="https://kristallsein.eu/ueber-mich/" rel="noopener">Website</a><a class="btn btn-ghost" href="mailto:sandra.isabell@kristallsein.eu">E-Mail</a><a class="btn btn-ghost" href="tel:+491787600392">+49 178 7600392</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">MB</span><div><h3>Matthias Bühler</h3><p class="role"><b>OIKANIA CARE</b></p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=OIKANIA%20CARE%20f%C3%BCr%20Matthias%20B%C3%BChler">E-Mail über OIKANIA</a></div></div></article>
+      </div>
+
+      <div class="sub-head" id="partner">
+        <h3>Projektpaten und Unterstützer</h3>
+        <p class="lead">Projektpaten begleiten die Vorhaben vor Ort. Partner und Unterstützer bringen ihr Wissen, ihre Kontakte und ihre Erfahrung ein.</p>
+      </div>
+      <div class="people">
+        <article class="person"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Krämer</h3><p class="role">OIKANIA und Structura</p><div class="buttons"><a class="btn btn-gold" href="https://www.nadja-kraemer.de/" rel="noopener">Website</a><a class="btn btn-ghost" href="mailto:kontakt@nadja-kraemer.de">E-Mail</a><a class="btn btn-ghost" href="https://wa.me/4915167479774" rel="noopener">WhatsApp</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">LR</span><div><h3>Lavanya Raj</h3><p class="role">Structura Handelspartnerin</p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=Anfrage%20f%C3%BCr%20Lavanya%20Raj">E-Mail über OIKANIA</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">NW<img src="https://pangera.net/wp-content/uploads/2022/11/Nadja-Witt-Human-Design.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Witt</h3><p class="role">Human Design Wissen Akademie</p><div class="buttons"><a class="btn btn-gold" href="https://de.linkedin.com/in/nadja-witt-a30307102" rel="noopener">LinkedIn</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">CB</span><div><h3>Carmen Brablec</h3><p class="role">Image-Sells</p><div class="buttons"><a class="btn btn-gold" href="https://www.image-sells.de/" rel="noopener">Website</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">KI</span><div><h3>Klaus Irlenbusch</h3><p class="role">Unterstützer</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap">
+      <h2>Kleiner Beitrag, <em>große Wirkung.</em></h2>
+      <p class="lead">Schon 1 € im Monat hilft, dass Kinder- und Sozialprojekte vor Ort wachsen können.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="https://www.paypal.com/donate/?hosted_button_id=2PVBXHY7X67ZG" rel="noopener">Mit PayPal spenden <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="index.html">Mehr über OIKANIA</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="foot-brand"><img src="assets/oikania-logo-2026.png" alt="" width="28" height="28">© 2026 OIKANIA · KIDS &amp; CARE</span>
+    <nav aria-label="Rechtliches">
+      <a href="index.html">Startseite</a>
+      <a href="mailto:info@oikania.com">Kontakt</a>
+      <a href="impressum.html">Impressum</a>
+      <a href="datenschutz.html">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+// Projektblog-Filter: Alle / Kinderprojekte / Soziale Projekte
+(function () {
+  var knoepfe = document.querySelectorAll('[data-filter]');
+  var beitraege = document.querySelectorAll('.post');
+  Array.prototype.forEach.call(knoepfe, function (k) {
+    k.addEventListener('click', function () {
+      var f = k.getAttribute('data-filter');
+      Array.prototype.forEach.call(knoepfe, function (x) { x.setAttribute('aria-pressed', x === k ? 'true' : 'false'); });
+      Array.prototype.forEach.call(beitraege, function (b) { b.hidden = f !== 'alle' && b.getAttribute('data-cat') !== f; });
+    });
+  });
+  // Mobiles Menü nach Klick schließen
+  Array.prototype.forEach.call(document.querySelectorAll('.menu-panel a'), function (a) {
+    a.addEventListener('click', function () { var d = a.closest('details'); if (d) d.open = false; });
+  });
+})();
+</script>
+<script src="assets/config.js"></script>
+<script>
+// „Bisheriges Guthaben“: Stand aus Supabase (eingetragen in der Verwaltung, später automatisch aus PayPal).
+// Solange nichts eingetragen ist, bleibt der Kasten unsichtbar.
+(function () {
+  var c = window.OIKANIA_CONFIG || {}, box = document.getElementById('spendentopf');
+  if (!box || !c.SUPABASE_URL || !c.SUPABASE_ANON_KEY || /DEIN|PROJEKT-REF/.test(c.SUPABASE_URL)) return;
+  var euro = function (v) { return v.toLocaleString('de-DE', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }) + ' €'; };
+  fetch(c.SUPABASE_URL + '/rest/v1/rpc/spendenstand_oeffentlich', {
+    method: 'POST', body: '{}',
+    headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }
+  })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (!d || !d.stand || typeof d.summe !== 'number') return;
+      var el = document.getElementById('topf-summe');
+      document.getElementById('topf-anzahl').textContent = d.anzahl.toLocaleString('de-DE');
+      document.getElementById('topf-wort').textContent = d.anzahl === 1 ? 'Spende' : 'Spenden';
+      document.getElementById('topf-stand').textContent = 'Stand: ' + new Date(d.stand).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }) + (d.quelle === 'paypal' ? ' · Quelle: PayPal' : '');
+      box.hidden = false;
+      var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (ruhig || d.summe <= 0) { el.textContent = euro(d.summe); return; }
+      var t0 = null, dauer = 1400;
+      (function schritt(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dauer), e = 1 - Math.pow(1 - k, 3);
+        el.textContent = euro(k < 1 ? Math.round(d.summe * e) : d.summe); if (k < 1) requestAnimationFrame(schritt); })(performance.now());
+    })
+    .catch(function () {});
+})();
+</script>
+<script src="assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body>
+</html>

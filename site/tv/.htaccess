@@ -1,0 +1,11 @@
+# OIKANIA TV – Passwortschutz (Login über index.php)
+DirectoryIndex index.php
+Options -Indexes
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Seiteninhalt nur über index.php, nie direkt
+RewriteRule ^(sendung|index)\.html$ - [F,NC]
+# Videos und Bilder nur nach Login (Cookie)
+RewriteCond %{HTTP_COOKIE} !(^|;\s*)oiktv=16315079744bc4b715209b789a7a65d3aeb5cb57f8ef05a5(;|$)
+RewriteRule ^(videos|posters)/ - [F,NC]
+</IfModule>

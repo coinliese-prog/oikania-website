@@ -1,0 +1,63 @@
+/* OIKANIA Angebotskarten: gemeinsame Darstellung für Mitgliederverzeichnis, Seite „Angebote“ und Editor */
+.ang-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px}
+.ang-card{background:#fff;border:1px solid var(--line,#d9dcea);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 8px 30px rgba(26,31,65,.07);min-width:0;text-align:left}
+.ang-img{aspect-ratio:16/9;max-width:100%;position:relative;display:flex;align-items:flex-end;padding:12px;background:#1a1f41 center/cover no-repeat}
+.ang-img .ang-glyph{position:absolute;right:14px;top:4px;font-family:"Instrument Serif",Georgia,serif;font-size:64px;line-height:1;color:rgba(255,255,255,.28)}
+.ang-badge{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.93);color:#1a1f41;padding:4px 9px;border-radius:999px;position:relative}
+.ang-body{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.ang-body h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:22px;line-height:1.15;margin:0;color:var(--ink,#171b34);overflow-wrap:anywhere}
+.ang-desc{color:var(--muted,#4f5470);font-size:14px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.ang-price{font-weight:700;font-size:15px;color:var(--ink,#171b34)}
+.ang-perk{background:#eef6ee;color:#2f5d36;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:8px}
+.ang-foot{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding-top:6px}
+.ang-who{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--muted,#4f5470);min-width:0;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.ang-who:hover{color:var(--ink,#171b34);text-decoration:underline}
+.ang-mini{width:28px;height:28px;border-radius:50%;background:#f3e6cf;color:#b9822c;display:grid;place-items:center;font-weight:700;font-size:11px;flex:none;overflow:hidden}
+.ang-mini img{width:100%;height:100%;object-fit:cover}
+.ang-cta{display:inline-block;font-weight:600;border-radius:999px;padding:8px 14px;font-size:13.5px;border:1.5px solid #b9822c;background:#b9822c;color:#1a1407!important;text-decoration:none!important;white-space:nowrap}
+.ang-cta:hover{background:#d29a3d;border-color:#d29a3d}
+.ang-c-energie{background-image:linear-gradient(135deg,#d99a2b,#8a4f12)}
+.ang-c-geld{background-image:linear-gradient(135deg,#2a3a78,#121735)}
+.ang-c-community{background-image:linear-gradient(135deg,#5b8a6a,#24452f)}
+.ang-c-wohnen{background-image:linear-gradient(135deg,#a7765a,#5a3a28)}
+.ang-c-wirtschaft{background-image:linear-gradient(135deg,#4f5d75,#232a3a)}
+.ang-c-marketing{background-image:linear-gradient(135deg,#b2537a,#5c2140)}
+/* Profilfenster: erstes Angebot groß */
+.ang-featured{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);border:1px solid var(--line,#d9dcea);border-radius:16px;overflow:hidden;background:#fff;margin-bottom:14px}
+.ang-featured .ang-img{aspect-ratio:auto;min-height:200px;align-items:flex-start}
+.ang-featured .ang-body h3{font-size:26px}
+.ang-featured .ang-desc{-webkit-line-clamp:6}
+@media (max-width:640px){.ang-featured{grid-template-columns:1fr}.ang-featured .ang-img{min-height:150px}}
+.ang-small{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+/* Leiste auf der Mitgliedskarte */
+.ang-strip{display:flex;align-items:center;gap:10px;border:1px solid var(--line,#d9dcea);border-radius:12px;padding:8px;margin-top:12px;cursor:pointer;background:#f3f4f8;width:100%;font:inherit;text-align:left;color:inherit}
+.ang-strip:hover{border-color:#b9822c}
+.ang-strip .ang-thumbs{display:flex;flex:none}
+.ang-strip .ang-thumbs span{width:38px;height:38px;border-radius:8px;border:2px solid #fff;margin-left:-10px;background-color:#1a1f41;background-position:center;background-size:cover;background-repeat:no-repeat}
+.ang-strip .ang-thumbs span:first-child{margin-left:0}
+.ang-strip .ang-t{font-size:13px;min-width:0;line-height:1.35}
+.ang-strip .ang-t b{display:block;font-size:13.5px}
+.ang-strip .ang-t span{color:var(--muted,#4f5470);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Editor in Mein Profil */
+.ang-ed-list{display:grid;gap:12px}
+.ang-ed-item{border:1px solid var(--line,#d9dcea);border-radius:14px;background:#fff;overflow:hidden}
+.ang-ed-head{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer}
+.ang-ed-head .ang-ed-thumb{width:64px;height:36px;border-radius:6px;flex:none;background-color:#1a1f41;background-position:center;background-size:cover;background-repeat:no-repeat}
+.ang-ed-head .ang-ed-title{flex:1;min-width:0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ang-ed-head .ang-ed-btns{display:flex;gap:6px;flex:none}
+.ang-ed-head .ang-ed-btns button{border:1px solid var(--line,#d9dcea);background:#fff;border-radius:8px;width:32px;height:32px;cursor:pointer;font-size:15px;color:var(--ink,#171b34)}
+.ang-ed-head .ang-ed-btns button:disabled{opacity:.35;cursor:default}
+.ang-ed-body{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px;padding:4px 14px 16px;border-top:1px solid var(--line,#d9dcea)}
+@media (max-width:900px){.ang-ed-body{grid-template-columns:1fr}}
+.ang-ed-form{display:grid;gap:12px;padding-top:12px}
+.ang-ed-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:560px){.ang-ed-row{grid-template-columns:1fr}}
+.ang-ed-form label{display:block;margin:0 0 4px}
+.ang-ed-form input,.ang-ed-form select,.ang-ed-form textarea{width:100%}
+.ang-ed-form textarea{min-height:90px}
+.ang-ed-prev{padding-top:12px;display:grid;gap:8px;align-content:start}
+.ang-ed-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.ang-ed-status{font-size:13px;color:var(--muted,#4f5470)}
+.ang-ed-status.ok{color:#2f5d36}
+.ang-ed-status.err{color:#a3302a}
+.ang-ed-hint{font-size:12px;color:var(--muted,#4f5470);font-weight:400}

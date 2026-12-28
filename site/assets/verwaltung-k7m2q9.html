@@ -1,0 +1,258 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verwaltung – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style><style>
+.kriterien{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;margin:4px 0 26px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.kriterien label{display:grid;gap:5px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.kriterien select{min-width:170px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);background:#fff}
+.kriterien label.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding:9px 0;cursor:pointer}
+.kriterien label.check input{width:18px;height:18px;margin:0}
+.kriterien-reset{margin-left:auto;background:none;border:0;padding:9px 0;color:var(--stage);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+/* Mitgliedskarten gleich hoch: Sucht/Bietet max. 3 Zeilen, Knöpfe immer unten */
+.member-card{display:flex;flex-direction:column}
+.member-body{flex:1;display:flex;flex-direction:column}
+.member-match .match span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;min-height:4.35em;overflow-wrap:anywhere}
+.member-actions{margin-top:auto;padding-top:12px}
+@media (max-width:640px){.kriterien select{min-width:0;width:100%}.kriterien label:not(.check){flex:1 1 100%}.kriterien-reset{margin-left:0}}
+</style>
+<style id="oikania-admin">
+.adm-main{padding:42px 0 70px}
+.adm-kopf{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.adm-kopf h1{font-size:clamp(34px,4.5vw,50px);line-height:1.05;margin:8px 0 6px}
+.adm-kopf p{margin:0;color:var(--muted)}
+.adm-rolle{display:inline-block;padding:6px 12px;border-radius:999px;background:var(--stage,#1a1f41);color:#fff;font-size:12px;font-weight:700;letter-spacing:.04em}
+.adm-zahlen{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:20px}
+.adm-zahl{padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.adm-zahl b{display:block;font-size:28px;line-height:1.1;color:var(--text-strong)}
+.adm-zahl span{font-size:12px;color:var(--muted)}
+.adm-werkzeuge{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.adm-werkzeuge input{flex:1 1 260px;min-width:0}
+.adm-werkzeuge select{flex:0 1 220px}
+.adm-werkzeuge input,.adm-werkzeuge select,.adm-rechte input{padding:11px 13px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.adm-liste{display:grid;gap:10px}
+.adm-zeile{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:16px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.adm-zeile.gesperrt{background:#fbf3f2;border-color:rgba(192,57,43,.25)}
+.adm-name{font-weight:700;color:var(--text-strong);font-size:16px;overflow-wrap:anywhere}
+.adm-mail{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+.adm-marken{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.adm-marke{font-size:11px;padding:4px 9px;border-radius:999px;border:1px solid var(--line);background:var(--surface-2,#f3f7f4);color:var(--text)}
+.adm-marke.gut{background:#e6f3ec;border-color:rgba(52,123,89,.3);color:#24613f}
+.adm-marke.warn{background:#fbf3e3;border-color:rgba(185,130,44,.35);color:#7a5413}
+.adm-marke.rot{background:#fbe9e7;border-color:rgba(192,57,43,.3);color:#9b2c20}
+.adm-marke.admin{background:var(--stage,#1a1f41);border-color:transparent;color:#fff}
+.adm-info{font-size:12px;color:var(--muted);line-height:1.6}
+.adm-knoepfe{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.adm-knoepfe .btn{white-space:nowrap}
+.btn.adm-rot{border-color:rgba(192,57,43,.35);color:#9b2c20;background:#fff}
+.btn.adm-rot:hover{background:#fbe9e7}
+.adm-karte{margin-top:28px;padding:22px;border:1px solid var(--line);border-radius:20px;background:#fff}
+.adm-karte h2{font-size:26px;margin:4px 0 8px}
+.adm-karte p{color:var(--muted);margin:0 0 14px;font-size:14px}
+.adm-rechte{display:flex;gap:10px;flex-wrap:wrap}
+.adm-rechte input{flex:1 1 260px;min-width:0}
+.adm-hinweis{padding:40px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:#fff;color:var(--muted)}
+@media(max-width:900px){.adm-zeile{grid-template-columns:1fr}.adm-knoepfe{justify-content:flex-start}.adm-zahlen{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head><body><header><div class="wrap nav">
+<a class="brand" href="index.html"><div class="logo" style="width:auto;height:44px;background:none"><img src="assets/oikania-logo-2026.png" alt="" style="height:44px;width:auto;object-fit:contain"></div><div><strong>OIKANIA</strong><small>VERWALTUNG</small></div></a>
+<nav class="links"><a class="hide-tablet" href="index.html">Startseite</a><a href="mitglieder.html">Mitgliederbereich</a><a class="btn primary small" href="mein-profil.html">Mein Profil</a></nav>
+</div></header>
+<main class="adm-main"><div class="wrap">
+<div class="setup-warning">Supabase ist noch nicht konfiguriert.</div>
+<div id="admInhalt"><div class="adm-hinweis">Zugang wird geprüft …</div></div>
+</div></main>
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
+<script>
+/* OIKANIA Verwaltung. Die Rechte prüft Supabase in jeder Funktion selbst (siehe 20261117_admin.sql). */
+(function(){
+var inhalt=document.getElementById('admInhalt'), rolle=null, alle=[], meineId=null;
+function esc(s){return (typeof escapeHtml==='function'?escapeHtml:function(x){return String(x).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})})(s==null?'':String(s))}
+function meldung(t){if(typeof toast==='function')toast(t);else alert(t)}
+function datum(d){return d?new Date(d).toLocaleDateString('de-DE',{day:'2-digit',month:'2-digit',year:'numeric'}):'–'}
+function voll(p){return !!((p.looking_for||'').trim()&&(p.offering||'').trim())}
+function sichtbar(p){return p.is_public&&!p.admin_gesperrt&&voll(p)}
+function hinweis(t){inhalt.innerHTML='<div class="adm-hinweis">'+t+'</div>'}
+
+async function start(){
+  if(typeof showSetupWarning==='function')showSetupWarning();
+  if(typeof sb==='undefined'||!sb){hinweis('Supabase ist nicht verbunden.');return}
+  var s=await requireSession(); if(!s)return; meineId=s.user.id;
+  var r=await sb.rpc('admin_meine_rolle');
+  if(r.error){hinweis(/admin_meine_rolle|function/i.test(r.error.message||'')?'Die Admin-Funktionen sind in der Datenbank noch nicht eingerichtet (SQL 20261117_admin.sql).':'Fehler: '+esc(r.error.message));return}
+  rolle=r.data;
+  if(!rolle){hinweis('<b>Kein Zugriff.</b><br>Dieser Bereich ist nur für OIKANIA-Admins.');return}
+  geruest(); await laden();
+}
+function geruest(){
+  inhalt.innerHTML='<div class="adm-kopf"><div><div class="eyebrow">OIKANIA Verwaltung</div><h1>Partner verwalten</h1><p>Partner ausblenden, wieder einblenden oder endgültig löschen.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn small" href="'+(rolle==='superadmin'?'handbuch-superadmin-r9t3.html':'handbuch-admin-p4w8.html')+'">\ud83d\udcd6 Handbuch</a><span class="adm-rolle">'+(rolle==='superadmin'?'Super-Admin':'Admin')+'</span></div></div>'+
+  '<div class="adm-zahlen" id="admZahlen"></div>'+
+  '<div class="adm-werkzeuge"><input id="admSuche" type="search" placeholder="Name, Firma, E-Mail oder Ort suchen …"><select id="admFilter"><option value="alle">Alle Konten</option><option value="sichtbar">Sichtbar auf der Partner-Seite</option><option value="unvollstaendig">Sucht/Bietet fehlt</option><option value="gesperrt">Ausgeblendet durch Admin</option><option value="admins">Admins</option></select></div>'+
+  '<div class="adm-liste" id="admListe"></div>'+
+  (rolle==='superadmin'?'<section class="adm-karte"><div class="eyebrow">Nur Super-Admin</div><h2>Admin-Rechte vergeben</h2><p>Die Person muss sich vorher auf oikania.com registriert haben. Admins können Partner ausblenden und löschen, aber keine Rechte vergeben.</p><div class="adm-rechte"><input id="admNeuMail" type="email" placeholder="E-Mail-Adresse des neuen Admins"><button class="btn primary" type="button" id="admNeuBtn">Zum Admin machen</button></div></section>':'');
+  document.getElementById('admSuche').oninput=zeigen;
+  document.getElementById('admFilter').onchange=zeigen;
+  var nb=document.getElementById('admNeuBtn'); if(nb)nb.onclick=adminVergeben;
+}
+async function laden(){
+  var r=await sb.rpc('admin_partner_liste');
+  if(r.error){meldung('Liste konnte nicht geladen werden: '+r.error.message);return}
+  alle=r.data||[]; zahlen(); zeigen();
+}
+function zahlen(){
+  var z=[[alle.length,'Konten gesamt'],[alle.filter(sichtbar).length,'sichtbar auf der Partner-Seite'],[alle.filter(function(p){return !voll(p)&&!p.rolle}).length,'ohne Sucht/Bietet'],[alle.filter(function(p){return p.admin_gesperrt}).length,'ausgeblendet']];
+  document.getElementById('admZahlen').innerHTML=z.map(function(x){return '<div class="adm-zahl"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+}
+function zeigen(){
+  var q=(document.getElementById('admSuche').value||'').toLowerCase().trim(), f=document.getElementById('admFilter').value;
+  var liste=alle.filter(function(p){
+    var t=[p.full_name,p.company,p.email,p.location].join(' ').toLowerCase(); if(q&&t.indexOf(q)<0)return false;
+    if(f==='sichtbar')return sichtbar(p); if(f==='unvollstaendig')return !voll(p); if(f==='gesperrt')return p.admin_gesperrt; if(f==='admins')return !!p.rolle; return true});
+  var box=document.getElementById('admListe');
+  if(!liste.length){box.innerHTML='<div class="adm-hinweis">Keine passenden Konten.</div>';return}
+  box.innerHTML=liste.map(function(p){
+    var m=[];
+    if(p.rolle)m.push('<span class="adm-marke admin">'+(p.rolle==='superadmin'?'Super-Admin':'Admin')+'</span>');
+    if(p.admin_gesperrt)m.push('<span class="adm-marke rot">Ausgeblendet</span>');
+    else if(sichtbar(p))m.push('<span class="adm-marke gut">Sichtbar</span>');
+    else if(!p.is_public)m.push('<span class="adm-marke">Profil privat</span>');
+    if(!voll(p))m.push('<span class="adm-marke warn">Sucht/Bietet fehlt</span>');
+    if(p.hat_visitenkarte)m.push('<span class="adm-marke">Visitenkarte</span>');
+    if(p.angebote)m.push('<span class="adm-marke">'+p.angebote+' Angebot'+(p.angebote===1?'':'e')+'</span>');
+    if(p.veranstaltungen)m.push('<span class="adm-marke">'+p.veranstaltungen+' Veranstaltung'+(p.veranstaltungen===1?'':'en')+'</span>');
+    var k=[], selbst=p.id===meineId;
+    if(sichtbar(p))k.push('<a class="btn small" href="mitglieder.html?p='+esc(p.id)+'" target="_blank" rel="noopener">Ansehen</a>');
+    if(!selbst&&(!p.rolle||rolle==='superadmin'))k.push(p.admin_gesperrt?'<button class="btn small primary" data-aktion="einblenden" data-id="'+esc(p.id)+'">Einblenden</button>':'<button class="btn small" data-aktion="ausblenden" data-id="'+esc(p.id)+'">Ausblenden</button>');
+    if(!selbst&&p.rolle==='admin'&&rolle==='superadmin')k.push('<button class="btn small" data-aktion="adminweg" data-id="'+esc(p.id)+'">Admin-Rechte entziehen</button>');
+    if(!selbst&&!p.rolle)k.push('<button class="btn small adm-rot" data-aktion="loeschen" data-id="'+esc(p.id)+'">Löschen</button>');
+    return '<div class="adm-zeile'+(p.admin_gesperrt?' gesperrt':'')+'"><div><div class="adm-name">'+esc(p.full_name||'(noch kein Name)')+(selbst?' <small style="font-weight:500;color:var(--muted)">(du)</small>':'')+'</div><div class="adm-mail">'+esc([p.email,p.company,p.location].filter(Boolean).join(' · '))+'</div><div class="adm-marken">'+m.join('')+'</div></div>'+
+      '<div class="adm-info">Registriert: '+datum(p.registriert)+'<br>Zuletzt eingeloggt: '+datum(p.zuletzt_eingeloggt)+'</div><div class="adm-knoepfe">'+k.join('')+'</div></div>'}).join('');
+  box.querySelectorAll('[data-aktion]').forEach(function(b){b.onclick=function(){aktion(b.dataset.aktion,b.dataset.id,b)}});
+}
+async function aktion(was,id,knopf){
+  var p=alle.find(function(x){return x.id===id}); if(!p)return; var name=p.full_name||p.email, r;
+  if(was==='ausblenden'){if(!confirm(name+' ausblenden?\n\nProfil und Visitenkarte verschwinden von der Website. Der Partner kann sich weiter einloggen, sich aber nicht selbst wieder einblenden.'))return; r=await sb.rpc('admin_partner_sperren',{p_id:id,p_sperren:true})}
+  else if(was==='einblenden'){r=await sb.rpc('admin_partner_sperren',{p_id:id,p_sperren:false})}
+  else if(was==='adminweg'){if(!confirm(name+' die Admin-Rechte entziehen?'))return; r=await sb.rpc('admin_rolle_setzen',{p_email:p.email,p_rolle:'keine'})}
+  else if(was==='loeschen'){
+    var e=prompt('ENDGÜLTIG LÖSCHEN: '+name+'\n\nLogin-Konto, Profil, Visitenkarte, Angebote und Veranstaltungen werden gelöscht. Das kann nicht rückgängig gemacht werden.\n\nZur Bestätigung bitte die E-Mail-Adresse eintippen:\n'+p.email);
+    if(e===null)return; if(e.trim().toLowerCase()!==String(p.email||'').toLowerCase()){meldung('E-Mail stimmt nicht überein. Nichts gelöscht.');return}
+    r=await sb.rpc('admin_partner_loeschen',{p_id:id})}
+  if(knopf)knopf.disabled=true;
+  if(r&&r.error){meldung('Nicht möglich: '+r.error.message);if(knopf)knopf.disabled=false;return}
+  meldung(was==='loeschen'?name+' wurde gelöscht.':was==='ausblenden'?name+' ist ausgeblendet.':was==='einblenden'?name+' ist wieder eingeblendet.':'Admin-Rechte entzogen.');
+  await laden();
+}
+async function adminVergeben(){
+  var f=document.getElementById('admNeuMail'), mail=(f.value||'').trim(); if(!mail){f.focus();return}
+  if(!confirm(mail+' zum Admin machen?'))return;
+  var r=await sb.rpc('admin_rolle_setzen',{p_email:mail,p_rolle:'admin'});
+  if(r.error){meldung('Nicht möglich: '+r.error.message);return}
+  f.value=''; meldung(mail+' ist jetzt Admin.'); await laden();
+}
+start();
+})();
+</script>
+</body></html>

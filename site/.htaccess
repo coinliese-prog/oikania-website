@@ -1,0 +1,27 @@
+# ============================================================
+# NUR FÜR DEN TESTSERVER – diese Datei NIEMALS auf oikania.com hochladen!
+# ============================================================
+# Passwortschutz für die ganze Testseite
+AuthType Basic
+AuthName "OIKANIA Testserver"
+# Pfad ggf. anpassen: pfad.php im Browser aufrufen, angezeigten Pfad + /.htpasswd eintragen
+AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd
+Require valid-user
+
+# Zugangsdatei niemals ausliefern
+<Files ".ht*">
+  Require all denied
+</Files>
+
+# Nur über https
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# Nicht in Suchmaschinen, nicht zwischenspeichern
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow"
+  Header set Cache-Control "no-cache, must-revalidate"
+</IfModule>

@@ -1,0 +1,174 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Handbuch Admin – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style><style>
+.kriterien{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 18px;margin:4px 0 26px;padding:16px 18px;background:#fff;border:1px solid var(--line);border-radius:16px}
+.kriterien label{display:grid;gap:5px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.kriterien select{min-width:170px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;text-transform:none;letter-spacing:0;color:var(--ink);background:#fff}
+.kriterien label.check{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--ink);padding:9px 0;cursor:pointer}
+.kriterien label.check input{width:18px;height:18px;margin:0}
+.kriterien-reset{margin-left:auto;background:none;border:0;padding:9px 0;color:var(--stage);font:inherit;font-size:14px;font-weight:600;text-decoration:underline;cursor:pointer}
+/* Mitgliedskarten gleich hoch: Sucht/Bietet max. 3 Zeilen, Knöpfe immer unten */
+.member-card{display:flex;flex-direction:column}
+.member-body{flex:1;display:flex;flex-direction:column}
+.member-match .match span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.45;min-height:4.35em;overflow-wrap:anywhere}
+.member-actions{margin-top:auto;padding-top:12px}
+@media (max-width:640px){.kriterien select{min-width:0;width:100%}.kriterien label:not(.check){flex:1 1 100%}.kriterien-reset{margin-left:0}}
+</style>
+<style id="oikania-handbuch">
+.hb-main{padding:42px 0 80px}.hb-grid{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.hb-toc{position:sticky;top:90px;display:grid;gap:4px;padding:18px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.hb-toc a{padding:7px 10px;border-radius:10px;color:var(--text);font-size:14px}.hb-toc a:hover{background:var(--surface-2,#f3f7f4)}
+.hb-kopf h1{font-size:clamp(34px,4.5vw,50px);line-height:1.05;margin:8px 0 8px}.hb-kopf p{color:var(--muted);margin:0 0 22px}
+.hb-abschnitt{padding:24px 26px;margin-bottom:16px;border:1px solid var(--line);border-radius:18px;background:#fff;line-height:1.65;scroll-margin-top:90px}
+.hb-abschnitt h2{font-size:28px;margin:0 0 12px}.hb-abschnitt h3{font-size:17px;margin:18px 0 8px;font-family:inherit}
+.hb-abschnitt table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0}.hb-abschnitt th,.hb-abschnitt td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.hb-abschnitt th{background:var(--surface-2,#f3f7f4);font-weight:700}.hb-abschnitt li{margin:4px 0}
+.hb-tipp{padding:12px 14px;border-radius:12px;background:#fbf6ec;border:1px solid rgba(185,130,44,.45);margin:10px 0}
+.hb-hinweis{padding:40px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:#fff;color:var(--muted)}
+@media(max-width:860px){.hb-grid{grid-template-columns:1fr}.hb-toc{position:static}.hb-abschnitt{padding:18px}.hb-abschnitt table{display:block;overflow-x:auto}}
+</style></head><body><header><div class="wrap nav">
+<a class="brand" href="index.html"><div class="logo" style="width:auto;height:44px;background:none"><img src="assets/oikania-logo-2026.png" alt="" style="height:44px;width:auto;object-fit:contain"></div><div><strong>OIKANIA</strong><small>HANDBUCH</small></div></a>
+<nav class="links"><a class="hide-tablet" href="mein-profil.html">Mein Profil</a><a class="btn primary small" href="verwaltung-k7m2q9.html">Verwaltung</a></nav>
+</div></header>
+<main class="hb-main"><div class="wrap"><div class="setup-warning">Supabase ist noch nicht konfiguriert.</div>
+<div id="hbHinweis" class="hb-hinweis">Zugang wird geprüft …</div>
+<div id="hbInhalt" style="display:none"><div class="hb-kopf"><div class="eyebrow">OIKANIA Verwaltung</div><h1>Handbuch Admin</h1><p>Alles, was du als OIKANIA-Admin für die Partner-Verwaltung brauchst.</p></div>
+<div class="hb-grid"><nav class="hb-toc"><a href="#ueberblick">Überblick</a><a href="#start">Erste Schritte</a><a href="#partner">Partner verwalten</a><a href="#regeln">Regeln für Partner</a><a href="#probleme">Probleme lösen</a><a href="#sicherheit">Sicherheitsregeln</a></nav><div><section class="hb-abschnitt" id="ueberblick"><h2>Überblick</h2><p>In der <a href="verwaltung-k7m2q9.html">Verwaltung</a> blendest du Partner-Konten aus, wieder ein oder löschst sie. Die Rechte prüft die Datenbank bei jedem Klick selbst.</p>
+<table><tr><th>Rolle</th><th>Darf</th></tr><tr><td>Super-Admin</td><td>alles, was ein Admin darf, plus Admin-Rechte vergeben und entziehen</td></tr><tr><td>Admin</td><td>Partner ausblenden, einblenden und löschen</td></tr><tr><td>Partner</td><td>nur das eigene Profil, die eigene Visitenkarte, eigene Angebote und Veranstaltungen pflegen</td></tr></table></section><section class="hb-abschnitt" id="start"><h2>Erste Schritte</h2><ol><li>Auf oikania.com oben auf <b>Member-Bereich</b> klicken und mit deinem Admin-Konto einloggen.</li><li>Nach dem Login landest du automatisch in der Verwaltung. Später kommst du aus Mein Profil über <b>⚙ Verwaltung</b> in der linken Menüleiste dorthin, dieses Handbuch über <b>📖 Handbuch</b>.</li><li>Oben rechts in der Verwaltung steht deine Rolle. Darunter erscheint die Liste aller Konten.</li><li>Nach der Arbeit ausloggen, vor allem an fremden oder geteilten Rechnern.</li></ol>
+<p>Steht dort „Kein Zugriff“, bist du mit einem Konto ohne Admin-Rechte eingeloggt.</p></section><section class="hb-abschnitt" id="partner"><h2>Partner verwalten</h2><div class="hb-tipp">Im Zweifel immer <b>ausblenden statt löschen</b>: Ausblenden lässt sich mit einem Klick rückgängig machen, Löschen nicht.</div>
+<h3>Liste, Suche und Filter</h3><ul><li>Oben stehen vier Zahlen: Konten gesamt, sichtbar auf der Partner-Seite, ohne Sucht/Bietet, ausgeblendet.</li><li>Das Suchfeld findet Name, Firma, E-Mail oder Ort.</li><li>Der Filter zeigt: Alle Konten, Sichtbar, Sucht/Bietet fehlt, Ausgeblendet durch Admin, Admins.</li><li>Jede Zeile zeigt Marken wie Sichtbar, Ausgeblendet, Profil privat, Sucht/Bietet fehlt, Visitenkarte, Anzahl Angebote und Veranstaltungen, dazu Registrier- und letztes Login-Datum.</li></ul>
+<h3>Was die Knöpfe bewirken</h3><table><tr><th>Knopf</th><th>Wirkung</th><th>Rückgängig?</th></tr>
+<tr><td>Ansehen</td><td>öffnet das Profil auf der Partner-Seite (nur bei sichtbaren Partnern)</td><td>–</td></tr>
+<tr><td>Ausblenden</td><td>Profil verschwindet von der Partner-Seite, Visitenkarte von der Startseite. Der Partner kann sich weiter einloggen, sich aber nicht selbst wieder sichtbar schalten.</td><td>ja, mit Einblenden</td></tr>
+<tr><td>Einblenden</td><td>hebt die Sperre auf, Profil und Visitenkarte sind wieder sichtbar</td><td>ja</td></tr>
+<tr><td>Löschen</td><td>löscht Login-Konto, Profil, Visitenkarte, Angebote und Veranstaltungen. Zur Bestätigung die E-Mail des Partners eintippen.</td><td><b>nein, endgültig</b></td></tr></table>
+<h3>Grenzen</h3><ul><li>Das eigene Konto lässt sich weder ausblenden noch löschen.</li><li>Admins lassen sich nicht löschen. Erst muss der Super-Admin die Admin-Rechte entziehen.</li><li>Veranstaltungen eines ausgeblendeten Partners bleiben im Kalender sichtbar.</li><li>Hochgeladene Bilder (Logo, Profilbild, Hintergrund) bleiben nach dem Löschen im Speicher liegen, sind aber nirgends mehr verlinkt.</li></ul></section><section class="hb-abschnitt" id="regeln"><h2>Regeln für Partner</h2><p>Ein Partner erscheint auf der Partner-Seite erst, wenn <b>Was suche ich?</b> und <b>Was biete ich?</b> ausgefüllt sind und das Profil öffentlich ist.</p>
+<table><tr><th>Thema</th><th>Regel</th></tr>
+<tr><td>Pflichtfelder im Profil</td><td>Name, Was suche ich?, Was biete ich?. E-Mail, Telefon, Website und soziale Netzwerke (LinkedIn, Telegram, Instagram, Facebook, TikTok) sind freiwillig. Ohne die Pflichtfelder speichert „Profil speichern“ nicht und markiert die Felder rot.</td></tr>
+<tr><td>Registrierung</td><td>Im Tab „Registrieren“ weist ein Hinweis auf diese Pflichtfelder hin.</td></tr>
+<tr><td>Partner-Seite</td><td>zeigt nur öffentliche, nicht ausgeblendete Profile mit Sucht und Bietet</td></tr>
+<tr><td>Visitenkarte</td><td>in der Gründungsphase automatisch kostenlos freigeschaltet und auf der Startseite sichtbar, solange nicht ausgeblendet</td></tr>
+<tr><td>Veranstaltungen</td><td>in Mein Profil → Meine Veranstaltungen. Freigegebene Termine erscheinen im Hauptkalender und als Kacheln unter „Was steht als Nächstes an?“</td></tr>
+<tr><td>Wiederkehrende Veranstaltungen</td><td>Haken „Wiederkehrende Veranstaltung“ unter Beginn/Ende, dann täglich, wöchentlich oder monatlich, optional mit Enddatum. Im Kalender mit ↻ markiert.</td></tr>
+<tr><td>Menü</td><td>„Member-Bereich“ führt zum Login, eingeloggt heißt der Punkt „Mein Profil“. „Partner“ führt zur Partner-Seite.</td></tr></table></section><section class="hb-abschnitt" id="probleme"><h2>Probleme lösen</h2><table><tr><th>Problem</th><th>Lösung</th></tr>
+<tr><td>Verwaltung zeigt „Kein Zugriff“</td><td>Mit deinem Admin-Konto einloggen. Hilft das nicht, beim Super-Admin melden.</td></tr>
+<tr><td>„⚙ Verwaltung“ fehlt in Mein Profil</td><td>Seite mit Cmd+Shift+R neu laden oder ein privates Fenster nutzen</td></tr>
+<tr><td>Partner fehlt auf der Partner-Seite</td><td>In der Verwaltung prüfen: Marke „Sucht/Bietet fehlt“, „Profil privat“ oder „Ausgeblendet“?</td></tr>
+<tr><td>Partner kann Profil nicht speichern</td><td>Ein Pflichtfeld ist leer (rot markiert). Der Partner muss Name, Sucht und Bietet ausfüllen.</td></tr>
+<tr><td>Versehentlich ausgeblendet</td><td>Filter „Ausgeblendet durch Admin“ wählen und auf Einblenden klicken</td></tr>
+<tr><td>Alles andere (Fehlermeldungen, Website, Datenbank)</td><td>Beim Super-Admin melden (admin@oikania.com)</td></tr></table></section><section class="hb-abschnitt" id="sicherheit"><h2>Sicherheitsregeln</h2><ul><li>Starkes, eigenes Passwort für dein Konto (mindestens 14 Zeichen, nirgends sonst benutzt)</li><li>Passwort nie weitergeben, auch nicht an andere Admins</li><li>Nach der Arbeit ausloggen, vor allem an fremden Geräten</li><li>Die Adresse der Verwaltung und dieses Handbuchs nicht öffentlich teilen</li><li>Vor jedem Löschen prüfen, ob Ausblenden reicht. Im Zweifel den Super-Admin fragen.</li></ul></section></div></div></div>
+</div></main><div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
+<script>
+(async function(){var z=document.getElementById('hbInhalt'),h=document.getElementById('hbHinweis');
+function nein(t){h.innerHTML=t}
+try{if(typeof showSetupWarning==='function')showSetupWarning();if(typeof sb==='undefined'||!sb){nein('Supabase ist nicht verbunden.');return}
+var s=await requireSession();if(!s)return;var r=await sb.rpc('admin_meine_rolle');
+if(r.error||!r.data){nein('<b>Kein Zugriff.</b><br>Dieses Handbuch ist nur f\u00fcr OIKANIA-Admins.');return}
+if(false&&r.data!=='superadmin'){location.replace('handbuch-admin-p4w8.html');return}
+h.style.display='none';z.style.display='';}catch(e){nein('Fehler beim Laden.')}})();
+</script>
+</body></html>
