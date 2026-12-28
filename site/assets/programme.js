@@ -1,11 +1,12 @@
 // OIKANIA Einkommensströme (28.12.2026): die Partnerprogramme an EINER Stelle.
 // Genutzt vom Cockpit (einkommen.html) und von den persönlichen Landingpages (empfehlung.html).
 // [PLATZHALTER] Texte, Adressen und Vorteile von Heiko bestätigen lassen.
-//   url      = allgemeine Registrierung beim Partner (wenn weder Werber noch OIKANIA einen Reflink haben)
+//   url      = Registrierung beim Partner, wenn der Empfehler keinen Reflink hinterlegt hat
+//   oikaniaRef = url ist der Empfehlungslink des OIKANIA-Hauptkontos
 //   lp       = Inhalte der persönlichen Landingpage (für alle Programme gleich aufgebaut)
 // BAFA-Förderpartner entfernt (Heiko 28.12.): Förderung läuft über die persönliche OIKANIA-Startseite.
 window.OIKANIA_PROGRAMME = [
-  { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f', url: 'https://voltag.oikania.com/',
+  { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f', url: 'https://app.voltagenergie.at/empfehlung?ref=KKADZNHZ', oikaniaRef: true, // OIKANIA-Empfehlungslink (Heiko, 28.12.)
     text: 'Empfiehl Strom- und Energielösungen von VOLTAG an Privat- und Geschäftskunden.',
     lp: { titel: 'Faire Energie für Zuhause und Unternehmen',
           intro: 'Mit VOLTAG bekommst du Strom- und Energielösungen, die sich rechnen und gut für die Zukunft sind.',
@@ -26,7 +27,7 @@ window.OIKANIA_PROGRAMME = [
           vorteile: ['Ausgewählte Produkte', 'Für mehr Wohlbefinden im Alltag', 'Persönliche Empfehlung'],
           knopf: 'Jetzt Lebensfreude Plus entdecken',
           botschaft: 'Mir tun diese Produkte richtig gut. Ich zeige dir gern, was zu dir passt.' } },
-  { id: 'struktura', name: 'OIKANIA', bereich: 'Backoffice & KI-Werkzeuge', farbe: '#1a1f41', url: 'https://app.structura-os.com/affiliate/BR5914', // OIKANIA-Hauptkonto (Heiko, 28.12.); id bleibt 'struktura'
+  { id: 'struktura', name: 'OIKANIA', bereich: 'Backoffice & KI-Werkzeuge', farbe: '#1a1f41', url: 'https://app.structura-os.com/affiliate/BR5914', oikaniaRef: true, // OIKANIA-Hauptkonto (Heiko, 28.12.); id bleibt 'struktura'
     text: 'Empfiehl das OIKANIA-Backoffice mit Kundenverwaltung und KI-Werkzeugen an andere Unternehmer.',
     lp: { titel: 'Dein digitales Backoffice mit KI',
           intro: 'Kundenverwaltung, Abläufe und KI-Werkzeuge an einem Ort, damit du mehr Zeit für deine Kunden hast.',

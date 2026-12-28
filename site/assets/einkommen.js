@@ -85,7 +85,7 @@
     reg.textContent = p.bewerbung ? 'Als Förderpartner bewerben ↗' : 'Jetzt bei ' + p.name + ' registrieren ↗';
     $('genWerberHinweis').textContent = werber[p.id]
       ? (werberName ? 'Du wirst dabei ' + werberName + ' zugeordnet, der dich zu OIKANIA gebracht hat.' : 'Du wirst dabei OIKANIA zugeordnet.')
-      : (p.id === 'struktura' ? 'Du wirst dabei OIKANIA zugeordnet.' : '');
+      : (p.oikaniaRef ? 'Du wirst dabei OIKANIA zugeordnet.' : '');
     $('genRef').value = meine[id] || '';
     // Neue Seite: Kontaktwege aus der zuletzt bearbeiteten Landingpage, sonst aus den Kontaktdaten im Profil
     var neu = !seite.slug, letzte = neu ? letzteSeite() : null, v = neu ? (letzte || {}) : seite;
@@ -214,7 +214,7 @@
     var w = await client.rpc('mein_werber');
     if (!w.error && Array.isArray(w.data)) w.data.forEach(function (x) {
       if (x.werber_name) werberName = x.werber_name;
-      if (x.programm && x.reflink) werber[x.programm] = x.reflink;
+      if (x.programm && x.reflink && x.quelle === 'werber') werber[x.programm] = x.reflink; // sonst gilt der OIKANIA-Link aus programme.js
     });
     zeichnen();
   }

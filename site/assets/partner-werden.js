@@ -126,7 +126,7 @@
         });
         if (r[5] && !r[5].error && Array.isArray(r[5].data)) r[5].data.forEach(function (x) {
           if (x.werber_name) bo.werberName = x.werber_name;
-          if (x.programm === 'struktura' && x.reflink && (x.quelle === 'werber' || !bo.werberLink)) bo.werberLink = x.reflink;
+          if (x.programm === 'struktura' && x.reflink && x.quelle === 'werber') bo.werberLink = x.reflink;
         });
         punkte.push({ ok: voll(bo.eigen), titel: 'Im Backoffice anmelden', text: 'Dein Zugang zu Kundenverwaltung und KI-Werkzeugen. Die Anmeldung läuft über den Empfehlungslink deines Empfehlers.', backoffice: true, los: 'Jetzt anmelden' });
       }
