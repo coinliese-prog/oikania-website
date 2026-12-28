@@ -88,7 +88,7 @@
     box.id = 'willkommen';
     box.hidden = true;
     anker.parentNode.insertBefore(box, anker);
-    var uid = null, vorname = '', neu = false;
+    var uid = null, vorname = '', neu = false, bo = null;
 
     function geteilt() { return lesen('oik_pw_geteilt') === '1'; }
     function eventGesehen() { return lesen('oik_pw_event') === '1'; }
@@ -104,7 +104,9 @@
         client.from('profiles').select('*').eq('id', uid).maybeSingle(),
         client.from('visitenkarten').select('id').eq('id', uid).maybeSingle(),
         client.from('offers').select('id', { count: 'exact', head: true }).eq('user_id', uid),
-        client.from('events').select('id', { count: 'exact', head: true }).eq('user_id', uid)
+        client.from('events').select('id', { count: 'exact', head: true }).eq('user_id', uid),
+        client.from('partner_reflinks').select('programm,reflink').eq('user_id', uid),
+        client.rpc('mein_werber')
       ].map(function (p) { return Promise.resolve(p).catch(function () { return {}; }); }));
       var p = (r[0] && r[0].data) || {};
       var voll = function (x) { return !!(x && String(x).trim()); };
@@ -114,6 +116,20 @@
         { ok: voll(p.looking_for) && voll(p.offering), titel: 'Was du suchst und was du bietest', text: 'Das Herzstück: so finden dich die richtigen Menschen.', ziel: '#vernetzung', los: 'Ausfüllen' },
         { ok: voll(p.phone) && voll(p.email), titel: 'Telefon und beste E-Mail-Adresse', text: 'Damit Interessenten dich direkt erreichen.', ziel: '#kontakt', los: 'Ergänzen' }
       ];
+      // Schritt 4: im Backoffice (Struktura) anmelden, über den Empfehlungslink des Empfehlers.
+      // Geht nur, wenn das SQL 20261228_mitgliedsstufen.sql (partner_reflinks) da ist.
+      if (r[4] && !r[4].error && Array.isArray(r[4].data)) {
+        bo = { eigen: '', empfehler: '', werberLink: '', werberName: '' };
+        r[4].data.forEach(function (x) {
+          if (x.programm === 'struktura') bo.eigen = x.reflink;
+          if (x.programm === 'empfehler-struktura') bo.empfehler = x.reflink;
+        });
+        if (r[5] && !r[5].error && Array.isArray(r[5].data)) r[5].data.forEach(function (x) {
+          if (x.werber_name) bo.werberName = x.werber_name;
+          if (x.programm === 'struktura' && x.reflink && (x.quelle === 'werber' || !bo.werberLink)) bo.werberLink = x.reflink;
+        });
+        punkte.push({ ok: voll(bo.eigen), titel: 'Im Backoffice anmelden', text: 'Dein Zugang zu Kundenverwaltung und KI-Werkzeugen. Die Anmeldung läuft über den Empfehlungslink deines Empfehlers.', backoffice: true, los: 'Jetzt anmelden' });
+      }
       zeichnen(punkte);
     }
 
@@ -128,6 +144,7 @@
         '<p>' + (fertig === punkte.length ? 'Du bist jetzt voll sichtbar im Netzwerk.' : 'Je vollständiger dein Profil, desto leichter finden dich die richtigen Menschen.') + '</p>' +
         '<div class="pw-fort"><div class="pw-balken" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + prozent + '"><i style="width:' + prozent + '%"></i></div><b>' + fertig + ' von ' + punkte.length + ' erledigt</b></div>' +
         '<ul class="pw-liste">' + punkte.map(function (x, i) {
+          if (x.backoffice) return backofficePunkt(x);
           var knopf = x.teilen ? '<button type="button" class="pw-los" data-teilen>' + (x.ok ? 'Nochmal teilen' : x.los) + '</button>'
             : '<a class="pw-los" href="' + x.ziel + '"' + (x.event ? ' data-event' : '') + '>' + (x.ok ? 'Ansehen' : x.los + ' →') + '</a>';
           return '<li class="' + (x.ok ? 'ok' : '') + '"><span class="pw-haken" aria-label="' + (x.ok ? 'erledigt' : 'offen') + '"></span>' +
@@ -137,7 +154,51 @@
       box.hidden = false;
     }
 
-    box.addEventListener('click', function (e) {
+    function istLink(u) { return /^https?:\/\/\S+$/i.test(String(u || '').trim()); }
+    function backofficePunkt(x) {
+      var ziel = bo.empfehler || bo.werberLink;
+      var wer = bo.empfehler ? 'deinem eingetragenen Empfehler' : (bo.werberName || 'OIKANIA');
+      return '<li class="' + (x.ok ? 'ok' : '') + '"><span class="pw-haken" aria-label="' + (x.ok ? 'erledigt' : 'offen') + '"></span>' +
+        '<span class="pw-txt"><b>' + esc(x.titel) + '</b><span>' + esc(x.text) + '</span></span>' +
+        '<button type="button" class="pw-los" data-bo-auf>' + (x.ok ? 'Ansehen' : x.los + ' →') + '</button>' +
+        '<div class="pw-bo" data-bo hidden>' +
+          '<div class="pw-bo-schritt"><b>1. Empfehlungslink deines Empfehlers</b>' +
+            (ziel ? '<span>Du wirst ' + esc(wer) + ' zugeordnet. Hat dich jemand anderes empfohlen, trag hier seinen Link ein.</span>'
+                  : '<span>Trag hier den Backoffice-Empfehlungslink der Person ein, die dich empfohlen hat.</span>') +
+            '<input type="url" data-bo-empf placeholder="https://…" value="' + esc(bo.empfehler) + '">' +
+            '<button type="button" class="pw-los pw-bo-los" data-bo-reg>Zur Backoffice-Anmeldung ↗</button></div>' +
+          '<div class="pw-bo-schritt"><b>2. Dein eigener Empfehlungslink aus dem Backoffice</b>' +
+            '<span>Nach der Anmeldung findest du ihn in deinem Backoffice. Damit werden deine eigenen Empfehlungen dir zugeordnet.</span>' +
+            '<input type="url" data-bo-eigen placeholder="https://…" value="' + esc(bo.eigen) + '">' +
+            '<button type="button" class="pw-los pw-bo-los" data-bo-speichern>Speichern</button></div>' +
+        '</div></li>';
+    }
+    async function boSpeichern(programm, wert) {
+      var r = wert
+        ? await client.from('partner_reflinks').upsert({ user_id: uid, programm: programm, reflink: wert, geaendert_am: new Date().toISOString() })
+        : await client.from('partner_reflinks').delete().eq('user_id', uid).eq('programm', programm);
+      return !r.error;
+    }
+    function meldung(t) { if (typeof window.toast === 'function') window.toast(t); }
+
+    box.addEventListener('click', async function (e) {
+      if (e.target.closest('[data-bo-auf]')) { var pn = box.querySelector('[data-bo]'); pn.hidden = !pn.hidden; return; }
+      if (e.target.closest('[data-bo-reg]')) {
+        var empf = box.querySelector('[data-bo-empf]').value.trim();
+        if (empf && !istLink(empf)) { meldung('Bitte den kompletten Link mit https:// eintragen.'); return; }
+        if (empf !== (bo.empfehler || '')) { if (await boSpeichern('empfehler-struktura', empf)) bo.empfehler = empf; }
+        var ziel = empf || bo.werberLink;
+        if (!ziel) { meldung('Bitte zuerst den Empfehlungslink deines Empfehlers eintragen.'); return; }
+        window.open(ziel, '_blank', 'noopener');
+        return;
+      }
+      if (e.target.closest('[data-bo-speichern]')) {
+        var eigen = box.querySelector('[data-bo-eigen]').value.trim();
+        if (!istLink(eigen)) { meldung('Bitte deinen Link komplett mit https:// eintragen.'); return; }
+        if (await boSpeichern('struktura', eigen)) { meldung('Gespeichert. Willkommen im Backoffice!'); laden(); }
+        else meldung('Speichern hat nicht geklappt. Bitte später noch einmal versuchen.');
+        return;
+      }
       if (e.target.closest('[data-zu]')) { if (uid) merken('oik_pw_zu_' + uid, '1'); box.hidden = true; return; }
       if (e.target.closest('[data-event]')) { merken('oik_pw_event', '1'); return; }
       if (e.target.closest('[data-teilen]')) {

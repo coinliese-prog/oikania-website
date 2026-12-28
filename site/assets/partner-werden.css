@@ -98,3 +98,11 @@
 /* Kurze Hervorhebung des Abschnitts, zu dem die Checkliste springt */
 @keyframes pw-ziel { 0%, 60% { box-shadow: 0 0 0 3px var(--brass, #b9822c); } 100% { box-shadow: 0 0 0 0 rgba(185, 130, 44, 0); } }
 .pw-ziel { animation: pw-ziel 2.2s ease-out; }
+
+/* 28.12.: Schritt 4 Backoffice-Anmeldung in der Checkliste */
+.pw-liste li .pw-bo{grid-column:1/-1;display:grid;gap:12px;margin-top:10px;padding:14px;border-radius:14px;background:#f6f1e6}
+.pw-liste li .pw-bo[hidden]{display:none}
+.pw-bo-schritt{display:grid;gap:6px}
+.pw-bo-schritt b{font-size:14.5px}.pw-bo-schritt span{font-size:13.5px;color:#4f5470}
+.pw-bo-schritt input{width:100%}
+.pw-bo-schritt .pw-bo-los{justify-self:start}
