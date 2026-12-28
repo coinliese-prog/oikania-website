@@ -229,7 +229,7 @@ function zeigen(){
   box.innerHTML=liste.map(function(p){
     var m=[];
     if(p.rolle)m.push('<span class="adm-marke admin">'+(p.rolle==='superadmin'?'Super-Admin':'Admin')+'</span>');
-    if(stufen)m.push(istPremium(p)?'<span class="adm-marke gut">★ Premium'+(stufen[p.id]&&stufen[p.id].premium_bis?' bis '+datum(stufen[p.id].premium_bis):'')+'</span>':'<span class="adm-marke">Community</span>');
+    if(stufen)m.push(istPremium(p)?'<span class="adm-marke gut">★ Premium'+(stufen[p.id]&&stufen[p.id].premium_bis?' bis '+datum(stufen[p.id].premium_bis):'')+'</span>':'<span class="adm-marke">Community</span>'+(stufen[p.id]&&stufen[p.id].wunsch==='premium'?' <span class="adm-marke" style="background:#fff1c2;color:#6b4d00">wünscht Premium</span>':''));
     if(p.admin_gesperrt)m.push('<span class="adm-marke rot">Ausgeblendet</span>');
     else if(sichtbar(p))m.push('<span class="adm-marke gut">Sichtbar</span>');
     else if(!p.is_public)m.push('<span class="adm-marke">Profil privat</span>');

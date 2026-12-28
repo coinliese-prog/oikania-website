@@ -19,6 +19,17 @@
   document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(modus, 0); }); });
   modus();
 
+  // Stufe: Community (dauerhaft kostenlos) oder Premium (199 €/Jahr), vorgewählt über ?stufe=premium
+  var STUFE_TEXT = {
+    community: 'Du startest kostenlos und kannst jederzeit auf Premium wechseln.',
+    premium: 'Du registrierst dich zuerst kostenlos. Die Bezahlung für Premium wird gerade eingerichtet. Wir melden uns bei dir, bis dahin nutzt du alle Community-Funktionen.'
+  };
+  function stufe() { var r = document.querySelector('input[name="stufe"]:checked'); return r ? r.value : 'community'; }
+  function stufeHinweis() { $('stufeHinweis').textContent = STUFE_TEXT[stufe()]; }
+  try { if (new URLSearchParams(location.search).get('stufe') === 'premium') document.querySelector('input[name="stufe"][value="premium"]').checked = true; } catch (e) {}
+  document.querySelectorAll('input[name="stufe"]').forEach(function (r) { r.addEventListener('change', stufeHinweis); });
+  stufeHinweis();
+
   function fehler(t) { var el = $('status'); el.textContent = t; el.className = 'status show error'; }
 
   // Vor auth.js prüfen (Capture-Phase), bei Fehlern das Absenden stoppen
@@ -47,7 +58,7 @@
     client.auth.signUp = function (a) {
       a = a || {}; a.options = a.options || {};
       a.options.data = Object.assign({}, a.options.data, {
-        vorname: $('vorname').value.trim(), nachname: $('nachname').value.trim(), sprache: $('sprache').value
+        vorname: $('vorname').value.trim(), nachname: $('nachname').value.trim(), sprache: $('sprache').value, gewuenschte_stufe: stufe()
       });
       return orig(a);
     };
