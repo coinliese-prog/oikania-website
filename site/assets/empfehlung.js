@@ -8,6 +8,7 @@
   var q = new URLSearchParams(location.search);
   var pid = (q.get('p') || '').toLowerCase(), slug = (q.get('m') || '').toLowerCase();
   var p = window.OIKANIA_PROGRAMM(pid), main = document.getElementById('lpInhalt');
+  if (pid === 'struktura' && slug) { location.replace('./?m=' + encodeURIComponent(slug)); return; }
 
   function fehler() {
     document.title = 'Seite nicht gefunden – OIKANIA';

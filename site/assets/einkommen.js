@@ -19,7 +19,11 @@
       .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
   }
   function basis() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
-  function lpLink(p, slug) { return basis() + 'empfehlung.html?p=' + encodeURIComponent(p) + '&m=' + encodeURIComponent(slug); }
+  // OIKANIA (id 'struktura'): die komplette Startseite als persönliche Kopie, sonst die Landingpage des Partners
+  function lpLink(p, slug) {
+    if (p === 'struktura') return basis() + '?m=' + encodeURIComponent(slug);
+    return basis() + 'empfehlung.html?p=' + encodeURIComponent(p) + '&m=' + encodeURIComponent(slug);
+  }
   function registrierZiel(p) { return sicherUrl(werber[p.id] || p.url); }
 
   function karte(p) {
@@ -68,7 +72,7 @@
     var seite = seiten[id] || {}, ziel = registrierZiel(p);
     $('genLogo').style.background = p.farbe;
     $('genLogo').textContent = p.name.slice(0, 2).toUpperCase();
-    $('genTitel').textContent = 'Landingpage für ' + p.name;
+    $('genTitel').textContent = p.id === 'struktura' ? 'Deine persönliche OIKANIA-Startseite' : 'Landingpage für ' + p.name;
     $('genPartner').textContent = p.name;
     $('genPartner2').textContent = p.name;
     var reg = $('genRegistrieren');
