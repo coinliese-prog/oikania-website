@@ -56,4 +56,6 @@ jobs:
           fi
           echo "Ziel: $ZIEL"
           run "mirror -R --no-perms --parallel=4 --exclude-glob .DS_Store site/ $ZIEL/"
+          # Hilfsdateien, die auf dem Server nicht (mehr) liegen sollen
+          for f in pfad.php; do run "rm -f $ZIEL/$f" >/dev/null 2>&1 || true; done
           echo "Fertig: https://oikania.info/"
