@@ -27,6 +27,8 @@
       if (alt.id === String(d.user_id).toLowerCase()) localStorage.setItem('oik_ref_name', JSON.stringify({ id: alt.id, name: String(d.anzeigename || '').slice(0, 120) }));
     } catch (e) {}
     if (p.lpZiel) return weiterleiten(d);
+    var ziel = p.lpZielBauen && p.lpZielBauen(d);
+    if (ziel) { location.replace(ziel); return; }
     zeigen(d);
   }
 

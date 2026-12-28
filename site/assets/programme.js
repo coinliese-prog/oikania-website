@@ -14,7 +14,12 @@ window.OIKANIA_PROGRAMME = [
           vorteile: ['Tarif in wenigen Minuten prüfen', 'Für Privat- und Geschäftskunden', 'Persönliche Begleitung beim Wechsel'],
           knopf: 'Jetzt Tarif prüfen',
           botschaft: 'Ich nutze VOLTAG selbst und bin überzeugt. Schau es dir an, und wenn du Fragen hast, melde dich gern bei mir.' } },
-  { id: 'novaro', name: 'Novaro', bereich: 'Partnerprogramm', farbe: '#8b4a5c', url: 'https://home.novaro.vip/Account/Start/33D276DA5CFFD8B3', oikaniaRef: true, // OIKANIA-Empfehlungslink (Heiko, 28.12.)
+  { id: 'novaro', name: 'Novaro', bereich: 'Partnerprogramm', farbe: '#8b4a5c', url: 'https://home.novaro.vip/Account/Start/33D276DA5CFFD8B3', oikaniaRef: true,
+    // Landingpage = Novaro-Seite mit dem Code aus dem Reflink des Mitglieds (Heiko, 28.12.)
+    lpZielBauen: function (d) {
+      var m = String(d.reflink || '').match(/(?:Account\/Start\/|[?&]ref=)([A-Za-z0-9]{6,40})/);
+      return m ? 'https://home.novaro.vip/landing/index.html?ref=' + m[1] : '';
+    }, // OIKANIA-Empfehlungslink (Heiko, 28.12.)
    
     text: 'Werde Novaro-Partner und biete deinen Kontakten die Lösungen von Novaro an.',
     lp: { titel: 'Entdecke die Lösungen von Novaro',
