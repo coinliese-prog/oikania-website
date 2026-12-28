@@ -1,0 +1,55 @@
+// OIKANIA Registrierung (28.12.2026, Heikos Vorgabe): Vorname, Nachname, E-Mail, Passwort (mind. 8 Zeichen),
+// Passwort wiederholen, Sprache, wie im Backoffice-Anmeldeformular. auth.js bleibt unverändert:
+// Dieses Skript prüft die Felder vor dem Absenden, setzt #fullName = "Vorname Nachname" und gibt
+// vorname, nachname und sprache bei der Registrierung in den Konto-Daten mit.
+// Das Passwort wird NICHT gespeichert oder weitergegeben (Supabase speichert nur einen Hash).
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var tab = document.querySelector('.tab[data-mode="signup"]');
+  if (!tab || !$('vorname')) return;
+
+  function modus() {
+    var reg = tab.classList.contains('active');
+    document.body.classList.toggle('reg-modus', reg);
+    $('password').setAttribute('autocomplete', reg ? 'new-password' : 'current-password');
+    var b = $('submitBtn'); if (reg && b) b.textContent = 'Jetzt beitreten';
+  }
+  new MutationObserver(modus).observe(tab, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('.tab').forEach(function (t) { t.addEventListener('click', function () { setTimeout(modus, 0); }); });
+  modus();
+
+  function fehler(t) { var el = $('status'); el.textContent = t; el.className = 'status show error'; }
+
+  // Vor auth.js prüfen (Capture-Phase), bei Fehlern das Absenden stoppen
+  $('submitBtn').addEventListener('click', function (e) {
+    if (!tab.classList.contains('active')) return;
+    var vn = $('vorname').value.trim(), nn = $('nachname').value.trim();
+    var stopp = function (t, feld) { e.preventDefault(); e.stopImmediatePropagation(); fehler(t); if (feld) feld.focus(); };
+    if (!vn) return stopp('Bitte deinen Vornamen eingeben.', $('vorname'));
+    if (!nn) return stopp('Bitte deinen Nachnamen eingeben.', $('nachname'));
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test($('email').value.trim())) return stopp('Bitte eine gültige E-Mail-Adresse eingeben.', $('email'));
+    if ($('password').value.length < 8) return stopp('Das Passwort braucht mindestens 8 Zeichen.', $('password'));
+    if ($('password').value !== $('password2').value) return stopp('Die beiden Passwörter stimmen nicht überein.', $('password2'));
+    $('fullName').value = vn + ' ' + nn;
+  }, true);
+
+  // auth.js ruft onclick="submitAuth()" auf; das inline-onclick läuft nach Capture-Listenern.
+  var btn = $('submitBtn'), inline = btn.onclick;
+  if (inline) {
+    btn.onclick = null;
+    btn.addEventListener('click', function (e) { if (!e.defaultPrevented) inline.call(btn, e); });
+  }
+
+  var client = window.sb;
+  if (client && client.auth && typeof client.auth.signUp === 'function') {
+    var orig = client.auth.signUp.bind(client.auth);
+    client.auth.signUp = function (a) {
+      a = a || {}; a.options = a.options || {};
+      a.options.data = Object.assign({}, a.options.data, {
+        vorname: $('vorname').value.trim(), nachname: $('nachname').value.trim(), sprache: $('sprache').value
+      });
+      return orig(a);
+    };
+  }
+})();
