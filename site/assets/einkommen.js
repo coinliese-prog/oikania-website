@@ -56,6 +56,12 @@
     $('genAdresseVoll').textContent = lpLink(aktuell.id, slugAus($('genSlug').value) || '…');
   }
 
+  function letzteSeite() {
+    var alle = Object.keys(seiten).map(function (k) { return seiten[k]; });
+    alle.sort(function (a, b) { return String(b.geaendert_am || '').localeCompare(String(a.geaendert_am || '')); });
+    return alle[0] || null;
+  }
+
   function oeffnen(id) {
     var p = window.OIKANIA_PROGRAMM(id); if (!p) return;
     aktuell = p;
@@ -73,15 +79,18 @@
       ? (werberName ? 'Du wirst dabei ' + werberName + ' zugeordnet, der dich zu OIKANIA gebracht hat.' : 'Du wirst dabei OIKANIA zugeordnet.')
       : '';
     $('genRef').value = meine[id] || '';
-    $('genName').value = seite.anzeigename || profil.full_name || '';
-    $('genSlug').value = seite.slug || slugAus(profil.full_name || '');
-    $('genBotschaft').value = seite.botschaft != null && seite.slug ? seite.botschaft : p.lp.botschaft;
-    $('genTelefon').value = seite.slug ? seite.telefon : (profil.phone || '');
-    $('genEmail').value = seite.slug ? seite.email : (profil.email || '');
-    $('genWhatsappNr').value = seite.slug ? (seite.whatsapp || '') : '';
-    $('genTelegram').value = seite.slug ? (seite.telegram || '') : (profil.telegram || '');
-    $('genFoto').checked = seite.slug ? !!seite.mit_foto : true;
-    var sicht = seite.sichtbar || {};
+    // Neue Seite: Kontaktwege aus der zuletzt bearbeiteten Landingpage, sonst aus den Kontaktdaten im Profil
+    var neu = !seite.slug, letzte = neu ? letzteSeite() : null, v = neu ? (letzte || {}) : seite;
+    function wert(feld, ausProfil) { return neu ? (v[feld] || ausProfil || '') : (seite[feld] || ''); }
+    $('genName').value = wert('anzeigename', profil.full_name);
+    $('genSlug').value = seite.slug || (letzte && letzte.slug) || slugAus(profil.full_name || '');
+    $('genBotschaft').value = neu ? p.lp.botschaft : (seite.botschaft || '');
+    $('genTelefon').value = wert('telefon', profil.phone);
+    $('genEmail').value = wert('email', profil.email);
+    $('genWhatsappNr').value = wert('whatsapp', profil.whatsapp);
+    $('genTelegram').value = wert('telegram', profil.telegram);
+    $('genFoto').checked = neu ? (letzte ? !!letzte.mit_foto : true) : !!seite.mit_foto;
+    var sicht = v.sichtbar || {};
     document.querySelectorAll('[data-zeigen]').forEach(function (c) { c.checked = sicht[c.getAttribute('data-zeigen')] !== false; });
     $('genFertig').hidden = true;
     $('genForm').hidden = false;
