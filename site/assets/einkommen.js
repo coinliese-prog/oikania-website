@@ -1,95 +1,178 @@
 // OIKANIA „Meine Einkommensströme“ (28.12.2026)
-// Partnerprogramme stehen nur hier in PROGRAMME. Reflinks: Tabelle partner_reflinks, Werber: RPC mein_werber
-// (SQL 20261228_mitgliedsstufen.sql). Registrierungslink: Reflink des Werbers, sonst OIKANIA-Standardlink
-// (Reflinks des Super-Admin-Kontos), sonst die allgemeine Adresse des Partners.
+// Programme: assets/programme.js. Reflinks: Tabelle partner_reflinks, Landingpages: partner_landingpages,
+// Werber: RPC mein_werber (alles in SQL 20261228_mitgliedsstufen.sql).
+// Ablauf je Einkommensstrom (Generator, für alle Programme gleich):
+//   1. Beim Partner anmelden (über den Reflink des Werbers, sonst OIKANIA-Standardlink, sonst Partner-Adresse)
+//      und den eigenen Reflink vom Partner eintragen. Die Provision rechnet der Partner direkt ab.
+//   2. Angaben für die persönliche Landingpage.
+//   3. Fertig: persönlicher Empfehlungslink empfehlung.html?p=<programm>&m=<adresse>.
 (function () {
   'use strict';
 
-  // [PLATZHALTER] Texte und Adressen von Heiko bestätigen lassen
-  var PROGRAMME = [
-    { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f',
-      text: 'Empfiehl Strom- und Energielösungen von VOLTAG an Privat- und Geschäftskunden.', url: 'https://voltag.oikania.com/' },
-    { id: 'novaro', name: 'Novaro', bereich: 'Partnerprogramm', farbe: '#8b4a5c',
-      text: 'Werde Novaro-Partner und biete deinen Kontakten die Lösungen von Novaro an.', url: '' },
-    { id: 'lebensfreude', name: 'Lebensfreude Plus', bereich: 'Gesundheit & Lebensfreude', farbe: '#6f8f6a',
-      text: 'Teile Produkte und Angebote rund um Gesundheit und Lebensfreude.', url: 'https://lebensfreude-steigern.de/' },
-    { id: 'struktura', name: 'Struktura', bereich: 'Digitale Werkzeuge', farbe: '#1a1f41',
-      text: 'Empfiehl das Backoffice mit Kundenverwaltung und KI-Werkzeugen an andere Unternehmer.', url: '' },
-    { id: 'bafa', name: 'BAFA-Förderpartner', bereich: 'Fördermittel', farbe: '#b9822c',
-      text: 'Biete deine Leistungen über BAFA- oder INQA-geförderte Pakete an und gewinne Kunden über Fördermittel.', url: 'foerderung.html', bewerbung: true }
-  ];
-
-  var client = window.sb, uid = null, meine = {}, werber = {}, werberName = '', sqlFehlt = false;
+  var PROGRAMME = window.OIKANIA_PROGRAMME || [];
+  var client = window.sb, uid = null, profil = {}, meine = {}, seiten = {}, werber = {}, werberName = '', sqlFehlt = false, aktuell = null;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return window.escapeHtml ? window.escapeHtml(s) : String(s == null ? '' : s); }
   function sicherUrl(u) { return /^https?:\/\//i.test(u || '') || /^[a-z0-9-]+\.html/i.test(u || '') ? u : ''; }
+  function slugAus(t) {
+    return String(t || '').toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss')
+      .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/, '');
+  }
+  function basis() { return location.origin + location.pathname.replace(/[^/]*$/, ''); }
+  function lpLink(p, slug) { return basis() + 'empfehlung.html?p=' + encodeURIComponent(p) + '&m=' + encodeURIComponent(slug); }
+  function registrierZiel(p) { return sicherUrl(werber[p.id] || p.url); }
 
   function karte(p) {
-    var mein = meine[p.id], ziel = sicherUrl(werber[p.id] || p.url);
-    var hinweis = werber[p.id] ? (werberName ? 'Über die Empfehlung von ' + esc(werberName) + '.' : 'Über deine Empfehlung bei OIKANIA.') : '';
-    var werden = ziel
-      ? '<a class="btn primary" href="' + esc(ziel) + '" target="_blank" rel="noopener">' + (p.bewerbung ? 'Als Förderpartner bewerben' : 'Jetzt Partner werden') + '</a>'
-      : '<a class="btn primary" href="mailto:info@oikania.com?subject=' + encodeURIComponent('Partner werden: ' + p.name) + '">Jetzt Partner werden</a>';
+    var mein = meine[p.id], seite = seiten[p.id];
+    var status = seite ? '✓ Landingpage aktiv' : mein ? '✓ Verbunden' : 'Noch nicht verbunden';
     return '<article class="ek-karte' + (mein ? ' verbunden' : '') + '" data-id="' + p.id + '">' +
       '<div class="ek-top"><span class="ek-logo" style="background:' + p.farbe + '">' + esc(p.name.slice(0, 2).toUpperCase()) + '</span><div><h3>' + esc(p.name) + '</h3><span class="ek-tag">' + esc(p.bereich) + '</span></div></div>' +
-      '<span class="ek-status">' + (mein ? '✓ Verbunden' : 'Noch nicht verbunden') + '</span>' +
+      '<span class="ek-status">' + status + '</span>' +
       '<p>' + esc(p.text) + '</p>' +
-      '<div class="ek-aktionen">' + (mein ? '' : werden) + '<button class="btn" type="button" data-auf="' + p.id + '">' + (mein ? 'Reflink ändern' : 'Ich bin schon Partner') + '</button></div>' +
-      (hinweis && !mein ? '<span class="ek-hinweis">' + hinweis + '</span>' : '') +
-      '<div class="ek-form" id="form-' + p.id + '"><label for="ref-' + p.id + '">Dein Reflink bei ' + esc(p.name) + '</label>' +
-      '<input id="ref-' + p.id + '" type="url" placeholder="https://…" value="' + esc(mein || '') + '">' +
-      '<button class="btn primary" type="button" data-speichern="' + p.id + '">Speichern</button></div>' +
+      (seite ? '<code class="ek-lplink">' + esc(lpLink(p.id, seite.slug)) + '</code>' : '') +
+      '<div class="ek-aktionen"><button class="btn primary" type="button" data-gen="' + p.id + '">' + (seite ? 'Landingpage bearbeiten' : 'Landingpage erstellen') + '</button>' +
+      (seite ? '<button class="btn" type="button" data-kopie="' + p.id + '">Link kopieren</button>' : '') + '</div>' +
       '</article>';
   }
 
   function zeichnen() {
     $('ekGrid').innerHTML = PROGRAMME.map(karte).join('');
-    var n = PROGRAMME.filter(function (p) { return meine[p.id]; }).length;
-    $('ekStandText').textContent = n + ' von ' + PROGRAMME.length + ' Einkommensströmen verbunden';
+    var n = PROGRAMME.filter(function (p) { return seiten[p.id]; }).length;
+    $('ekStandText').textContent = n + ' von ' + PROGRAMME.length + ' Einkommensströmen mit Landingpage';
     $('ekBalken').style.width = Math.round(n / PROGRAMME.length * 100) + '%';
     $('ekFehlt').hidden = !sqlFehlt;
   }
 
-  async function speichern(id) {
-    var wert = $('ref-' + id).value.trim();
-    if (sqlFehlt) { toast('Speichern ist in Kürze möglich.'); return; }
-    if (wert && !/^https?:\/\/\S+$/i.test(wert)) { toast('Bitte den kompletten Link mit https:// eintragen.'); return; }
-    var r = wert
-      ? await client.from('partner_reflinks').upsert({ user_id: uid, programm: id, reflink: wert, geaendert_am: new Date().toISOString() })
-      : await client.from('partner_reflinks').delete().eq('user_id', uid).eq('programm', id);
-    if (r.error) { toast('Speichern hat nicht geklappt. Bitte später noch einmal versuchen.'); return; }
-    if (wert) meine[id] = wert; else delete meine[id];
-    toast(wert ? 'Reflink gespeichert.' : 'Reflink entfernt.');
-    zeichnen();
+  function kopieren(text) {
+    (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(function () { toast('Link kopiert.'); }, function () { toast('Bitte den Link markieren und kopieren.'); });
+  }
+
+  // ---------- Generator ----------
+  function schritt1Ok() { return /^https?:\/\/\S+$/i.test($('genRef').value.trim()); }
+  function sperren() {
+    var ok = schritt1Ok();
+    $('genSchritt2').classList.toggle('gesperrt', !ok);
+    $('genSchritt2').querySelectorAll('input,textarea,button').forEach(function (el) { el.disabled = !ok; });
+    $('genAdresseVoll').textContent = lpLink(aktuell.id, slugAus($('genSlug').value) || '…');
+  }
+
+  function oeffnen(id) {
+    var p = window.OIKANIA_PROGRAMM(id); if (!p) return;
+    aktuell = p;
+    var seite = seiten[id] || {}, ziel = registrierZiel(p);
+    $('genLogo').style.background = p.farbe;
+    $('genLogo').textContent = p.name.slice(0, 2).toUpperCase();
+    $('genTitel').textContent = 'Landingpage für ' + p.name;
+    $('genPartner').textContent = p.name;
+    $('genPartner2').textContent = p.name;
+    var reg = $('genRegistrieren');
+    if (ziel) { reg.href = ziel; reg.target = '_blank'; reg.rel = 'noopener'; }
+    else { reg.href = 'mailto:info@oikania.com?subject=' + encodeURIComponent('Partner werden: ' + p.name); reg.removeAttribute('target'); }
+    reg.textContent = p.bewerbung ? 'Als Förderpartner bewerben ↗' : 'Jetzt bei ' + p.name + ' registrieren ↗';
+    $('genWerberHinweis').textContent = werber[p.id]
+      ? (werberName ? 'Du wirst dabei ' + werberName + ' zugeordnet, der dich zu OIKANIA gebracht hat.' : 'Du wirst dabei OIKANIA zugeordnet.')
+      : '';
+    $('genRef').value = meine[id] || '';
+    $('genName').value = seite.anzeigename || profil.full_name || '';
+    $('genSlug').value = seite.slug || slugAus(profil.full_name || '');
+    $('genBotschaft').value = seite.botschaft != null && seite.slug ? seite.botschaft : p.lp.botschaft;
+    $('genTelefon').value = seite.slug ? seite.telefon : (profil.phone || '');
+    $('genEmail').value = seite.slug ? seite.email : (profil.email || '');
+    $('genFoto').checked = seite.slug ? !!seite.mit_foto : true;
+    $('genFertig').hidden = true;
+    $('genForm').hidden = false;
+    $('genSchritt1').classList.toggle('erledigt', !!meine[id]);
+    $('genLoeschen').hidden = !seite.slug;
+    sperren();
+    $('genDialog').hidden = false;
+    document.body.style.overflow = 'hidden';
+    setTimeout(function () { (meine[id] ? $('genName') : $('genRef')).focus(); }, 30);
+  }
+  function schliessen() { $('genDialog').hidden = true; document.body.style.overflow = ''; aktuell = null; }
+
+  function fertigZeigen(link) {
+    $('genForm').hidden = true;
+    $('genFertig').hidden = false;
+    $('genLink').textContent = link;
+    $('genOeffnen').href = link;
+    $('genWhatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(aktuell.lp.titel + ': ' + link);
+  }
+
+  async function erzeugen(e) {
+    e.preventDefault();
+    if (!aktuell) return;
+    if (sqlFehlt) { toast('Der Generator wird gerade eingerichtet und ist in Kürze nutzbar.'); return; }
+    var id = aktuell.id, ref = $('genRef').value.trim(), name = $('genName').value.trim(), slug = slugAus($('genSlug').value);
+    if (!schritt1Ok()) { toast('Bitte zuerst deinen Reflink von ' + aktuell.name + ' mit https:// eintragen.'); $('genRef').focus(); return; }
+    if (name.length < 2) { toast('Bitte deinen Namen eintragen.'); $('genName').focus(); return; }
+    if (slug.length < 3) { toast('Die Adresse braucht mindestens 3 Zeichen.'); $('genSlug').focus(); return; }
+    var knopf = $('genErzeugen'); knopf.disabled = true; knopf.textContent = 'Wird erstellt …';
+    try {
+      var r = await client.from('partner_reflinks').upsert({ user_id: uid, programm: id, reflink: ref, geaendert_am: new Date().toISOString() });
+      if (r.error) throw r.error;
+      meine[id] = ref;
+      var daten = { user_id: uid, programm: id, slug: slug, anzeigename: name.slice(0, 80),
+        botschaft: $('genBotschaft').value.trim().slice(0, 600), telefon: $('genTelefon').value.trim().slice(0, 40),
+        email: $('genEmail').value.trim().slice(0, 120), mit_foto: $('genFoto').checked, aktiv: true, geaendert_am: new Date().toISOString() };
+      var l = await client.from('partner_landingpages').upsert(daten);
+      if (l.error) {
+        if (l.error.code === '23505') { toast('Diese Adresse ist bei ' + aktuell.name + ' schon vergeben. Bitte eine andere wählen.'); $('genSlug').focus(); return; }
+        throw l.error;
+      }
+      seiten[id] = daten;
+      zeichnen();
+      fertigZeigen(lpLink(id, slug));
+    } catch (err) {
+      toast('Das hat nicht geklappt. Bitte prüfe deine Angaben und versuche es noch einmal.');
+    } finally { knopf.disabled = false; knopf.textContent = 'Landingpage erzeugen'; }
+  }
+
+  async function loeschen() {
+    if (!aktuell || !seiten[aktuell.id]) return;
+    if (!confirm('Landingpage für ' + aktuell.name + ' wirklich entfernen? Der Link funktioniert danach nicht mehr.')) return;
+    var r = await client.from('partner_landingpages').delete().eq('user_id', uid).eq('programm', aktuell.id);
+    if (r.error) { toast('Entfernen hat nicht geklappt.'); return; }
+    delete seiten[aktuell.id];
+    toast('Landingpage entfernt.');
+    zeichnen(); schliessen();
   }
 
   document.addEventListener('click', function (e) {
-    var a = e.target.closest('[data-auf]'), s = e.target.closest('[data-speichern]');
-    if (a) { var f = $('form-' + a.getAttribute('data-auf')); f.classList.toggle('offen'); if (f.classList.contains('offen')) f.querySelector('input').focus(); }
-    if (s) speichern(s.getAttribute('data-speichern'));
+    var g = e.target.closest('[data-gen]'), k = e.target.closest('[data-kopie]');
+    if (g) oeffnen(g.getAttribute('data-gen'));
+    if (k) kopieren(lpLink(k.getAttribute('data-kopie'), seiten[k.getAttribute('data-kopie')].slug));
+    if (e.target.closest('[data-zu]') || e.target.id === 'genDialog') schliessen();
   });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !$('genDialog').hidden) schliessen(); });
 
   async function start() {
+    $('genForm').addEventListener('submit', erzeugen);
+    $('genRef').addEventListener('input', sperren);
+    $('genSlug').addEventListener('input', sperren);
+    $('genSlug').addEventListener('blur', function () { this.value = slugAus(this.value); sperren(); });
+    $('genKopieren').onclick = function () { kopieren($('genLink').textContent); };
+    $('genLoeschen').onclick = loeschen;
     var s = await window.requireSession();
     if (!s) return;
     uid = s.user.id;
     $('accountEmail').textContent = s.user.email || '';
-    var p = await client.from('profiles').select('full_name,avatar_url,role').eq('id', uid).maybeSingle();
-    if (p.data) {
-      $('sideName').textContent = p.data.full_name || 'OIKANIA Mitglied';
-      $('sideRole').textContent = p.data.role || '';
-      var av = $('sideAvatar');
-      if (p.data.avatar_url) { av.textContent = ''; av.style.background = 'center/cover no-repeat url("' + String(p.data.avatar_url).replace(/"/g, '%22') + '")'; }
-      else av.textContent = window.initials ? initials(p.data.full_name || '') : 'OI';
-    }
-    var link = location.origin + '/?ref=' + uid;
+    var p = await client.from('profiles').select('full_name,avatar_url,role,phone,email').eq('id', uid).maybeSingle();
+    if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role').eq('id', uid).maybeSingle();
+    profil = p.data || {};
+    if (!profil.email) profil.email = s.user.email || '';
+    $('sideName').textContent = profil.full_name || 'OIKANIA Mitglied';
+    $('sideRole').textContent = profil.role || '';
+    var av = $('sideAvatar');
+    if (profil.avatar_url) { av.textContent = ''; av.style.background = 'center/cover no-repeat url("' + String(profil.avatar_url).replace(/"/g, '%22') + '")'; }
+    else av.textContent = window.initials ? initials(profil.full_name || '') : 'OI';
+    var link = basis() + '?ref=' + uid;
     $('ekRefLink').textContent = link;
     $('ekRef').hidden = false;
-    $('ekKopieren').onclick = function () {
-      (navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject()).then(function () { toast('Link kopiert.'); }, function () { toast('Bitte den Link markieren und kopieren.'); });
-    };
+    $('ekKopieren').onclick = function () { kopieren(link); };
     var r = await client.from('partner_reflinks').select('programm,reflink').eq('user_id', uid);
     if (r.error) sqlFehlt = true; else r.data.forEach(function (x) { meine[x.programm] = x.reflink; });
+    var l = await client.from('partner_landingpages').select('*').eq('user_id', uid);
+    if (l.error) sqlFehlt = true; else l.data.forEach(function (x) { seiten[x.programm] = x; });
     var w = await client.rpc('mein_werber');
     if (!w.error && Array.isArray(w.data)) w.data.forEach(function (x) {
       if (x.werber_name) werberName = x.werber_name;

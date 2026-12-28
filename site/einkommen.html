@@ -160,6 +160,31 @@ html body footer a { color: var(--on-stage) !important; }
 .ek-form{display:none;gap:8px}.ek-form.offen{display:grid}
 .ek-form input{width:100%}
 .ek-fehlt{margin-top:14px;padding:12px 14px;border-radius:12px;background:#fff1c2;color:#6b4d00;font-size:14px}
+.ek-lplink{display:block;padding:8px 10px;border-radius:10px;background:#f6f1e6;font-size:13px;overflow-wrap:anywhere;color:#1a1f41}
+.gen-hg{position:fixed;inset:0;z-index:1000;background:rgba(14,17,40,.62);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow-y:auto}
+.gen-hg[hidden]{display:none}
+.gen{position:relative;width:100%;max-width:640px;background:#fff;border-radius:24px;padding:26px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.3)}
+.gen-zu{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;border:1px solid #d9dcea;background:#fff;font-size:20px;cursor:pointer;line-height:1}
+.gen-kopf{display:flex;gap:14px;align-items:center;margin-bottom:6px;padding-right:40px}
+.gen-kopf h2{margin:0;font-size:28px}
+.gen-kopf small{color:#4f5470}
+.gen-schritt{border:1px solid #e3e5ef;border-radius:18px;padding:16px 18px;margin-top:14px;display:grid;gap:10px}
+.gen-schritt h3{margin:0;font-size:17px;font-family:Figtree,system-ui,sans-serif;font-weight:700;display:flex;gap:10px;align-items:center}
+.gen-nr{width:26px;height:26px;border-radius:50%;display:inline-grid;place-items:center;background:#1a1f41;color:#fff;font-size:14px;flex:none}
+.gen-schritt.erledigt .gen-nr{background:#b9822c;color:#1a1407}
+.gen-schritt p{margin:0;font-size:14.5px;color:#4f5470;line-height:1.5}
+.gen-schritt.gesperrt{opacity:.5}
+.gen-schritt label{font-size:13.5px;font-weight:600;color:#1a1f41;display:grid;gap:5px}
+.gen-schritt input[type=url],.gen-schritt input[type=text],.gen-schritt input[type=tel],.gen-schritt input[type=email],.gen-schritt textarea{width:100%;font:inherit;font-weight:400}
+.gen-zeile{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:560px){.gen-zeile{grid-template-columns:1fr}}
+.gen-adresse{font-size:12.5px;color:#4f5470;overflow-wrap:anywhere;font-weight:400}
+.gen-check{display:flex!important;grid-template-columns:none!important;gap:8px!important;align-items:center;font-weight:500!important}
+.gen-fuss{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-top:16px}
+.gen-fertig{text-align:center;display:grid;gap:12px;padding:10px 0}
+.gen-fertig .gen-gross{font-size:44px}
+.gen-fertig code{display:block;padding:12px;border-radius:12px;background:#f6f1e6;overflow-wrap:anywhere;font-size:14px}
+.gen-fertig .ek-aktionen{justify-content:center}
+.gen-link-btn{background:none;border:0;color:#a04040;cursor:pointer;font:inherit;font-size:14px;text-decoration:underline}
 </style>
 <main class="dashboard"><div class="wrap"><div class="dashboard-head"><div><div class="eyebrow">Mein OIKANIA</div><h1>Meine Einkommensströme</h1><p>Deine Fülle wächst mit jedem Partner, den du dazunimmst.</p></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="mein-profil.html">Zurück zum Profil</a><button class="btn danger" onclick="signOut()">Abmelden</button></div></div>
@@ -169,15 +194,41 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="help" style="margin-top:16px">Angemeldet als:<br><span id="accountEmail"></span></div></aside>
 <div>
 <section class="form-card">
-<div class="ek-kopf"><div class="eyebrow">Dein Fülle-Cockpit</div><h2>Zusätzliche Einkommensströme erschließen</h2><p>Hier findest du unsere strategischen Partner. Wähle aus, welche Einkommensströme du für dich öffnen möchtest. Bist du bei einem Partner schon registriert, trägst du deinen Reflink ein. Wenn nicht, führen wir dich direkt zur Registrierung, und wer dich zu OIKANIA gebracht hat, wird dabei berücksichtigt.</p></div>
+<div class="ek-kopf"><div class="eyebrow">Dein Fülle-Cockpit</div><h2>Zusätzliche Einkommensströme erschließen</h2><p>Hier findest du unsere strategischen Partner. Wähle einen Einkommensstrom und erstelle dir mit dem Generator deine persönliche Landingpage. Dafür meldest du dich zuerst beim Partner an und trägst deinen Reflink von dort ein. So rechnet der Partner deine Provision direkt mit dir ab, und wer dich zu OIKANIA gebracht hat, wird dabei berücksichtigt.</p></div>
 <div class="ek-ref" id="ekRef" hidden><div><b>Dein OIKANIA-Empfehlungslink</b><small id="ekWerber">Wer sich über diesen Link anmeldet, wird dir zugeordnet.</small><code id="ekRefLink"></code></div><button type="button" id="ekKopieren">Link kopieren</button></div>
 <div class="ek-stand"><span id="ekStandText">0 von 0 verbunden</span><span class="ek-balken"><i id="ekBalken" style="width:0"></i></span></div>
-<div class="ek-fehlt" id="ekFehlt" hidden>Das Speichern der Reflinks wird gerade eingerichtet und ist in Kürze möglich.</div>
+<div class="ek-fehlt" id="ekFehlt" hidden>Der Landingpage-Generator wird gerade eingerichtet und ist in Kürze möglich.</div>
 <div class="ek-grid" id="ekGrid"></div>
 </section>
 </div></div></div></main>
+<div class="gen-hg" id="genDialog" hidden><div class="gen" role="dialog" aria-modal="true" aria-labelledby="genTitel">
+<button class="gen-zu" type="button" data-zu aria-label="Schließen">×</button>
+<div class="gen-kopf"><span class="ek-logo" id="genLogo">OI</span><div><div class="eyebrow">Landingpage-Generator</div><h2 id="genTitel">Landingpage</h2><small>In drei Schritten zu deinem persönlichen Empfehlungslink.</small></div></div>
+<form id="genForm" novalidate>
+<div class="gen-schritt" id="genSchritt1"><h3><span class="gen-nr">1</span><span>Bei <span id="genPartner">dem Partner</span> anmelden</span></h3>
+<p>Damit deine Empfehlungen dir zugeordnet werden und die Provision direkt über den Partner abgerechnet wird, brauchst du dort ein eigenes Partnerkonto. Bist du schon registriert, trag einfach deinen Reflink ein.</p>
+<div class="ek-aktionen"><a class="btn" id="genRegistrieren" href="#">Jetzt registrieren ↗</a></div>
+<p class="gen-adresse" id="genWerberHinweis"></p>
+<label><span>Dein Reflink bei <span id="genPartner2">dem Partner</span> *</span><input id="genRef" type="url" placeholder="https://…" required></label></div>
+<div class="gen-schritt" id="genSchritt2"><h3><span class="gen-nr">2</span>Deine Landingpage gestalten</h3>
+<div class="gen-zeile"><label>Name auf der Seite *<input id="genName" type="text" maxlength="80" required></label>
+<label>Adresse deiner Seite *<input id="genSlug" type="text" maxlength="40" required></label></div>
+<span class="gen-adresse" id="genAdresseVoll"></span>
+<label>Deine persönliche Botschaft<textarea id="genBotschaft" rows="3" maxlength="600"></textarea></label>
+<div class="gen-zeile"><label>Telefon / WhatsApp<input id="genTelefon" type="tel" maxlength="40"></label>
+<label>E-Mail<input id="genEmail" type="email" maxlength="120"></label></div>
+<label class="gen-check"><input id="genFoto" type="checkbox" checked> Mein Profilbild auf der Seite zeigen</label></div>
+<div class="gen-fuss"><button class="gen-link-btn" type="button" id="genLoeschen" hidden>Landingpage entfernen</button><span></span>
+<button class="btn primary" type="submit" id="genErzeugen">Landingpage erzeugen</button></div>
+</form>
+<div class="gen-fertig" id="genFertig" hidden><div class="gen-gross">✦</div><h3 style="margin:0;font-size:24px">Deine Landingpage ist online</h3>
+<p style="margin:0;color:#4f5470">Teile diesen Link. Wer über deine Seite kommt, landet mit deinem Reflink beim Partner.</p>
+<code id="genLink"></code>
+<div class="ek-aktionen"><button class="btn primary" type="button" id="genKopieren">Link kopieren</button><a class="btn" id="genOeffnen" href="#" target="_blank" rel="noopener">Seite ansehen ↗</a><a class="btn" id="genWhatsapp" href="#" target="_blank" rel="noopener">Per WhatsApp teilen</a></div>
+<button class="gen-link-btn" type="button" data-zu style="color:#1a1f41">Schließen</button></div>
+</div></div>
 <footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/stufen.js?v=20261228-1"></script>
-<script src="assets/einkommen.js?v=20261228-1"></script>
+<script src="assets/programme.js?v=20261228-1"></script><script src="assets/einkommen.js?v=20261228-2"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>
