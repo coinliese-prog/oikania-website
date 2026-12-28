@@ -40,6 +40,13 @@
     var heute = new Date().toISOString().slice(0, 10);
     var datum = bezahltBis ? bezahltBis.split('-').reverse().join('.') : '';
     var b = $('vkBezahlen');
+    // Community-Mitglieder: Karte erscheint nicht auf der Startseite, kein Kauf-Hinweis (Stufen, 28.12.)
+    if (window.OIKANIA_STUFE === 'community') {
+      if (b) b.hidden = true;
+      s.className = 'vk-status';
+      s.innerHTML = 'Deine <b>Standard-Visitenkarte</b> ist gespeichert. Du kannst sie über deinen Link teilen. Mit <a href="index.html#mitgliedschaft">Premium</a> gestaltest du sie mit Logo, Bild und eigener Vorlage, und sie erscheint auf der Startseite und oben im Mitgliederverzeichnis.';
+      return;
+    }
     if (b) b.textContent = kostenlos ? 'Schon jetzt für 199 € sichern' : (bezahltBis ? 'Um ein Jahr verlängern (199 €)' : 'Jetzt für 199 € freischalten');
     if (kostenlos && bezahltBis === '2099-12-31') {
       s.className = 'vk-status aktiv';
