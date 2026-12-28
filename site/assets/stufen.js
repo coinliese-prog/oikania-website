@@ -117,11 +117,14 @@
     if (!client || !client.auth) return;
     var s = await client.auth.getSession();
     if (!s || !s.data || !s.data.session) return;
-    var stufe = 'premium';
+    // Nur wenn die Funktion in der Datenbank fehlt (SQL nicht ausgeführt), bleibt alles offen.
+    // Bei jedem anderen Fehler gilt sicherheitshalber Community.
+    var stufe = 'community';
     try {
       var r = await client.rpc('meine_stufe');
-      if (!r.error && r.data) stufe = r.data;
-    } catch (e) { /* SQL noch nicht ausgeführt: alles bleibt offen */ }
+      if (!r.error && (r.data === 'premium' || r.data === 'community')) stufe = r.data;
+      else if (r.error && (r.error.code === 'PGRST202' || r.status === 404)) stufe = 'premium';
+    } catch (e) { /* Netzfehler: Community */ }
     window.OIKANIA_STUFE = stufe;
     document.documentElement.setAttribute('data-stufe', stufe);
     badge(stufe);
