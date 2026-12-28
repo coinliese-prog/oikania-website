@@ -153,7 +153,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px"><input id="coverFile" type="file" accept="image/*" style="max-width:280px"><button class="btn small" type="button" id="coverEntfernen" hidden>Titelbild löschen</button></div>
 <div class="help" id="coverInfo">Querformat 5 : 2, ideal 1600 × 640 px. Wird automatisch verkleinert und sofort gespeichert. Ohne eigenes Bild erscheint das OIKANIA-Standardbild.</div></div>
 <div class="form-grid" style="margin-top:20px"><div><label>Vor- und Nachname <span class="pflicht">*</span></label><input id="fullName"></div><div><label>Unternehmen</label><input id="company"></div><div><label>Tätigkeit / Rolle</label><input id="role"></div><div><label>Ort / Region</label><input id="locationInput"></div><div><label>Primäres Zukunftsfeld</label><select id="topic"><option>Wirtschaft</option><option>Community</option><option>Marketing</option><option>Energie</option><option>Geld</option><option>Leben & Wohnen</option><option>Gesundheit</option><option>Spiritualität</option></select></div></div>
-</section>
+<div class="savebar block-speichern" style="margin-top:18px"><button class="btn primary" type="button" onclick="saveProfile()">Speichern</button></div></section>
 <section class="form-card vk-editor" id="visitenkarte"><div class="eyebrow">Visitenkarte</div><h2>Meine Visitenkarte</h2><p>Deine digitale Visitenkarte im Format einer echten Karte. Teile sie per Link mit Kunden und Kontakten.</p>
 <div class="vk-editor-grid">
 <div class="vk-editor-form">
@@ -178,7 +178,7 @@ html body footer a { color: var(--on-stage) !important; }
 <a class="btn" id="vkBezahlen" style="display:none" href="mailto:info@oikania.com?subject=Partner-Visitenkarte%20freischalten" data-stripe-link="https://buy.stripe.com/DEIN-LINK">Jetzt für 199 € freischalten</a></div>
 </section>
 <section class="form-card" id="vernetzung"><h2>Vernetzungsprofil</h2><p>Der Kern: schnell erkennen, wo eine Verbindung sinnvoll sein könnte.</p>
-<div class="form-grid"><div><label>Was suche ich? <span class="pflicht">*</span></label><textarea id="lookingFor"></textarea></div><div><label>Was biete ich? <span class="pflicht">*</span></label><textarea id="offering"></textarea></div><div class="full"><label>Über mich</label><textarea id="about" style="min-height:150px"></textarea></div></div></section>
+<div class="form-grid"><div><label>Was suche ich? <span class="pflicht">*</span></label><textarea id="lookingFor"></textarea></div><div><label>Was biete ich? <span class="pflicht">*</span></label><textarea id="offering"></textarea></div><div class="full"><label>Über mich</label><textarea id="about" style="min-height:150px"></textarea></div></div><div class="savebar block-speichern" style="margin-top:18px"><button class="btn primary" type="button" onclick="saveProfile()">Speichern</button></div></section>
 <section class="form-card" id="angebote"><h2>Meine Angebote</h2><p>Produkte, Leistungen, Veranstaltungen oder Kooperationsmöglichkeiten.</p><div id="offerEditor" class="offer-editor"></div><button class="btn small" style="margin-top:12px" onclick="addOffer()">+ Angebot hinzufügen</button></section>
 <section class="form-card event-manager" id="veranstaltungen">
 <div class="card-heading-row"><div><div class="eyebrow">Termine sichtbar machen</div><h2>Meine Veranstaltungen</h2><p>Lege hier eine oder mehrere Veranstaltungen an. Freigegebene Termine erscheinen automatisch im zentralen OIKANIA-Hauptkalender.</p></div><a class="btn small" href="veranstaltungen.html">Hauptkalender öffnen →</a></div>
@@ -191,7 +191,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div style="display:grid;gap:9px;margin-top:16px"><label style="display:flex;gap:9px;align-items:center"><input id="isPublic" type="checkbox" style="width:auto"> Profil im Mitgliederverzeichnis anzeigen</label><label style="display:flex;gap:9px;align-items:center"><input id="contactVisible" type="checkbox" style="width:auto"> Kontaktdaten für eingeloggte Mitglieder anzeigen</label></div></section>
 <div class="savebar"><button class="btn primary" onclick="saveProfile()">Profil speichern</button></div>
 </div></div></div></main><footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/profile.js?v=20261117-2"></script><script src="assets/visitenkarte.js?v=20261113-1"></script><script src="assets/visitenkarte-editor.js?v=20261228-1"></script><script src="assets/titelbild.js?v=20261019-2"></script><script src="assets/profilbild.js?v=20261113-1"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/angebote.js?v=20261113-1"></script><script src="assets/angebote-editor.js?v=20261113-1"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/profile.js?v=20261117-2"></script><script src="assets/visitenkarte.js?v=20261113-1"></script><script src="assets/visitenkarte-editor.js?v=20261228-2"></script><script src="assets/titelbild.js?v=20261019-2"></script><script src="assets/profilbild.js?v=20261113-1"></script><script src="assets/konto.js?v=20261117-3"></script><script src="assets/angebote.js?v=20261113-1"></script><script src="assets/angebote-editor.js?v=20261113-1"></script>
 <script>
 /* Pflichtfelder prüfen, bevor das Profil gespeichert wird */
 (function(){
@@ -212,6 +212,6 @@ html body footer a { color: var(--on-stage) !important; }
  };
 })();
 </script>
-<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261228-5"></script><script src="assets/stufen.js?v=20261228-3"></script>
+<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261228-5"></script><script src="assets/stufen.js?v=20261228-4"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>

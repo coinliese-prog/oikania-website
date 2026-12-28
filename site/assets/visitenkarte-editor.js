@@ -44,7 +44,7 @@
     if (window.OIKANIA_STUFE === 'community') {
       if (b) b.hidden = true;
       s.className = 'vk-status';
-      s.innerHTML = 'Deine <b>Standard-Visitenkarte</b> ist gespeichert. Du kannst sie über deinen Link teilen. Mit <a href="index.html#mitgliedschaft">Premium</a> gestaltest du sie mit Logo, Bild und eigener Vorlage, und sie erscheint auf der Startseite und oben im Mitgliederverzeichnis.';
+      s.innerHTML = 'Deine <b>Standard-Visitenkarte</b> ist gespeichert. Du kannst sie über deinen Link teilen. Mit <a href="' + (window.OIKANIA_PREMIUM_LINK || 'premium.html') + '">Premium</a> gestaltest du sie mit Logo, Bild und eigener Vorlage, und sie erscheint auf der Startseite und oben im Mitgliederverzeichnis.';
       return;
     }
     if (b) b.textContent = kostenlos ? 'Schon jetzt für 199 € sichern' : (bezahltBis ? 'Um ein Jahr verlängern (199 €)' : 'Jetzt für 199 € freischalten');

@@ -1,0 +1,76 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Premium-Mitgliedschaft – OIKANIA</title><meta name="description" content="OIKANIA Premium: gestaltete Visitenkarte, Platz auf der Startseite, Angebote, Veranstaltungen, Backoffice und 5.000 KI-Token im Jahr.">
+<link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+:root{--navy:#1a1f41;--gold:#b9822c;--akzent:#b9822c;--text:#262a45;--grau:#4f5470;--hell:#f6f4ef}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:Figtree,system-ui,sans-serif;color:var(--text);background:var(--hell);line-height:1.55}
+a{color:inherit}
+.lp-top{background:var(--navy);color:#fff}.lp-top .in{max-width:1120px;margin:0 auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.lp-marke{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:.08em}.lp-marke img{width:34px;height:34px}
+.lp-top small{color:#bcc0da;font-size:13px}
+.lp-held{max-width:1120px;margin:0 auto;padding:54px 22px 40px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){.lp-held{grid-template-columns:1fr;padding-top:34px;gap:28px}}
+.lp-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--akzent)}
+.lp-eyebrow:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--akzent)}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(40px,5.4vw,66px);line-height:1.02;margin:14px 0 16px;color:var(--navy)}
+.lp-intro{font-size:19px;color:var(--grau);margin:0 0 22px;max-width:580px}
+.lp-vorteile{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:10px}
+.lp-vorteile li{display:flex;gap:12px;align-items:flex-start;font-size:17px}
+.lp-vorteile li:before{content:"✓";flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--akzent);color:#fff;font-weight:700;font-size:14px}
+.lp-cta{display:inline-flex;align-items:center;gap:10px;padding:17px 28px;border-radius:999px;background:var(--akzent);color:#fff;text-decoration:none;font-weight:700;font-size:18px;box-shadow:0 14px 30px rgba(26,31,65,.18);transition:transform .15s}
+.lp-cta:hover{transform:translateY(-2px)}
+.lp-sicher{display:block;margin-top:12px;font-size:13.5px;color:var(--grau)}
+.lp-person{background:#fff;border-radius:26px;padding:28px;box-shadow:0 20px 60px rgba(26,31,65,.10);display:grid;gap:16px;border-top:6px solid var(--akzent)}
+.lp-person-kopf{display:flex;gap:16px;align-items:center}
+.lp-bild{width:84px;height:84px;border-radius:50%;flex:none;background:#efe3cc center/cover no-repeat;display:grid;place-items:center;font-family:"Instrument Serif",serif;font-size:34px;color:var(--navy)}
+.lp-person small{display:block;font-size:13px;color:var(--grau);text-transform:uppercase;letter-spacing:.1em;font-weight:700}
+.lp-person strong{font-size:23px;color:var(--navy)}
+.lp-botschaft{margin:0;font-family:"Instrument Serif",serif;font-size:22px;line-height:1.35;color:var(--navy);font-style:italic}
+.lp-kontakt{display:flex;flex-wrap:wrap;gap:8px}
+.lp-kontakt a{flex:1 1 auto;text-align:center;padding:11px 14px;border-radius:999px;border:1px solid #d9dcea;text-decoration:none;font-weight:600;font-size:15px;background:#fff}
+.lp-kontakt a:hover{border-color:var(--navy)}
+.lp-oik{max-width:1120px;margin:0 auto 50px;padding:0 22px}
+.lp-oik .box{background:var(--navy);color:#eef0f8;border-radius:24px;padding:26px 28px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 24px;align-items:center}
+@media(max-width:700px){.lp-oik .box{grid-template-columns:1fr}}
+.lp-oik h2{font-family:"Instrument Serif",serif;font-weight:400;font-size:30px;margin:0 0 6px;color:#fff}.lp-oik p{margin:0;color:#bcc0da}
+.lp-oik a{display:inline-block;padding:13px 22px;border-radius:999px;background:var(--gold);color:#1a1407;text-decoration:none;font-weight:700;white-space:nowrap}
+.lp-fuss{text-align:center;padding:22px;font-size:13.5px;color:var(--grau)}
+.lp-fehler{max-width:640px;margin:80px auto;padding:0 22px;text-align:center}
+.lp-fehler h1{font-size:44px}
+.lp-laden{max-width:1120px;margin:80px auto;padding:0 22px;color:var(--grau)}
+
+.pr-preis{background:#fff;border-radius:26px;padding:30px;box-shadow:0 20px 60px rgba(26,31,65,.10);border-top:6px solid var(--gold);display:grid;gap:14px}
+.pr-preis .betrag{font-family:"Instrument Serif",serif;font-size:62px;line-height:1;color:var(--navy)}.pr-preis .betrag small{font-family:Figtree,sans-serif;font-size:18px;color:var(--grau)}
+.pr-preis p{margin:0;color:var(--grau)}
+.pr-preis .lp-cta{justify-content:center;border:0;cursor:pointer;font-family:inherit}
+.pr-hinweis{padding:14px 16px;border-radius:14px;background:#eef6ef;color:#1d4b2a;font-size:15px}.pr-hinweis[hidden]{display:none}
+.pr-hinweis.fehler{background:#fbecec;color:#7a1f1f}
+</style></head><body>
+<header class="lp-top"><div class="in"><a class="lp-marke" href="index.html"><img src="assets/oikania-logo-2026.png" alt="">OIKANIA</a><small><a href="mein-profil.html">Zurück zu meinem Profil</a></small></div></header>
+<main><section class="lp-held">
+<div>
+<span class="lp-eyebrow">Premium-Mitgliedschaft</span>
+<h1>Mehr Sichtbarkeit, mehr Kunden.</h1>
+<p class="lp-intro">Mit Premium nutzt du alles, was OIKANIA dir bietet, und wirst von Interessenten gefunden.</p>
+<ul class="lp-vorteile">
+<li>Gestaltete Visitenkarte mit Logo, Hintergrundbild, eigener Vorlage und Farbe</li>
+<li>Platz auf der Startseite und oben im Mitgliederverzeichnis</li>
+<li>Eigene Angebote und Veranstaltungen veröffentlichen</li>
+<li>Alle Kontaktwege auf deiner Karte, inklusive „Termin buchen“</li>
+<li>Zugang zu deinem Backoffice mit Kontakten und Werkzeugen</li>
+<li>5.000 KI-Token Guthaben in jedem Mitgliedsjahr</li>
+</ul>
+</div>
+<aside class="pr-preis">
+<div class="betrag">199 € <small>pro Jahr</small></div>
+<p>Die Mitgliedschaft verlängert sich automatisch um ein Jahr. Nicht genutzte Inklusiv-Token verfallen am Ende des Mitgliedsjahres, gekaufte Token-Pakete bleiben.</p>
+<button class="lp-cta" type="button" id="prKaufen">Premium jetzt buchen →</button>
+<div class="pr-hinweis" id="prHinweis" hidden></div>
+</aside>
+</section></main>
+<footer class="lp-fuss">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
+<script src="assets/premium.js?v=20261228-1"></script>
+</body></html>
