@@ -10,6 +10,8 @@
   'use strict';
 
   var PROGRAMME = window.OIKANIA_PROGRAMME || [];
+  // Weitere Kontaktwege: [Schlüssel in partner_landingpages.weitere, Spalte in profiles]
+  var WEITERE = [['termin', 'termin_url'], ['website', 'website'], ['social', 'social_url'], ['instagram', 'instagram'], ['facebook', 'facebook'], ['tiktok', 'tiktok']];
   var client = window.sb, uid = null, profil = {}, meine = {}, seiten = {}, werber = {}, werberName = '', sqlFehlt = false, aktuell = null;
   function $(id) { return document.getElementById(id); }
   function esc(s) { return window.escapeHtml ? window.escapeHtml(s) : String(s == null ? '' : s); }
@@ -85,14 +87,16 @@
     $('genRef').value = meine[id] || '';
     // Neue Seite: Kontaktwege aus der zuletzt bearbeiteten Landingpage, sonst aus den Kontaktdaten im Profil
     var neu = !seite.slug, letzte = neu ? letzteSeite() : null, v = neu ? (letzte || {}) : seite;
-    function wert(feld, ausProfil) { return neu ? (v[feld] || ausProfil || '') : (seite[feld] || ''); }
-    $('genName').value = wert('anzeigename', profil.full_name);
+    function wert(feld, ausProfil) { return neu ? (ausProfil || v[feld] || '') : (seite[feld] || ''); }
+    $('genName').value = neu ? ((letzte && letzte.anzeigename) || profil.full_name || '') : (seite.anzeigename || '');
     $('genSlug').value = seite.slug || (letzte && letzte.slug) || slugAus(profil.full_name || '');
     $('genBotschaft').value = neu ? p.lp.botschaft : (seite.botschaft || '');
     $('genTelefon').value = wert('telefon', profil.phone);
     $('genEmail').value = wert('email', profil.email);
     $('genWhatsappNr').value = wert('whatsapp', profil.whatsapp);
     $('genTelegram').value = wert('telegram', profil.telegram);
+    var vw = v.weitere || {}, sw = seite.weitere || {};
+    WEITERE.forEach(function (f) { $('genW_' + f[0]).value = neu ? (profil[f[1]] || vw[f[0]] || '') : (sw[f[0]] || ''); });
     $('genFoto').checked = neu ? (letzte ? !!letzte.mit_foto : true) : !!seite.mit_foto;
     var sicht = v.sichtbar || {};
     document.querySelectorAll('[data-zeigen]').forEach(function (c) { c.checked = sicht[c.getAttribute('data-zeigen')] !== false; });
@@ -113,6 +117,12 @@
     $('genLink').textContent = link;
     $('genOeffnen').href = link;
     $('genWhatsapp').href = 'https://wa.me/?text=' + encodeURIComponent(aktuell.lp.titel + ': ' + link);
+  }
+
+  function weitereWerte() {
+    var o = {};
+    WEITERE.forEach(function (f) { var x = $('genW_' + f[0]).value.trim().slice(0, 300); if (x) o[f[0]] = x; });
+    return o;
   }
 
   function sichtbarkeit() {
@@ -137,8 +147,12 @@
       var daten = { user_id: uid, programm: id, slug: slug, anzeigename: name.slice(0, 80),
         botschaft: $('genBotschaft').value.trim().slice(0, 600), telefon: $('genTelefon').value.trim().slice(0, 40),
         email: $('genEmail').value.trim().slice(0, 120),
-        whatsapp: $('genWhatsappNr').value.trim().slice(0, 40), telegram: $('genTelegram').value.trim().slice(0, 80), mit_foto: $('genFoto').checked, sichtbar: sichtbarkeit(), aktiv: true, geaendert_am: new Date().toISOString() };
+        whatsapp: $('genWhatsappNr').value.trim().slice(0, 40), telegram: $('genTelegram').value.trim().slice(0, 80), mit_foto: $('genFoto').checked, sichtbar: sichtbarkeit(), weitere: weitereWerte(), aktiv: true, geaendert_am: new Date().toISOString() };
       var l = await client.from('partner_landingpages').upsert(daten);
+      if (l.error && /weitere/.test(l.error.message || '')) { // SQL-Abschnitt mit „weitere“ noch nicht ausgeführt
+        var ohne = Object.assign({}, daten); delete ohne.weitere;
+        l = await client.from('partner_landingpages').upsert(ohne);
+      }
       if (l.error) {
         if (l.error.code === '23505') { toast('Diese Adresse ist bei ' + aktuell.name + ' schon vergeben. Bitte eine andere wählen.'); $('genSlug').focus(); return; }
         throw l.error;
@@ -181,7 +195,8 @@
     if (!s) return;
     uid = s.user.id;
     $('accountEmail').textContent = s.user.email || '';
-    var p = await client.from('profiles').select('full_name,avatar_url,role,phone,email,telegram').eq('id', uid).maybeSingle();
+    var p = await client.from('profiles').select('full_name,avatar_url,role,phone,email,website,social_url,telegram,instagram,facebook,tiktok,termin_url').eq('id', uid).maybeSingle();
+    if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role,phone,email,telegram').eq('id', uid).maybeSingle();
     if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role,phone,email').eq('id', uid).maybeSingle();
     if (p.error) p = await client.from('profiles').select('full_name,avatar_url,role').eq('id', uid).maybeSingle();
     profil = p.data || {};

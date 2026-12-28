@@ -43,3 +43,33 @@ window.OIKANIA_PROGRAMME = [
 window.OIKANIA_PROGRAMM = function (id) {
   return (window.OIKANIA_PROGRAMME || []).filter(function (p) { return p.id === id; })[0] || null;
 };
+
+// Kontaktwege für Landingpages und persönliche Startseite (gleiche Reihenfolge überall).
+// d = Ergebnis von landingpage_oeffentlich (telefon, whatsapp, telegram, email, weitere{...}).
+window.OIKANIA_KONTAKTWEGE = function (d, name, thema) {
+  d = d || {}; var w = d.weitere || {}, k = [];
+  function nummer(x) { return String(x || '').replace(/[^\d+]/g, ''); }
+  function url(x) { x = String(x || '').trim(); if (!x) return ''; if (!/^https?:\/\//i.test(x)) x = 'https://' + x.replace(/^\/+/, ''); return /^https:\/\/[^\s"<>]+\.[^\s"<>]+$/i.test(x) || /^http:\/\/[^\s"<>]+\.[^\s"<>]+$/i.test(x) ? x : ''; }
+  function handle(x, basis) {
+    x = String(x || '').trim(); if (!x) return '';
+    if (/^https?:\/\//i.test(x)) return url(x);
+    x = x.replace(/^@/, '').replace(/[^A-Za-z0-9._-]/g, ''); return x ? basis + x : '';
+  }
+  var tel = nummer(d.telefon), wa = nummer(d.whatsapp).replace(/^\+/, '').replace(/^00/, '').replace(/^0/, '49');
+  var tg = String(d.telegram || '').trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9_+]/g, '');
+  if (tel) k.push({ label: 'Anrufen', href: 'tel:' + tel });
+  if (wa) k.push({ label: 'WhatsApp', href: 'https://wa.me/' + wa + '?text=' + encodeURIComponent('Hallo ' + (name || '') + ', ich habe deine Empfehlung' + (thema ? ' zu ' + thema : '') + ' gesehen.'), neu: true });
+  if (tg) k.push({ label: 'Telegram', href: 'https://t.me/' + tg, neu: true });
+  if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) k.push({ label: 'E-Mail', href: 'mailto:' + d.email + '?subject=' + encodeURIComponent(thema || 'OIKANIA') });
+  var termin = url(w.termin); if (termin) k.push({ label: 'Termin buchen', href: termin, neu: true });
+  var web = url(w.website); if (web) k.push({ label: 'Website', href: web, neu: true });
+  var li = url(w.social); if (li) k.push({ label: 'LinkedIn', href: li, neu: true });
+  var ig = handle(w.instagram, 'https://www.instagram.com/'); if (ig) k.push({ label: 'Instagram', href: ig, neu: true });
+  var fb = handle(w.facebook, 'https://www.facebook.com/'); if (fb) k.push({ label: 'Facebook', href: fb, neu: true });
+  var tt = handle(w.tiktok, 'https://www.tiktok.com/@'); if (tt) k.push({ label: 'TikTok', href: tt, neu: true });
+  return k;
+};
+window.OIKANIA_KONTAKT_HTML = function (liste) {
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (m) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]; }); }
+  return liste.map(function (x) { return '<a href="' + esc(x.href) + '"' + (x.neu ? ' target="_blank" rel="noopener"' : '') + '>' + esc(x.label) + '</a>'; }).join('');
+};

@@ -35,14 +35,7 @@
   function zeigen(d) {
     var name = d.anzeigename || 'einem OIKANIA-Mitglied';
     document.querySelectorAll('a[href*="structura-os.com/affiliate/"]').forEach(function (a) { a.href = d.reflink; });
-    function nummer(x) { return String(x || '').replace(/[^\d+]/g, ''); }
-    var tel = nummer(d.telefon), wa = nummer(d.whatsapp).replace(/^\+/, '').replace(/^00/, '').replace(/^0/, '49');
-    var tg = String(d.telegram || '').trim().replace(/^https?:\/\/(www\.)?(t|telegram)\.me\//i, '').replace(/^@/, '').replace(/[^A-Za-z0-9_+]/g, '');
-    var k = [];
-    if (tel) k.push('<a href="tel:' + esc(tel) + '">Anrufen</a>');
-    if (wa) k.push('<a href="https://wa.me/' + esc(wa) + '?text=' + encodeURIComponent('Hallo ' + name + ', ich habe deine OIKANIA-Seite gesehen.') + '" target="_blank" rel="noopener">WhatsApp</a>');
-    if (tg) k.push('<a href="https://t.me/' + esc(tg) + '" target="_blank" rel="noopener">Telegram</a>');
-    if (/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) k.push('<a href="mailto:' + esc(d.email) + '?subject=' + encodeURIComponent('OIKANIA') + '">E-Mail</a>');
+    var k = window.OIKANIA_KONTAKTWEGE ? window.OIKANIA_KONTAKTWEGE(d, name, 'OIKANIA') : [];
     var st = document.createElement('style');
     st.textContent = '.oik-empf{background:#f6f1e6;border-bottom:1px solid #eadfc8}.oik-empf .in{max-width:1200px;margin:0 auto;padding:12px 22px;display:flex;align-items:center;gap:12px 16px;font-size:15px;color:#1a1f41;flex-wrap:wrap}' +
       '.oik-empf .bild{width:46px;height:46px;border-radius:50%;background:#efe3cc center/cover no-repeat;display:grid;place-items:center;font-weight:700;flex:none}' +
@@ -57,7 +50,7 @@
     box.className = 'oik-empf';
     box.innerHTML = '<div class="in"><span class="bild"' + foto + '>' + ini + '</span>' +
       '<span class="txt"><small>Persönlich empfohlen von</small><b>' + esc(name) + '</b></span>' +
-      (k.length ? '<span class="wege">' + k.join('') + '</span>' : '') +
+      (k.length ? '<span class="wege">' + window.OIKANIA_KONTAKT_HTML(k) + '</span>' : '') +
       '<a class="cta" href="login.html?registrieren">Kostenlos Mitglied werden</a></div>';
     var kopf = document.querySelector('header.oik-kopf') || document.querySelector('header');
     if (kopf && kopf.parentNode) kopf.parentNode.insertBefore(box, kopf.nextSibling); else document.body.insertBefore(box, document.body.firstChild);
