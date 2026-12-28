@@ -26,11 +26,24 @@
     var sb = window.sb;
     if (!sb) { grid.innerHTML = '<div class="empty">Supabase ist noch nicht verbunden.</div>'; return; }
     var felder = "id,full_name,company,location,primary_topic,avatar_url,offers(id,title,description,url,sort_order," + A.NEUE_SPALTEN + ")";
+    // Neuer, geschützter Weg (SQL 20261228_kontaktdaten-schutz.sql): Verzeichnis ohne Kontaktdaten + Angebote getrennt laden
+    var v = await sb.from("mitglieder_verzeichnis").select("id,full_name,company,location,primary_topic,avatar_url").order("full_name");
+    if (!v.error) {
+      var o = await sb.from("offers").select("id,user_id,title,description,url,sort_order," + A.NEUE_SPALTEN);
+      if (o.error) o = await sb.from("offers").select("id,user_id,title,description,url,sort_order");
+      var nachId = {};
+      (v.data || []).forEach(function (m) { m.offers = []; nachId[m.id] = m; });
+      (o.data || []).forEach(function (a) { if (nachId[a.user_id]) nachId[a.user_id].offers.push(a); });
+      return fertig(v.data || []);
+    }
     var r = await sb.from("profiles").select(felder).eq("is_public", true).order("full_name");
     if (r.error && /image_url|kind|field|price_text|perk|cta_label/.test(r.error.message || "")) r = await sb.from("profiles").select(felder.replace("," + A.NEUE_SPALTEN, "")).eq("is_public", true).order("full_name");
     if (r.error) { grid.innerHTML = '<div class="empty">Daten konnten nicht geladen werden: ' + A.esc(r.error.message) + "</div>"; return; }
+    fertig(r.data || []);
+  }
+  function fertig(profile) {
     alle = [];
-    (r.data || []).forEach(function (m) { A.sortiert(m.offers).forEach(function (o) { alle.push({ o: o, m: m }); }); });
+    profile.forEach(function (m) { A.sortiert(m.offers).forEach(function (o) { alle.push({ o: o, m: m }); }); });
     // Angebote mit Bild und Vorteil zuerst, sonst gemischt nach Mitglied
     alle.sort(function (a, b) { return (b.o.image_url ? 2 : 0) + (b.o.perk ? 1 : 0) - (a.o.image_url ? 2 : 0) - (a.o.perk ? 1 : 0); });
     zeichnen();

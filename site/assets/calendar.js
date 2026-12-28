@@ -19,14 +19,20 @@ function recurrenceText(e){if(!isRecurring(e))return '';const u=recurrenceEnd(e)
 
 async function loadCalendar(){showSetupWarning();if(!sb)return;
  const since=new Date(Date.now()-86400000).toISOString();
- const cols='id,title,description,starts_at,ends_at,location,event_url,category,is_online,is_public,recurrence,recurrence_until,profiles(full_name,company,avatar_url)';
+ const cols='id,title,description,starts_at,ends_at,location,event_url,category,is_online,is_public,recurrence,recurrence_until,user_id';
  let {data,error}=await sb.from('events').select(cols).eq('is_public',true).or(`starts_at.gte."${since}",recurrence.in.(daily,weekly,monthly)`).order('starts_at');
  if(error&&/recurrence/i.test(error.message||'')){/* SQL noch nicht ausgeführt: wie bisher ohne Wiederholungen laden */
   ({data,error}=await sb.from('events').select(cols.replace(',recurrence,recurrence_until','')).eq('is_public',true).gte('starts_at',since).order('starts_at'))}
  if(error){document.getElementById('eventList').innerHTML=`<div class="empty">Veranstaltungen konnten nicht geladen werden: ${escapeHtml(error.message)}</div>`;return}
+ await veranstalterLaden(data||[]);
  const now=new Date();
  calendarEvents=(data||[]).filter(e=>!isRecurring(e)||!recurrenceEnd(e)||recurrenceEnd(e)>=now);
  renderCalendar();renderList();}
+/* Namen der Veranstalter aus dem öffentlichen Mitgliederverzeichnis (ohne Kontaktdaten); vor dem SQL 20261228 aus profiles */
+async function veranstalterLaden(list){const ids=[...new Set(list.map(e=>e.user_id).filter(Boolean))];if(!ids.length)return;
+ let r=await sb.from('mitglieder_verzeichnis').select('id,full_name,company,avatar_url').in('id',ids);
+ if(r.error)r=await sb.from('profiles').select('id,full_name,company,avatar_url').in('id',ids);
+ const nachId={};(r.data||[]).forEach(p=>nachId[p.id]=p);list.forEach(e=>{e.profiles=nachId[e.user_id]||null})}
 function sameDay(a,b){return a.getFullYear()===b.getFullYear()&&a.getMonth()===b.getMonth()&&a.getDate()===b.getDate()}
 function renderCalendar(){calendarTitle.textContent=monthFmt.format(shownMonth);const y=shownMonth.getFullYear(),m=shownMonth.getMonth();const first=new Date(y,m,1);const days=new Date(y,m+1,0).getDate();const offset=(first.getDay()+6)%7;
  const byDay={};calendarEvents.forEach(e=>occurrences(e,first,new Date(y,m,days,23,59,59)).forEach(d=>{(byDay[d.getDate()]=byDay[d.getDate()]||[]).push({e,d})}));

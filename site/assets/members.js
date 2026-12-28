@@ -1,5 +1,5 @@
 const standardCover='assets/oikania-standard-hintergrund.jpg';
-let activeFilter="Alle", members=[], vkBilder={}, partner={};
+let activeFilter="Alle", members=[], vkBilder={}, partner={}, eingeloggt=false;
 const filters=["Alle","Energie","Geld","Community","Leben & Wohnen","Wirtschaft","Marketing","Gesundheit","Spiritualität"];
 function renderFilters(){
   document.getElementById("filters").innerHTML=filters.map(x=>`<button class="filter ${x===activeFilter?"active":""}" data-filter="${escapeHtml(x)}">${escapeHtml(x)}</button>`).join("");
@@ -11,6 +11,11 @@ async function loadMembers(){
     document.getElementById("memberGrid").innerHTML='<div class="empty">Supabase ist noch nicht verbunden. Trage URL und Publishable Key in <b>assets/config.js</b> ein.</div>';
     return;
   }
+  try{const {data:{session}}=await sb.auth.getSession();eingeloggt=!!session}catch(e){}
+  // Neuer, geschützter Weg (SQL 20261228_kontaktdaten-schutz.sql): Verzeichnis ohne Kontaktdaten,
+  // Kontaktdaten nur für eingeloggte Mitglieder über mitglieder_kontakte()
+  const geschuetzt=await ladeVerzeichnis();
+  if(geschuetzt){members=geschuetzt;await nachLaden();return}
   let felder="id,full_name,company,role,location,primary_topic,looking_for,offering,about,avatar_url,cover_url,email,phone,website,social_url,telegram,instagram,facebook,tiktok,termin_url,contact_visible,is_public,offers(id,title,description,url,sort_order,"+(window.OikAngebote?OikAngebote.NEUE_SPALTEN:"image_url,kind,field,price_text,perk,cta_label")+")";
   let {data,error}=await sb.from("profiles").select(felder).eq("is_public",true).order("full_name");
   // Falls Telegram/Instagram/Facebook/TikTok noch fehlen (SQL 20261117_kontakt-netzwerke.sql nicht ausgeführt), ohne sie laden
@@ -22,6 +27,20 @@ async function loadMembers(){
   if(error&&/image_url|kind|field|price_text|perk|cta_label/.test(error.message||""))({data,error}=await sb.from("profiles").select(felder.replace(/sort_order,[^)]*\)/,"sort_order)").replace("cover_url,","")).eq("is_public",true).order("full_name"));
   if(error){document.getElementById("memberGrid").innerHTML=`<div class="empty">Daten konnten nicht geladen werden: ${escapeHtml(error.message)}</div>`;return}
   members=data||[];
+  await nachLaden();
+}
+async function ladeVerzeichnis(){
+  const r=await sb.from("mitglieder_verzeichnis").select("id,full_name,company,role,location,primary_topic,looking_for,offering,about,avatar_url,cover_url,contact_visible").order("full_name");
+  if(r.error)return null; // SQL noch nicht ausgeführt: alter Weg
+  const liste=r.data||[],nachId={};liste.forEach(m=>{m.offers=[];nachId[m.id]=m});
+  const neu=window.OikAngebote?OikAngebote.NEUE_SPALTEN:"image_url,kind,field,price_text,perk,cta_label";
+  let o=await sb.from("offers").select("id,user_id,title,description,url,sort_order,"+neu);
+  if(o.error)o=await sb.from("offers").select("id,user_id,title,description,url,sort_order");
+  (o.data||[]).forEach(a=>{if(nachId[a.user_id])nachId[a.user_id].offers.push(a)});
+  if(eingeloggt){const k=await sb.rpc("mitglieder_kontakte");(k.data||[]).forEach(c=>{if(nachId[c.id])Object.assign(nachId[c.id],c)})}
+  return liste;
+}
+async function nachLaden(){
   // Hintergrundbilder freigeschalteter Partner-Visitenkarten als Ersatz-Titelbild
   try{const vk=await sb.from("visitenkarten").select("id,bild_url").gte("bezahlt_bis",new Date().toISOString().slice(0,10));(vk.data||[]).forEach(v=>{partner[v.id]=true;if(v.bild_url)vkBilder[v.id]=v.bild_url})}catch(e){}
   ortsauswahl();renderMembers();
@@ -73,7 +92,10 @@ function openProfile(id,zuAngeboten){
  pSeek.textContent=m.looking_for||"–";pOffer.textContent=m.offering||"–";pAbout.textContent=m.about||"–";
  if(window.OikAngebote)pOffers.innerHTML=OikAngebote.profilAngebote(m);else pOffers.innerHTML=(m.offers||[]).length?(m.offers||[]).sort((a,b)=>(a.sort_order||0)-(b.sort_order||0)).map(o=>`<div class="contact-line"><b style="width:auto">${escapeHtml(o.title)}</b><br>${escapeHtml(o.description||"")}${o.url?`<br><a href="${escapeHtml(o.url)}" target="_blank" rel="noopener">Angebot öffnen →</a>`:""}</div>`).join(""):'<div class="contact-line">Keine Angebote hinterlegt.</div>';
  pContactBox.style.display=m.contact_visible?"block":"none";
- if(m.contact_visible){
+ if(m.contact_visible&&!eingeloggt){
+  // Kontaktdaten sehen nur eingeloggte Mitglieder
+  pContacts.innerHTML='<div class="contact-line">Die Kontaktdaten sehen nur eingeloggte Mitglieder.<br><a class="btn primary small" href="login.html" style="display:inline-block;margin-top:8px">Einloggen</a></div>';
+ }else if(m.contact_visible){
   const rows=[];const termin=window.OikNetzwerke&&OikNetzwerke.terminLink?OikNetzwerke.terminLink(m.termin_url):"";
   if(termin)rows.push(`<div class="contact-line"><a class="btn primary" href="${escapeHtml(termin)}" target="_blank" rel="noopener" style="display:inline-block">📅 Termin buchen</a></div>`);
   if(m.email)rows.push(`<div class="contact-line"><b>E-Mail</b><a href="mailto:${escapeHtml(m.email)}">${escapeHtml(m.email)}</a></div>`);
