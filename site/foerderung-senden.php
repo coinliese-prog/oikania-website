@@ -34,6 +34,8 @@ $webseite = feld($eingabe, 'webseite', 300);
 $programm = feld($eingabe, 'programm', 60);
 $leistung = feld($eingabe, 'leistung', 3000, true);
 $mitglied = feld($eingabe, 'mitglied', 10);
+$empfehler = preg_match('/^[0-9a-f-]{36}$/i', (string)($eingabe['empfehler'] ?? '')) ? strtolower($eingabe['empfehler']) : '';
+$empfehlerName = feld($eingabe, 'empfehler_name', 120);
 $einwilligung = ($eingabe['einwilligung'] ?? false) === true || ($eingabe['einwilligung'] ?? '') === 'on';
 
 if ($name === '' || $firma === '' || !filter_var($email, FILTER_VALIDATE_EMAIL) || !$einwilligung
@@ -92,6 +94,12 @@ foreach ($zeilen as $k => $v) {
   if ($v === '') continue;
   $tabelle .= '<tr><td style="padding:6px 12px 6px 0;color:#4f5470;vertical-align:top;white-space:nowrap">' . $k . '</td><td style="padding:6px 0">' . $h($v) . '</td></tr>';
   $text .= "$k: $v\n";
+}
+// Empfehlung durch ein OIKANIA-Mitglied (persönliche Startseite/Landingpage), nur in der Mail an OIKANIA
+if ($empfehler !== '') {
+  $wer = ($empfehlerName !== '' ? "$empfehlerName " : '') . "(Konto $empfehler)";
+  $tabelle .= '<tr><td style="padding:6px 12px 6px 0;color:#4f5470;vertical-align:top;white-space:nowrap">Empfohlen von</td><td style="padding:6px 0">' . $h($wer) . '</td></tr>';
+  $text .= "Empfohlen von: $wer\n";
 }
 $ok = mailSenden($EMPFAENGER, $betreffIntern,
   $rahmen('<p><b>' . htmlspecialchars($betreffIntern, ENT_QUOTES, 'UTF-8') . '</b></p><table role="presentation" cellpadding="0" cellspacing="0">' . $tabelle . '</table>'),

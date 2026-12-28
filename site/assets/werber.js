@@ -13,6 +13,13 @@
     if (ref && UUID.test(ref) && !lesen()) localStorage.setItem(KEY, JSON.stringify({ id: ref.toLowerCase(), t: Date.now() }));
   } catch (e) {}
   window.OIKANIA_WERBER = lesen;
+  // Name des Empfehlers (wird von der persönlichen Startseite/Landingpage gemerkt), für Anfragen und Förder-Check
+  window.OIKANIA_WERBER_NAME = function () {
+    try { var d = JSON.parse(localStorage.getItem('oik_ref_name') || 'null'); return d && d.id === lesen() ? d.name : ''; } catch (e) { return ''; }
+  };
+  window.OIKANIA_WERBER_MERKEN = function (id, name) {
+    try { if (id && lesen() === String(id).toLowerCase() && name) localStorage.setItem('oik_ref_name', JSON.stringify({ id: String(id).toLowerCase(), name: String(name).slice(0, 120) })); } catch (e) {}
+  };
   var client = window.sb;
   if (client && client.auth && typeof client.auth.signUp === 'function') {
     var orig = client.auth.signUp.bind(client.auth);

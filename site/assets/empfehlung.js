@@ -20,6 +20,12 @@
     var r = await window.sb.rpc('landingpage_oeffentlich', { p_programm: pid, p_slug: slug });
     var d = !r.error && Array.isArray(r.data) ? r.data[0] : null;
     if (!d || !/^https?:\/\//i.test(d.reflink || '')) return fehler();
+    try { // Empfehler merken (wie werber.js), damit spätere Anfragen auf OIKANIA ihm zugeordnet werden
+      var alt = JSON.parse(localStorage.getItem('oik_ref') || 'null');
+      if (!alt || Date.now() - alt.t > 60 * 864e5) localStorage.setItem('oik_ref', JSON.stringify({ id: String(d.user_id).toLowerCase(), t: Date.now() }));
+      alt = JSON.parse(localStorage.getItem('oik_ref'));
+      if (alt.id === String(d.user_id).toLowerCase()) localStorage.setItem('oik_ref_name', JSON.stringify({ id: alt.id, name: String(d.anzeigename || '').slice(0, 120) }));
+    } catch (e) {}
     zeigen(d);
   }
 

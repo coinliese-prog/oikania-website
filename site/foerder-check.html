@@ -845,6 +845,7 @@ function bafaUrl(B){
   if (!CONFIG.bafaFormUrl) return "#";
   try{ const u = new URL(CONFIG.bafaFormUrl), a = toAnswers(S.sel), L = LAENDER.find(l=>l[0]===a.land);
     u.searchParams.set("kanal", CONFIG.source); // "quelle=oikania" bleibt unverändert
+    if (window.OIKANIA_WERBER && window.OIKANIA_WERBER()){ u.searchParams.set("empfehler", window.OIKANIA_WERBER()); const wn = window.OIKANIA_WERBER_NAME && window.OIKANIA_WERBER_NAME(); if (wn) u.searchParams.set("empfehler_name", wn); } // OIKANIA-Mitglied, das empfohlen hat
     if (L) u.searchParams.set("bundesland", L[1]);
     if (B.rate) u.searchParams.set("foerdersatz", B.rate);
     u.searchParams.set("beschaeftigte", a.staff||""); u.searchParams.set("themen", (a.thema||[]).join(","));
@@ -860,6 +861,7 @@ function inqaCta(I){
 function inqaUrl(){
   try{ const u = new URL(CONFIG.inqaFormUrl), a = toAnswers(S.sel), L = LAENDER.find(l=>l[0]===a.land);
     u.searchParams.set("kanal", CONFIG.source); // "quelle=oikania" bleibt unverändert
+    if (window.OIKANIA_WERBER && window.OIKANIA_WERBER()){ u.searchParams.set("empfehler", window.OIKANIA_WERBER()); const wn = window.OIKANIA_WERBER_NAME && window.OIKANIA_WERBER_NAME(); if (wn) u.searchParams.set("empfehler_name", wn); } // OIKANIA-Mitglied, das empfohlen hat
     if (L) u.searchParams.set("bundesland", L[1]);
     u.searchParams.set("beschaeftigte", a.staff||""); u.searchParams.set("themen", (a.thema||[]).join(","));
     return u.toString(); }catch(e){ return CONFIG.inqaFormUrl; }
@@ -868,7 +870,7 @@ function bindInqa(){
   const a = document.getElementById("inqa-go"); if (!a) return;
   a.onclick = () => {
     const ev = evaluate(toAnswers(S.sel));
-    const payload = {quelle:CONFIG.source, ereignis:"inqa-fragebogen-geoeffnet", zeitpunkt:new Date().toISOString(), inqa:{status:ev.inqa.status}, antworten:toAnswers(S.sel)};
+    const payload = {quelle:CONFIG.source, ereignis:"inqa-fragebogen-geoeffnet", zeitpunkt:new Date().toISOString(), inqa:{status:ev.inqa.status}, antworten:toAnswers(S.sel), empfehler:(window.OIKANIA_WERBER&&window.OIKANIA_WERBER())||""};
     try{ if (window.parent!==window) window.parent.postMessage({type:"oikania-foerdercheck:inqa-click", payload}, "*"); }catch(x){}
     if (CONFIG.leadEndpoint){ try{ navigator.sendBeacon ? navigator.sendBeacon(CONFIG.leadEndpoint, new Blob([JSON.stringify(payload)],{type:"application/json"})) : fetch(CONFIG.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}); }catch(x){} }
   };
@@ -878,7 +880,7 @@ function bindBafa(){
   const a = document.getElementById("bafa-go"); if (!a) return;
   a.onclick = e => {
     const ev = evaluate(toAnswers(S.sel));
-    const payload = {quelle:CONFIG.source, ereignis:"bafa-fragebogen-geoeffnet", zeitpunkt:new Date().toISOString(), bafa:{status:ev.bafa.status, foerdersatz:ev.bafa.rate}, antworten:toAnswers(S.sel)};
+    const payload = {quelle:CONFIG.source, ereignis:"bafa-fragebogen-geoeffnet", zeitpunkt:new Date().toISOString(), bafa:{status:ev.bafa.status, foerdersatz:ev.bafa.rate}, antworten:toAnswers(S.sel), empfehler:(window.OIKANIA_WERBER&&window.OIKANIA_WERBER())||""};
     try{ if (window.parent!==window) window.parent.postMessage({type:"oikania-foerdercheck:bafa-click", payload}, "*"); }catch(x){}
     if (CONFIG.leadEndpoint){ try{ navigator.sendBeacon ? navigator.sendBeacon(CONFIG.leadEndpoint, new Blob([JSON.stringify(payload)],{type:"application/json"})) : fetch(CONFIG.leadEndpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload),keepalive:true}); }catch(x){} }
     if (!CONFIG.bafaFormUrl){ e.preventDefault(); document.getElementById("bafa-note").textContent = "Vorschau: Hier öffnet sich der BAFA-Fragebogen von Henry Krey, sobald der Link hinterlegt ist."; }
@@ -957,6 +959,6 @@ window.addEventListener("hashchange", ()=>{ if (location.hash==="#logik") render
 boot();
 </script>
 
-<script src="assets/werber.js?v=20261228-1"></script>
+<script src="assets/werber.js?v=20261228-2"></script>
 </body>
 </html>

@@ -29,6 +29,7 @@
   laden.then(function (d) {
     if (!d || !/^https?:\/\//i.test(d.reflink || '')) return;
     if (d.user_id) merken(d.user_id);
+    var wid = d.user_id || ref; if (window.OIKANIA_WERBER_MERKEN) window.OIKANIA_WERBER_MERKEN(wid, d.anzeigename);
     zeigen(d);
   }).catch(function () {});
 

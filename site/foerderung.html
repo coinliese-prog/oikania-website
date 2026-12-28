@@ -478,6 +478,7 @@ document.querySelectorAll('form.fform').forEach(function (form) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.value.trim())) { err.textContent = 'Bitte prüfe deine E-Mail-Adresse, sie scheint unvollständig zu sein.'; form.email.focus(); return; }
     err.textContent = '';
     var daten = { typ: form.getAttribute('data-typ'), einwilligung: true };
+    if (window.OIKANIA_WERBER && window.OIKANIA_WERBER()) { daten.empfehler = window.OIKANIA_WERBER(); daten.empfehler_name = (window.OIKANIA_WERBER_NAME && window.OIKANIA_WERBER_NAME()) || ''; }
     Array.prototype.forEach.call(form.elements, function (f) {
       if (!f.name || f.name === 'einwilligung') return;
       if ((f.type === 'radio') && !f.checked) return;
@@ -495,6 +496,6 @@ document.querySelectorAll('form.fform').forEach(function (form) {
 </script>
 <script src="assets/konto.js?v=20261020-1"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
-<script src="assets/werber.js?v=20261228-1"></script>
+<script src="assets/werber.js?v=20261228-2"></script>
 </body>
 </html>
