@@ -79,6 +79,8 @@
     $('genTitel').textContent = p.id === 'struktura' ? 'Deine persönliche OIKANIA-Startseite' : 'Landingpage für ' + p.name;
     $('genPartner').textContent = p.name;
     $('genPartner2').textContent = p.name;
+    var st1 = $('genSchritt1Text');
+    if (st1) { if (!st1.dataset.std) st1.dataset.std = st1.textContent; st1.textContent = p.schritt1 || st1.dataset.std; }
     var reg = $('genRegistrieren');
     if (ziel) { reg.href = ziel; reg.target = '_blank'; reg.rel = 'noopener'; }
     else { reg.href = 'mailto:info@oikania.com?subject=' + encodeURIComponent('Partner werden: ' + p.name); reg.removeAttribute('target'); }

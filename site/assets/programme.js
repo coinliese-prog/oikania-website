@@ -6,7 +6,9 @@
 //   lp       = Inhalte der persönlichen Landingpage (für alle Programme gleich aufgebaut)
 // BAFA-Förderpartner entfernt (Heiko 28.12.): Förderung läuft über die persönliche OIKANIA-Startseite.
 window.OIKANIA_PROGRAMME = [
-  { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f', url: 'https://app.voltagenergie.at/empfehlung?ref=KKADZNHZ', oikaniaRef: true, lpZiel: 'https://voltag.oikania.com/', // Landingpage = persönliche Fassung von voltag.oikania.com (Heiko, 28.12.)
+  { id: 'voltag', name: 'VOLTAG', bereich: 'Energie', farbe: '#1f4e5f', url: 'https://app.voltagenergie.at/empfehlung?ref=KKADZNHZ', oikaniaRef: true, lpZiel: 'https://voltag.oikania.com/',
+    schritt1: 'Registriere dich kostenlos als Businesspartner. Bist du schon registriert, trage einfach deinen Ref-Link unten ein.', // Heiko, 28.12.
+    // Landingpage = persönliche Fassung von voltag.oikania.com (Heiko, 28.12.)
     // OIKANIA-Empfehlungslink (Heiko, 28.12.)
     text: 'Empfiehl Strom- und Energielösungen von VOLTAG an Privat- und Geschäftskunden.',
     lp: { titel: 'Faire Energie für Zuhause und Unternehmen',
