@@ -158,16 +158,18 @@
     // Rückfall ohne Empfehler: Empfehlungslink des OIKANIA-Hauptkontos (Heiko, 28.12.)
     var STRUKTURA_OIKANIA = 'https://app.structura-os.com/affiliate/BR5914';
     function backofficePunkt(x) {
-      var ziel = bo.empfehler || bo.werberLink || STRUKTURA_OIKANIA;
-      var wer = bo.empfehler ? 'deinem eingetragenen Empfehler' : (bo.werberLink && bo.werberName ? bo.werberName : 'OIKANIA');
+      // Ist der Link des Empfehlers schon hinterlegt, ist das Feld fest (Heiko, 28.12.)
+      var fest = istLink(bo.werberLink);
+      var ziel = fest ? bo.werberLink : (bo.empfehler || STRUKTURA_OIKANIA);
+      var wer = fest ? (bo.werberName || 'deinem Empfehler') : (bo.empfehler ? 'deinem eingetragenen Empfehler' : 'OIKANIA');
       return '<li class="' + (x.ok ? 'ok' : '') + '"><span class="pw-haken" aria-label="' + (x.ok ? 'erledigt' : 'offen') + '"></span>' +
         '<span class="pw-txt"><b>' + esc(x.titel) + '</b><span>' + esc(x.text) + '</span></span>' +
         '<button type="button" class="pw-los" data-bo-auf>' + (x.ok ? 'Ansehen' : x.los + ' →') + '</button>' +
         '<div class="pw-bo" data-bo hidden>' +
           '<div class="pw-bo-schritt"><b>1. Empfehlungslink deines Empfehlers</b>' +
-            (ziel ? '<span>Du wirst ' + esc(wer) + ' zugeordnet. Hat dich jemand anderes empfohlen, trag hier seinen Link ein.</span>'
-                  : '<span>Trag hier den Backoffice-Empfehlungslink der Person ein, die dich empfohlen hat.</span>') +
-            '<input type="url" data-bo-empf placeholder="https://…" value="' + esc(bo.empfehler) + '">' +
+            (fest ? '<span>Du wirst ' + esc(wer) + ' zugeordnet. Der Empfehlungslink ist bereits hinterlegt.</span>'
+                  : '<span>Du wirst ' + esc(wer) + ' zugeordnet. Hat dich jemand anderes empfohlen, trag hier seinen Link ein.</span>') +
+            '<input type="url" data-bo-empf placeholder="https://…" value="' + esc(fest ? bo.werberLink : bo.empfehler) + '"' + (fest ? ' readonly style="background:#f1f2f6;color:#4f5470;cursor:not-allowed"' : '') + '>' +
             '<button type="button" class="pw-los pw-bo-los" data-bo-reg>Zur Backoffice-Anmeldung ↗</button></div>' +
           '<div class="pw-bo-schritt"><b>2. Dein eigener Empfehlungslink aus dem Backoffice</b>' +
             '<span>Nach der Anmeldung findest du ihn in deinem Backoffice. Damit werden deine eigenen Empfehlungen dir zugeordnet.</span>' +
@@ -186,6 +188,7 @@
     box.addEventListener('click', async function (e) {
       if (e.target.closest('[data-bo-auf]')) { var pn = box.querySelector('[data-bo]'); pn.hidden = !pn.hidden; return; }
       if (e.target.closest('[data-bo-reg]')) {
+        if (istLink(bo.werberLink)) { window.open(bo.werberLink, '_blank', 'noopener'); return; }
         var empf = box.querySelector('[data-bo-empf]').value.trim();
         if (empf && !istLink(empf)) { meldung('Bitte den kompletten Link mit https:// eintragen.'); return; }
         if (empf !== (bo.empfehler || '')) { if (await boSpeichern('empfehler-struktura', empf)) bo.empfehler = empf; }
