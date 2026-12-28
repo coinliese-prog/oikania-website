@@ -31,18 +31,20 @@
   function karte(p) {
     var mein = meine[p.id], seite = seiten[p.id];
     var status = seite ? '✓ Landingpage aktiv' : mein ? '✓ Verbunden' : 'Noch nicht verbunden';
-    return '<article class="ek-karte' + (mein ? ' verbunden' : '') + '" data-id="' + p.id + '">' +
+    return '<article class="ek-karte' + (mein ? ' verbunden' : '') + (p.id === 'struktura' ? ' ek-gross' : '') + '" data-id="' + p.id + '">' +
       '<div class="ek-top"><span class="ek-logo" style="background:' + p.farbe + '">' + esc(p.name.slice(0, 2).toUpperCase()) + '</span><div><h3>' + esc(p.name) + '</h3><span class="ek-tag">' + esc(p.bereich) + '</span></div></div>' +
       '<span class="ek-status">' + status + '</span>' +
       '<p>' + esc(p.text) + '</p>' +
       (seite ? '<code class="ek-lplink">' + esc(lpLink(p.id, seite.slug)) + '</code>' : '') +
-      '<div class="ek-aktionen"><button class="btn primary" type="button" data-gen="' + p.id + '">' + (seite ? 'Landingpage bearbeiten' : 'Landingpage erstellen') + '</button>' +
+      '<div class="ek-aktionen"><button class="btn primary" type="button" data-gen="' + p.id + '">' + (p.id === 'struktura' ? (seite ? 'Persönliche Startseite bearbeiten' : 'Persönliche Startseite erstellen') : (seite ? 'Landingpage bearbeiten' : 'Landingpage erstellen')) + '</button>' +
       (seite ? '<button class="btn" type="button" data-kopie="' + p.id + '">Link kopieren</button>' : '') + '</div>' +
       '</article>';
   }
 
   function zeichnen() {
-    $('ekGrid').innerHTML = PROGRAMME.map(karte).join('');
+    // OIKANIA (id 'struktura') steht als breite Karte zuerst über allen anderen (Heiko, 28.12.)
+    var reihe = PROGRAMME.filter(function (p) { return p.id === 'struktura'; }).concat(PROGRAMME.filter(function (p) { return p.id !== 'struktura'; }));
+    $('ekGrid').innerHTML = reihe.map(karte).join('');
     var n = PROGRAMME.filter(function (p) { return seiten[p.id]; }).length;
     $('ekStandText').textContent = n + ' von ' + PROGRAMME.length + ' Einkommensströmen mit Landingpage';
     $('ekBalken').style.width = Math.round(n / PROGRAMME.length * 100) + '%';
