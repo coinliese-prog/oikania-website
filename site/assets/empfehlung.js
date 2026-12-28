@@ -26,7 +26,22 @@
       alt = JSON.parse(localStorage.getItem('oik_ref'));
       if (alt.id === String(d.user_id).toLowerCase()) localStorage.setItem('oik_ref_name', JSON.stringify({ id: alt.id, name: String(d.anzeigename || '').slice(0, 120) }));
     } catch (e) {}
+    if (p.lpZiel) return weiterleiten(d);
     zeigen(d);
+  }
+
+  // Eigene Partnerseite (z. B. voltag.oikania.com) liest die Kontaktdaten aus dem Link:
+  // name, tel, wa, tg, email, ref_link. Nur sichtbar geschaltete Felder kommen aus dem RPC.
+  function weiterleiten(d) {
+    var u = new URLSearchParams();
+    function setze(k, v) { v = String(v || '').trim(); if (v) u.set(k, v); }
+    setze('name', d.anzeigename);
+    setze('tel', d.telefon);
+    setze('wa', String(d.whatsapp || '').replace(/\D/g, ''));
+    setze('tg', d.telegram);
+    setze('email', d.email);
+    setze('ref_link', d.reflink);
+    location.replace(p.lpZiel + '?' + u.toString());
   }
 
   function zeigen(d) {
