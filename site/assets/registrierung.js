@@ -53,6 +53,14 @@
   }
 
   var client = window.sb;
+  // Passwort vergessen: Link führt auf dem Testserver zu oikania.info/reset-password.html statt zu oikania.com
+  if (client && client.auth && typeof client.auth.resetPasswordForEmail === 'function' && /(^|\.)oikania\.info$/i.test(location.hostname)) {
+    var origReset = client.auth.resetPasswordForEmail.bind(client.auth);
+    client.auth.resetPasswordForEmail = function (email, opt) {
+      opt = Object.assign({}, opt, { redirectTo: location.origin + '/reset-password.html' });
+      return origReset(email, opt);
+    };
+  }
   if (client && client.auth && typeof client.auth.signUp === 'function') {
     var orig = client.auth.signUp.bind(client.auth);
     client.auth.signUp = function (a) {
