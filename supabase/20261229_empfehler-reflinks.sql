@@ -12,7 +12,7 @@ language sql stable security definer set search_path = public as $$
            where l.user_id = r.user_id and l.programm = r.programm and l.aktiv limit 1)
   from public.partner_reflinks r
   join public.profiles p on p.id = r.user_id
-  where r.user_id = p_ref and r.programm in ('voltag', 'novaro', 'struktura')
+  where r.user_id = p_ref and r.programm in ('voltag', 'novaro', 'struktura', 'lebensfreude')
     and r.reflink ~* '^https://'
     and p.is_public = true and coalesce(p.admin_gesperrt, false) = false
 $$;

@@ -895,12 +895,13 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     setze('tg', d.telegram); setze('email', d.email); setze('ref_link', d.reflink);
     return 'https://voltag.oikania.com/?' + u.toString();
   }
-  function linksSetzen(voltag, novaro, name) {
+  function linksSetzen(voltag, novaro, name, freude) {
+    if (freude) W.freude.url = freude;
     if (voltag) W.energie.url = typeof voltag === 'object' ? voltagZiel(voltag) : voltagZiel({ anzeigename: name, reflink: voltag });
     if (novaro) W.geld.url = novaroZiel(novaro);
     var w0 = aktWelt; ziel(aktZiel); welt(w0);
   }
-  linksSetzen(prog('voltag').url, prog('novaro').url, '');
+  linksSetzen(prog('voltag').url, prog('novaro').url, '', 'https://lebensfreude-steigern.de/ratgeber/?von=oikania');
   var c = window.OIKANIA_CONFIG || {};
   function rpc(n, body) {
     return fetch(c.SUPABASE_URL + '/rest/v1/rpc/' + n, { method: 'POST', body: JSON.stringify(body),
@@ -916,9 +917,9 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       .then(function (d) {
         if (!Array.isArray(d) || !d.length) return;
         var l = {}, slug = {}; d.forEach(function (x) { l[x.programm] = x.reflink; slug[x.programm] = x.slug; });
-        if (!l.voltag && !l.novaro) return;
+        if (!l.voltag && !l.novaro && !l.lebensfreude) return;
         var name = d[0].anzeigename || '';
-        linksSetzen(l.voltag, l.novaro, name);
+        linksSetzen(l.voltag, l.novaro, name, /^https:\/\/lebensfreude-steigern\.de\//.test(l.lebensfreude || '') ? l.lebensfreude : '');
         // Hat das Mitglied eine VOLTAG-Landingpage, kommen deren freigegebene Kontaktwege mit
         if (l.voltag && slug.voltag) rpc('landingpage_oeffentlich', { p_programm: 'voltag', p_slug: slug.voltag }).then(function (lp) {
           lp = Array.isArray(lp) ? lp[0] : lp; if (lp && lp.reflink) linksSetzen(lp, null, '');
