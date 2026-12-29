@@ -346,6 +346,25 @@ footer a:hover { color: var(--on-stage); }
 .e27-final .label { color: var(--brass); }
 .e27-final h2 { max-width: 20ch; }
 .e27-entwurf { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 8px 14px; border-radius: 999px; background: #fff1c2; color: #6b4d00; font: 700 12.5px var(--body); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+/* Bühne „Sucht – Bietet – Neue Verbindung“ (Heiko 29.12.) */
+.e27-buehne { position: relative; aspect-ratio: 1 / 0.92; width: 100%; max-width: 620px; justify-self: center; min-width: 0; }
+.e27-buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.e27-linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.e27-linien path { fill: none; stroke: #d6a048; stroke-width: .5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: .9; stroke-width: .7; transition: stroke-dashoffset .9s ease; }
+.e27-buehne.p3 .e27-linien path, .e27-buehne.p4 .e27-linien path { stroke-dashoffset: 0; }
+.e27-karte { position: absolute; width: 40%; max-width: 240px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.97); color: #171b34; font-size: 15px; line-height: 1.35; box-shadow: 0 16px 40px rgba(0,0,0,.32); opacity: 0; transform: translateY(14px) scale(.92); transition: opacity .5s ease, transform .5s cubic-bezier(.2,1.4,.4,1); }
+.e27-karte b { display: block; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8a6020; margin-bottom: 4px; }
+.e27-karte span { display: block; font-weight: 600; }
+.e27-sucht { left: 0; top: 14%; }
+.e27-bietet { right: 0; top: 14%; text-align: right; }
+.e27-verbindung { left: 50%; top: 66%; width: 52%; max-width: 300px; text-align: center; background: #b9822c; color: #1a1407; margin-left: calc(-1 * min(26%, 150px)); padding: 18px 20px; font-size: 17px; }
+.e27-verbindung b { color: #1a1407; }
+.e27-buehne.p1 .e27-sucht, .e27-buehne.p2 .e27-sucht, .e27-buehne.p3 .e27-sucht, .e27-buehne.p4 .e27-sucht,
+.e27-buehne.p2 .e27-bietet, .e27-buehne.p3 .e27-bietet, .e27-buehne.p4 .e27-bietet { opacity: 1; transform: none; }
+.e27-buehne.p4 .e27-verbindung { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 8px rgba(214,160,72,.22), 0 22px 60px rgba(185,130,44,.55); }
+.e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: .82; transform: scale(.96); }
+@media (max-width: 560px) { .e27-karte { font-size: 13.5px; padding: 11px 12px; width: 46%; } .e27-verbindung { font-size: 15px; width: 64%; margin-left: -32%; } }
+@media (prefers-reduced-motion: reduce) { .e27-karte, .e27-linien path { transition: none; } }
 
 </style>
 <link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
@@ -450,10 +469,13 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
           <li id="mitglieder-zahl" hidden><span></span> Mitglieder</li>
         </ul>
       </div>
-      <figure class="e27-foto">
-        <img src="assets/entwurf-2027-hero.webp" alt="Menschen sitzen bei Sonnenuntergang zusammen und lachen" width="1400" height="933">
-        <figcaption><span>Menschen verbinden</span><span>Potenziale entfalten</span><span>Gemeinsam umsetzen</span></figcaption>
-      </figure>
+      <div class="e27-buehne" aria-label="So verbindet OIKANIA: Eine Person sucht, eine andere bietet, OIKANIA stellt die Verbindung her.">
+        <canvas id="e27Spiral" aria-hidden="true"></canvas>
+        <svg class="e27-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" id="e27L1" d="M20 30 Q 24 60 46 68"/><path pathLength="100" id="e27L2" d="M80 30 Q 76 60 54 68"/></svg>
+        <div class="e27-karte e27-sucht"><b>Sucht</b><span data-t="sucht">Partner für ein neues Projekt</span></div>
+        <div class="e27-karte e27-bietet"><b>Bietet</b><span data-t="bietet">Erfahrung und Umsetzungskraft</span></div>
+        <div class="e27-karte e27-verbindung"><b>Neue Verbindung · über OIKANIA</b><span data-t="verbindung">Gemeinsam umsetzen</span></div>
+      </div>
     </div>
   </section>
 
@@ -986,6 +1008,51 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   ziel('menschen');
   var hinweis = document.createElement('div'); hinweis.className = 'e27-entwurf'; hinweis.textContent = 'Entwurf 2027 · nur zur Ansicht';
   document.body.appendChild(hinweis);
+})();
+// Bühne: Punktwolke + wechselnde Paare „Sucht – Bietet – Neue Verbindung“
+(function () {
+  'use strict';
+  var b = document.querySelector('.e27-buehne'); if (!b) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAARE = [
+    ['Partner für ein neues Projekt', 'Erfahrung und Umsetzungskraft', 'Gemeinsam umsetzen'],
+    ['Mehr Sichtbarkeit für mein Angebot', 'Reichweite und Empfehlungen', 'Neue Kunden gewinnen'],
+    ['Digitale Lösungen für mein Unternehmen', 'KI und Automatisierung', 'Zeit sparen, Wachstum schaffen'],
+    ['Unterstützung bei der Finanzierung', 'Wissen über Fördermittel', 'Förderung gemeinsam sichern'],
+    ['Gleichgesinnte für meine Idee', 'Netzwerk und Austausch', 'Eine neue Kooperation'],
+    ['Neue Wege für mehr Lebensqualität', 'Begleitung und Inspiration', 'Wachsen mit Lebensfreude']
+  ];
+  var t = { sucht: b.querySelector('[data-t="sucht"]'), bietet: b.querySelector('[data-t="bietet"]'), verbindung: b.querySelector('[data-t="verbindung"]') };
+  var i = 0;
+  function setze(n) { t.sucht.textContent = PAARE[n][0]; t.bietet.textContent = PAARE[n][1]; t.verbindung.textContent = PAARE[n][2]; }
+  function phase(p) { b.classList.remove('p1', 'p2', 'p3', 'p4'); if (p) b.classList.add('p' + p); }
+  if (reduce) { setze(0); phase(4); }
+  else {
+    (function runde() {
+      setze(i); phase(0);
+      setTimeout(function () { phase(1); }, 300);
+      setTimeout(function () { phase(2); }, 1100);
+      setTimeout(function () { phase(3); }, 1900);
+      setTimeout(function () { phase(4); }, 2800);
+      setTimeout(function () { i = (i + 1) % PAARE.length; runde(); }, 6600);
+    })();
+  }
+  // Punktwolke (wie auf der jetzigen Startseite, ohne die festen Linien)
+  var c = document.getElementById('e27Spiral'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), N = 520, GA = Math.PI * (3 - Math.sqrt(5)), box;
+  function size() { var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); box = r; }
+  size(); window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  function draw(tm) {
+    var w = box.width, h = box.height, cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.48, rot = tm * 0.00005;
+    ctx.clearRect(0, 0, w, h);
+    for (var k = 0; k < N; k++) {
+      var r = R * Math.sqrt(k / N), a = k * GA + rot;
+      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.92, 0.8 + 2.2 * (1 - k / N), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(238,244,239,' + (0.18 + 0.5 * (1 - k / N)) + ')'; ctx.fill();
+    }
+  }
+  if (reduce) { draw(0); return; }
+  (function loop(tm) { draw(tm || 0); requestAnimationFrame(loop); })();
 })();
 
 </script>
