@@ -3,7 +3,6 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex">
 <title>Mitgliedschaft – OIKANIA</title>
 <!-- Domain oikania.com aus der E-Mail-Adresse abgeleitet, bitte prüfen -->
 <meta name="description" content="OIKANIA ist das Netzwerk, in dem Unternehmer, Experten und Macher gefunden werden, passende Partner finden und gemeinsam Projekte in sechs Zukunftsfeldern umsetzen. Kostenlos Mitglied werden oder jeden Mittwoch um 18 Uhr beim Infoabend kennenlernen.">
@@ -383,9 +382,21 @@ footer a:hover { color: var(--on-stage); }
 .e27-verbindung { top: 10%; width: 56%; max-width: 330px; margin-left: calc(-1 * min(28%, 165px)); font-size: 18.5px; padding: 20px 22px; transform: translateY(-14px) scale(.92); }
 @media (max-width: 560px) { .e27-karte { font-size: 14.5px; padding: 12px 13px; width: 45%; } .e27-sucht { left: 2%; } .e27-bietet { right: 2%; } .e27-verbindung { font-size: 15.5px; width: 70%; margin-left: -35%; } }
 
-.ms-kopf { padding-bottom: 0; }
-.ms-kopf h1 { font-family: var(--display); font-size: clamp(40px, 5.4vw, 68px); line-height: 1.04; font-weight: 400; margin: 10px 0 18px; }
-.ms-kopf h1 em { color: #b9822c; }
+.ms-kopf { padding: 28px 0 0; }
+.ms-hero { position: relative; border-radius: 28px; overflow: hidden; min-height: 520px; display: flex; align-items: flex-end; }
+.ms-hero img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 35%; }
+.ms-hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,24,52,.88) 0%, rgba(20,24,52,.62) 45%, rgba(20,24,52,.05) 80%); }
+.ms-hero-text { position: relative; z-index: 1; max-width: 620px; padding: 56px 52px; color: #fff; }
+.ms-hero-text .label { color: #e2b366; }
+.ms-hero-text h1 { font-family: var(--display); font-size: clamp(36px, 4.8vw, 60px); line-height: 1.05; font-weight: 400; margin: 10px 0 18px; color: #fff; }
+.ms-hero-text h1 em { color: #e2b366; }
+.ms-hero-text .lead { color: rgba(255,255,255,.88); }
+@media (max-width: 760px) {
+  .ms-hero { min-height: 0; display: block; }
+  .ms-hero img { position: relative; height: 240px; }
+  .ms-hero::after { display: none; }
+  .ms-hero-text { background: #1a1f41; padding: 28px 24px 32px; }
+}
 #mitgliedschaft .section-head { display: none; }
 .ms-tabelle-wrap { overflow-x: auto; border-radius: 22px; border: 1px solid #dcdfeb; background: #fff; }
 .ms-tabelle { width: 100%; border-collapse: collapse; font-size: 15.5px; min-width: 620px; }
@@ -448,6 +459,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
     <nav class="ok-links" aria-label="Hauptnavigation">
       <a href="index.html#oekosystem">Zukunftsfelder</a>
+      <a href="mitgliedschaft.html">Mitgliedschaft</a>
       <div class="ok-dd">
         <a href="foerder-check.html" class="ok-dd-top" aria-haspopup="true">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="ok-dd-panel">
@@ -465,6 +477,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       <nav class="ok-panel" aria-label="Mobile Navigation">
         <a href="index.html">Startseite</a>
         <a href="index.html#oekosystem">Zukunftsfelder</a>
+        <a href="mitgliedschaft.html">Mitgliedschaft</a>
         <span class="ok-label">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span></span>
         <a class="ok-sub-link" href="unternehmer-check.html">Unternehmer-Check</a>
         <a class="ok-sub-link" href="foerder-check.html">Förder-Check</a>
@@ -478,12 +491,15 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 </header>
 
 <main>
-  <section class="section ms-kopf">
+  <section class="ms-kopf">
     <div class="wrap">
-      <div class="section-head">
-        <span class="label">Mitgliedschaft</span>
-        <h1>Dabei sein ist kostenlos. <em>Premium bringt dich weiter.</em></h1>
-        <p class="lead">Starte als Community-Mitglied und lerne die Menschen kennen. Wenn du sichtbar werden und aus Kontakten Kunden machen möchtest, wechselst du zu Premium. Deine Daten wandern mit.</p>
+      <div class="ms-hero">
+        <img src="assets/entwurf-2027-hero.webp" alt="Menschen sitzen gemeinsam auf einer Terrasse im Abendlicht und lachen" width="1400" height="933">
+        <div class="ms-hero-text">
+          <span class="label">Mitgliedschaft</span>
+          <h1>Dabei sein ist kostenlos. <em>Premium bringt dich weiter.</em></h1>
+          <p class="lead">Starte als Community-Mitglied und lerne die Menschen kennen. Wenn du sichtbar werden und aus Kontakten Kunden machen möchtest, wechselst du zu Premium. Deine Daten wandern mit.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -788,7 +804,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 })();
 </script>
 <script src="assets/konto.js?v=20261117-1"></script>
-<script src="assets/partner-werden.js?v=20261229-1"></script>
+<script src="assets/partner-werden.js?v=20261229-2"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 <script src="assets/werber.js?v=20261228-2"></script><script src="assets/programme.js?v=20261228-10"></script><script src="assets/startseite-empfehler.js?v=20261228-4"></script>
 <script>

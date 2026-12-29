@@ -294,6 +294,8 @@ footer a:hover { color: var(--on-stage); }
 
 .e27-werte-schluss { margin-top: 36px; text-align: center; max-width: 720px; margin-left: auto; margin-right: auto; }
 .e27-werte-schluss p { font-size: 18px; line-height: 1.6; color: var(--ink-2, #3d4263); margin: 0 0 20px; }
+.e27-werte-schluss .e27-werte-link { font-size: 15px; margin: 14px 0 0; }
+.e27-werte-schluss .e27-werte-link a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .e27-werte-schluss .e27-werte-claim { font-family: var(--display); font-style: italic; font-size: 26px; color: #b9822c; margin: 22px 0 0; }
 .e27-ziele { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
 @media (max-width: 1100px) and (min-width: 901px) { .e27-ziele { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
@@ -436,6 +438,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
     <nav class="ok-links" aria-label="Hauptnavigation">
       <a href="index.html#oekosystem">Zukunftsfelder</a>
+      <a href="mitgliedschaft.html">Mitgliedschaft</a>
       <div class="ok-dd">
         <a href="foerder-check.html" class="ok-dd-top" aria-haspopup="true">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
         <div class="ok-dd-panel">
@@ -453,6 +456,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       <nav class="ok-panel" aria-label="Mobile Navigation">
         <a href="index.html">Startseite</a>
         <a href="index.html#oekosystem">Zukunftsfelder</a>
+        <a href="mitgliedschaft.html">Mitgliedschaft</a>
         <span class="ok-label">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span></span>
         <a class="ok-sub-link" href="unternehmer-check.html">Unternehmer-Check</a>
         <a class="ok-sub-link" href="foerder-check.html">Förder-Check</a>
@@ -512,7 +516,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
           <p>Mit Logo, Hintergrundbild, Firmenname, deinem Namen und deinem Angebot, hier und im Mitgliederverzeichnis.</p>
         </div>
         <div class="btns">
-          <a class="btn btn-gold" href="#mitgliedschaft">Mitgliedschaft ansehen <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="mitgliedschaft.html">Mitgliedschaft ansehen <span aria-hidden="true">→</span></a>
           <a class="btn btn-ghost" href="mitglieder.html">Alle Mitglieder anzeigen</a>
         </div>
       </div>
@@ -592,53 +596,9 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       <div class="e27-werte-schluss">
         <p>Du bringst etwas Einzigartiges mit. Andere bringen mit, was dir vielleicht noch fehlt. Genau darin liegt die Kraft von OIKANIA.</p>
         <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Werde Teil unserer Gemeinschaft <span aria-hidden="true">→</span></a>
+        <p class="e27-werte-link"><a href="mitgliedschaft.html">Mitgliedschaften vergleichen</a></p>
         <p class="e27-werte-claim">Gemeinsam Zukunft gestalten.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="mitgliedschaft">
-    <!-- 28.12.: Zwei Stufen nach Heikos Vorgabe. ANNAHME (noch von Heiko zu bestätigen): Visitenkarte ist in Community dabei (teilbar, nicht auf der Startseite); Premium zeigt sie auf Startseite/Verzeichnis. Kündigungsregel und KI-Preis offen. Seit 28.12.: Community bekommt Backoffice-Zugang für KI-Werkzeuge mit Token-Paketen (Heiko). -->
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Mitgliedschaft</span>
-        <h2>Fang kostenlos an. <em>Wachse, wenn du so weit bist.</em></h2>
-        <p class="lead">Deine Daten wandern mit. Wenn du zu Premium wechselst, musst du nichts neu anlegen.</p>
-      </div>
-      <div class="stufen">
-        <article class="stufe">
-          <h3>Community</h3>
-          <div class="preis">0 € <small>dauerhaft kostenlos</small></div>
-          <p class="fuer">Für alle, die dabei sein wollen, ohne gleich sichtbar zu sein.</p>
-          <ul>
-            <li>Konto mit deinen normalen Kontaktdaten</li>
-            <li>Digitale Visitenkarte zum Teilen</li>
-            <li>Infoabende, Events und Community</li>
-            <li>Profil Schritt für Schritt erweitern</li>
-            <li>Sichtbarkeit jederzeit selbst ein- und ausschalten</li>
-            <li>KI-Werkzeuge im Backoffice nutzen, mit Token-Paketen nach Bedarf</li>
-          </ul>
-          <a class="btn btn-ghost" href="login.html?registrieren&amp;stufe=community">Kostenlos Mitglied werden</a>
-        </article>
-        <article class="stufe premium">
-          <span class="tag">Empfohlen</span>
-          <h3>Premium-Mitglied</h3>
-          <div class="preis">199 € <small>pro Jahr*</small></div>
-          <p class="fuer">Für alle, die aus Kontakten Kunden machen wollen.</p>
-          <ul>
-            <li>Alles aus Community</li>
-            <li>Deine Visitenkarte auf der Startseite und im Mitgliederverzeichnis</li>
-            <li>Dein eigenes Backoffice mit Kundenverwaltung (CRM)</li>
-            <li>Kontakte, Anfragen und Termine an einem Ort</li>
-            <li>5.000 KI-Token Guthaben pro Mitgliedsjahr inklusive</li>
-            <li>Nutzung des KI-Studios inklusive</li>
-            <li>Spendenabo für OIKANIA KIDS &amp; CARE inklusive: 1 € pro Monat für ein Jahr</li>
-          </ul>
-          <p class="zusatz"><b>Zubuchbar:</b> dein KI-Assistent im Backoffice.</p>
-          <a class="btn btn-gold" href="premium.html">Premium-Mitglied werden <span aria-hidden="true">→</span></a>
-        </article>
-      </div>
-      <p class="stufen-fine">* Mindestlaufzeit 12 Monate. Danach verlängert sich die Mitgliedschaft automatisch und der Beitrag von 199 € wird jedes Jahr im Voraus berechnet. Nach den ersten 12 Monaten kannst du jederzeit mit einer Frist von einem Monat kündigen, bereits gezahlte Beiträge für die Zeit danach erstatten wir anteilig.</p>
     </div>
   </section>
 
@@ -872,7 +832,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 })();
 </script>
 <script src="assets/konto.js?v=20261117-1"></script>
-<script src="assets/partner-werden.js?v=20261229-1"></script>
+<script src="assets/partner-werden.js?v=20261229-2"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 <script src="assets/werber.js?v=20261228-2"></script><script src="assets/programme.js?v=20261228-10"></script><script src="assets/startseite-empfehler.js?v=20261228-4"></script>
 <script>
@@ -886,7 +846,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     energie:   { k: 'Stromtarife & Speicher', icon: 'ϟ', tag: 'Deine Energie', name: 'Stromtarife & Energiespeicher', text: 'Optimiere deine Energieversorgung mit dynamischen Stromtarifen, Speichern und weiteren Lösungen. Das Einsparpotenzial hängt von deiner Situation ab.', partner: 'VOLTAG', url: 'https://voltag.oikania.com/', cta: 'Energielösungen entdecken', live: ['Donnerstag', 'VOLTAG'] },
     freude:    { k: 'Lebensfreude & Entwicklung', icon: '♡', tag: 'Deine Lebensqualität', name: 'Lebensfreude & persönliche Entwicklung', text: 'Persönliche Entwicklung, bewusste Lebensgestaltung und Inspiration für mehr Lebensfreude, mit ergänzenden Angeboten und Begleitung.', partner: 'Lebensfreude+', url: 'https://lebensfreude-steigern.de/', cta: 'Lebensfreude+ entdecken', live: ['Montag', 'Lebensfreude+ im Anschluss an die Vorstellung'] },
     geld:      { k: 'Geldkreislauf & Cashback', icon: '↗', tag: 'Deine wirtschaftlichen Möglichkeiten', name: 'Geldkreislauf & Cashback', text: 'Neue Ansätze im Zahlungsverkehr, die Händler und Verbraucher verbinden. Cashback und Vorteile hängen vom jeweiligen Angebot ab.', partner: 'NOVARO', url: 'veranstaltungen.html', cta: 'Zur Novaro-Vorstellung', live: ['Dienstag', 'NOVARO Vorstellung'] },
-    sichtbar:  { k: 'Sichtbarkeit & Empfehlungen', icon: '◉', tag: 'Deine Reichweite', name: 'Sichtbarkeit & Empfehlungen', text: 'Zeig, was du kannst, finde passende Kontakte und lass aus Empfehlungen neue Möglichkeiten entstehen. Mit Premium erscheint deine Visitenkarte auf der Startseite.', partner: 'OIKANIA Community', url: '#mitgliedschaft', cta: 'Mitgliedschaft ansehen', live: ['Freitag, 1× im Monat', 'OIKANIA Weinabend'] },
+    sichtbar:  { k: 'Sichtbarkeit & Empfehlungen', icon: '◉', tag: 'Deine Reichweite', name: 'Sichtbarkeit & Empfehlungen', text: 'Zeig, was du kannst, finde passende Kontakte und lass aus Empfehlungen neue Möglichkeiten entstehen. Mit Premium erscheint deine Visitenkarte auf der Startseite.', partner: 'OIKANIA Community', url: 'mitgliedschaft.html', cta: 'Mitgliedschaft ansehen', live: ['Freitag, 1× im Monat', 'OIKANIA Weinabend'] },
     foerderung:{ k: 'Förderung & Wachstum', icon: '↔', tag: 'Dein Unternehmen', name: 'Förderung & Wachstum', text: 'Prüfe in wenigen Minuten, welche Förderung für dein Unternehmen drin ist, zum Beispiel über BAFA oder INQA. Kostenlos und ohne Anmeldung.', partner: 'OIKANIA und Förderpartner', url: 'foerder-check.html', cta: 'Förder-Check starten' },
     kids:      { k: 'Kids & Care', icon: '♥', tag: 'Unsere gemeinsame Verantwortung', name: 'OIKANIA KIDS & CARE', text: '1000 Stimmen, 1000 Möglichkeiten. Mit 1 € im Monat unterstützt die Gemeinschaft Kinderprojekte und soziale Projekte vor Ort.', partner: 'OIKANIA KIDS & CARE', url: 'kids.html', cta: 'KIDS & CARE entdecken' },
     einkommen: { k: 'Zusätzliches Einkommen', icon: '€', tag: 'Deine Einkommensströme', name: 'Ein zusätzliches Einkommen aufbauen', text: 'Empfiehl Lösungen, von denen du selbst überzeugt bist, zum Beispiel VOLTAG, NOVARO oder OIKANIA. Mit deiner persönlichen Landingpage und deinem Empfehlungslink baust du dir Schritt für Schritt zusätzliche Einkommensströme auf.', partner: 'OIKANIA und Partner', url: 'login.html?registrieren', cta: 'Kostenlos Mitglied werden' },

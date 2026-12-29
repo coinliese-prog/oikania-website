@@ -67,7 +67,7 @@
     box.innerHTML = '<h3>So wirst du Mitglied</h3>' + schritteHtml() +
       '<h3 style="margin-top:16px">Das hast du davon</h3><ul class="pw-chips">' +
       VORTEILE.map(function (v) { return '<li>' + icon(v.icon) + esc(v.titel.split(' & ')[0]) + '</li>'; }).join('') +
-      '</ul><a class="pw-mehr" href="index.html#mitgliedschaft">Alle Vorteile ansehen →</a>';
+      '</ul><a class="pw-mehr" href="mitgliedschaft.html">Alle Vorteile ansehen →</a>';
     karte.appendChild(box);
     function pruefen() { box.hidden = getComputedStyle(nameRow).display === 'none'; }
     new MutationObserver(pruefen).observe(nameRow, { attributes: true, attributeFilter: ['style', 'class', 'hidden'] });
