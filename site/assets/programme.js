@@ -32,6 +32,8 @@ window.OIKANIA_PROGRAMME = [
   { id: 'lebensfreude', name: 'Lebensfreude Plus', bereich: 'Gesundheit & Lebensfreude', farbe: '#6f8f6a', url: 'https://lebensfreude-steigern.de/',
     // Kein Affiliate-Programm: der Link wird aus der Adresse der Landingpage gebaut (Heiko, 29.12.)
     reflinkVorlage: 'https://lebensfreude-steigern.de/ratgeber/?von=oikania-{adresse}',
+    // Die Landingpage ist die Ratgeber-Seite von Lebensfreude Plus selbst (Heiko, 29.12.): empfehlung.html leitet dorthin weiter
+    lpZielBauen: function (d) { return /^https:\/\/lebensfreude-steigern\.de\//.test(d.reflink || '') ? d.reflink : ''; },
     text: 'Teile Produkte und Angebote rund um Gesundheit und Lebensfreude.',
     lp: { titel: 'Mehr Energie, Gesundheit und Lebensfreude',
           intro: 'Produkte und Angebote, die dir im Alltag guttun.',
