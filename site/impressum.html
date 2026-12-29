@@ -6,7 +6,7 @@ header .container{display:flex;align-items:center;justify-content:space-between;
 main{padding:70px 0 100px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2.8rem,7vw,4.8rem);margin-bottom:28px}h2{font-size:1.58rem;margin:36px 0 11px}
 p,li{color:var(--muted)}ul{padding-left:22px;margin:9px 0}.card{background:rgba(255,255,255,.78);border:1px solid white;border-radius:27px;padding:clamp(25px,5vw,44px);box-shadow:0 18px 50px rgba(39,64,53,.08)}
 footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
-</style><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>header{background:#1a1f41!important;border-bottom:0!important}header .brand,header .back{color:#fff!important}</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap"><style id="oikania-theme">
+</style><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>header{background:#1a1f41!important;border-bottom:0!important}header .brand,header .back{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
 /* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
    Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
 :root {
@@ -111,7 +111,16 @@ html body footer { background: var(--stage) !important; color: var(--on-stage-mu
 html body footer a { color: var(--on-stage) !important; }
 
 </style><link rel="stylesheet" href="assets/menue.css?v=20261118-1">
-</head><body>
+<style>
+.legal-entwurf{background:#fff4dc;border:1px solid #e8c98a;border-radius:14px;padding:12px 16px;margin:0 0 24px;font-size:.95rem;color:#5b4515}
+mark.ergaenzen{background:#ffe7a3;color:#5b4515;padding:0 4px;border-radius:4px}
+.card h3{font-family:Georgia,serif;font-weight:500;font-size:1.2rem;margin:22px 0 6px}
+.card p+p{margin-top:10px}.card table{border-collapse:collapse;margin:10px 0}.card td{padding:4px 14px 4px 0;vertical-align:top;color:var(--muted)}
+.kf label{display:block;font-weight:600;margin:16px 0 6px;color:var(--ink)}.kf input[type=text],.kf input[type=email],.kf input[type=date],.kf textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.kf .wahl{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;color:var(--ink)}.kf .wahl input{margin-top:6px}
+.kf button{margin-top:22px;padding:14px 26px;border:0;border-radius:999px;background:var(--forest,#2f5244);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.kf button:disabled{opacity:.6}.kf .fehler{color:#a2321f;margin-top:12px}.kf-ok{background:#eaf5ee;border:1px solid #b9dcc5;border-radius:16px;padding:18px 20px;margin-top:10px}
+</style></head><body>
 <header class="oik-kopf">
   <div class="ok-wrap">
     <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
@@ -141,14 +150,18 @@ html body footer a { color: var(--on-stage) !important; }
 </header>
 <main><div class="container"><div class="card"><h1>Impressum</h1>
 <p><strong>Anbieterkennzeichnung gemäß § 5 DDG</strong></p>
-<h2>Betreiber und Verantwortlicher</h2><p><strong>MIND ENERGY INC.</strong><br>8 The Green, Suite B<br>Dover, Delaware 19901<br>USA</p>
-<p style="margin-top:14px">E-Mail: <a href="mailto:info@oikania.com">info@oikania.com</a><br>Director: Zornitsa Sabeva</p>
-<p style="margin-top:14px">MIND ENERGY INC. ist Betreiber dieser Website und verantwortlich für den technischen Betrieb sowie die Bereitstellung der Inhalte.</p>
+<h2>Anbieter</h2><p><strong>MIND ENERGY INC.</strong><br>8 The Green, Suite B<br>Dover, Delaware 19901<br>USA</p>
+<p>Vertreten durch den Director: Zornitsa Sabeva</p>
+<p>Eingetragen im Handelsregister des Bundesstaates Delaware (Division of Corporations), File Number: <mark class="ergaenzen">[bitte ergänzen: Registernummer]</mark></p>
+<p>Umsatzsteuer-Identifikationsnummer: <mark class="ergaenzen">[bitte ergänzen: USt-IdNr. bzw. EU-OSS-Nummer, falls vorhanden; sonst Zeile löschen]</mark></p>
+<h2>Kontakt</h2><p>E-Mail: <a href="mailto:info@oikania.com">info@oikania.com</a><br>Telefon: <mark class="ergaenzen">[bitte ergänzen: Telefonnummer]</mark></p>
+<h2>Vertreter in der Europäischen Union</h2><p>Vertreter nach Art. 27 DSGVO:<br>Heiko Liese<br><mark class="ergaenzen">[bitte ergänzen: Straße und Hausnummer]</mark><br><mark class="ergaenzen">[bitte ergänzen: PLZ und Ort]</mark><br>Deutschland<br>E-Mail: <a href="mailto:info@oikania.com">info@oikania.com</a></p>
+<h2>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</h2><p><mark class="ergaenzen">[bitte ergänzen: Name und Anschrift der verantwortlichen Person, z. B. Heiko Liese, Anschrift wie oben]</mark></p>
 <h2>Redaktionelle Betreuung</h2><p>Nadja Krämer betreut und gestaltet die Inhalte dieser Website im Auftrag der MIND ENERGY INC.</p>
-<h2>Kontakt</h2><p>Bei Fragen zu dieser Website wenden Sie sich bitte an: <a href="mailto:info@oikania.com">info@oikania.com</a></p>
-<h2>Haftung für Inhalte</h2><p>Als Diensteanbieter sind wir nach den allgemeinen gesetzlichen Vorschriften für eigene Inhalte auf diesen Seiten verantwortlich. Eine Verpflichtung zur Überwachung übermittelter oder gespeicherter fremder Informationen besteht jedoch nicht, soweit keine gesetzlichen Verpflichtungen eingreifen.</p>
+<h2>Verbraucherstreitbeilegung</h2><p>Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+<h2>Haftung für Inhalte</h2><p>Als Diensteanbieter sind wir nach den allgemeinen gesetzlichen Vorschriften für eigene Inhalte auf diesen Seiten verantwortlich. Eine Verpflichtung zur Überwachung übermittelter oder gespeicherter fremder Informationen besteht jedoch nicht, soweit keine gesetzlichen Verpflichtungen eingreifen. Inhalte, die Mitglieder selbst einstellen (Visitenkarten, Angebote, Veranstaltungen), prüfen wir nicht vorab. Hinweise auf rechtswidrige Inhalte nehmen wir unter info@oikania.com entgegen und entfernen solche Inhalte umgehend.</p>
 <h2>Haftung für Links</h2><p>Diese Website kann Links zu externen Webseiten Dritter enthalten, auf deren Inhalte wir keinen Einfluss haben. Für diese fremden Inhalte übernehmen wir keine Gewähr. Verantwortlich ist der jeweilige Anbieter.</p>
 <h2>Urheberrecht</h2><p>Die auf dieser Website veröffentlichten Inhalte, Texte, Bilder, Videos und Gestaltungselemente unterliegen dem Urheberrecht. Eine Verwendung außerhalb der gesetzlich zulässigen Grenzen bedarf der vorherigen schriftlichen Zustimmung.</p>
-</div></div></main><footer><div class="container"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">© 2026 MIND ENERGY INC. · <a href="datenschutz.html">Datenschutz</a></div></footer><script src="assets/konto.js?v=20261117-1"></script>
+</div></div></main><footer><div class="container"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">© 2026 MIND ENERGY INC. · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="kuendigung.html">Verträge hier kündigen</a></div></footer><script src="assets/konto.js?v=20261117-1"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>

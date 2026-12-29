@@ -37,7 +37,7 @@ http_response_code($fehler ? 401 : 200);
 <meta name="robots" content="noindex,nofollow">
 <title>OIKANIA TV – Anmeldung</title>
 <link rel="icon" type="image/png" href="../assets/favicon-2026.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Figtree:wght@400;600&display=swap">
+<link rel="stylesheet" href="../assets/fonts/fonts.css">
 <style>
   *{box-sizing:border-box}
   body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;
@@ -66,5 +66,6 @@ http_response_code($fehler ? 401 : 200);
     <?php if ($fehler): ?><p class="fehler">Das Passwort stimmt nicht. Bitte versuche es noch einmal.</p><?php endif; ?>
     <p class="klein"><a href="../index.html">Zurück zu oikania.com</a></p>
   </form>
+<footer style="text-align:center;font:14px/1.6 system-ui,-apple-system,'Segoe UI',sans-serif;color:#6b6f80;padding:24px 16px">© 2026 MIND ENERGY INC. · <a href="../impressum.html" style="color:inherit">Impressum</a> · <a href="../datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="../agb.html" style="color:inherit">AGB</a> · <a href="../widerruf.html" style="color:inherit">Widerruf</a> · <a href="../kuendigung.html" style="color:inherit">Verträge hier kündigen</a></footer>
 </body>
 </html>

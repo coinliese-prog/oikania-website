@@ -28,6 +28,8 @@
     var s = await sitzung();
     if (!s) { location.href = 'login.html?registrieren&stufe=premium'; return; }
     if (KAUF_URL) {
+      var agb = document.getElementById('prAgb');
+      if (agb && !agb.checked) { zeigen('Bitte bestätige zuerst die AGB und die Widerrufsbelehrung.', true); agb.focus(); return; }
       knopf.disabled = true;
       // Wunsch am Konto merken, damit die Verwaltung „wünscht Premium“ zeigt (Freischaltung nach Zahlungseingang)
       try { await window.sb.auth.updateUser({ data: { gewuenschte_stufe: 'premium', premium_angefragt_am: new Date().toISOString() } }); } catch (e) {}

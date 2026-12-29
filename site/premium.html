@@ -1,8 +1,7 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Premium-Mitgliedschaft – OIKANIA</title><meta name="description" content="OIKANIA Premium: gestaltete Visitenkarte, Platz auf der Startseite, Angebote, Veranstaltungen, Backoffice und 5.000 KI-Token im Jahr.">
 <link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--navy:#1a1f41;--gold:#b9822c;--akzent:#b9822c;--text:#262a45;--grau:#4f5470;--hell:#f6f4ef}
 *{box-sizing:border-box}html,body{margin:0}body{font-family:Figtree,system-ui,sans-serif;color:var(--text);background:var(--hell);line-height:1.55}
@@ -69,12 +68,13 @@ h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(
 <aside class="pr-preis">
 <div class="betrag">199 € <small>pro Jahr*</small></div>
 <p>Sichere dir jetzt die Premium-Zusatzvorteile für ein Jahr.</p>
+<label class="pr-zustimmung" style="display:flex;gap:10px;align-items:flex-start;text-align:left;font-size:14px;line-height:1.45;margin:0 0 14px"><input type="checkbox" id="prAgb" style="margin-top:3px;flex:none"> <span>Ich habe die <a href="agb.html" target="_blank">AGB</a> und die <a href="widerruf.html" target="_blank">Widerrufsbelehrung</a> gelesen. Ich verlange ausdrücklich, dass OIKANIA vor Ablauf der Widerrufsfrist mit der Leistung beginnt. Mir ist bekannt, dass ich bei Widerruf für die bis dahin erbrachte Leistung anteilig Wertersatz zahle.</span></label>
 <button class="lp-cta" type="button" id="prKaufen">Premium jetzt buchen →</button>
-<p class="pr-klein">* Mindestlaufzeit 12 Monate. Danach verlängert sich die Mitgliedschaft automatisch und der Beitrag von 199 € wird jedes Jahr im Voraus berechnet. Nach den ersten 12 Monaten kannst du jederzeit mit einer Frist von einem Monat kündigen, bereits gezahlte Beiträge für die Zeit danach erstatten wir anteilig.</p>
+<p class="pr-klein">* Endpreis. Mindestlaufzeit 12 Monate. Danach verlängert sich die Mitgliedschaft automatisch und der Beitrag von 199 € wird jedes Jahr im Voraus berechnet. Nach den ersten 12 Monaten kannst du jederzeit mit einer Frist von einem Monat kündigen, bereits gezahlte Beiträge für die Zeit danach erstatten wir anteilig.</p>
 <div class="pr-hinweis" id="prHinweis" hidden></div>
 </aside>
 </section></main>
-<footer class="lp-fuss">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
-<script src="assets/premium.js?v=20261229-1"></script>
+<footer class="lp-fuss">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="kuendigung.html">Verträge hier kündigen</a></footer>
+<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script>
+<script src="assets/premium.js?v=20261229-2"></script>
 </body></html>

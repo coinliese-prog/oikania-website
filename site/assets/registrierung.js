@@ -22,7 +22,7 @@
   // Stufe: Community (dauerhaft kostenlos) oder Premium (199 €/Jahr), vorgewählt über ?stufe=premium
   var STUFE_TEXT = {
     community: 'Du startest kostenlos und kannst jederzeit auf Premium wechseln.',
-    premium: 'Du registrierst dich zuerst kostenlos und bestätigst deine E-Mail-Adresse. Der Link in der E-Mail führt dich direkt zur sicheren Bezahlung von Premium (199 € im Jahr) über Stripe.'
+    premium: 'Du registrierst dich zuerst kostenlos und bestätigst deine E-Mail-Adresse. Der Link in der E-Mail führt dich direkt zur sicheren Bezahlung von Premium (199 € im Jahr, Endpreis) über Stripe. Es gelten die AGB.'
   };
   function stufe() { var r = document.querySelector('input[name="stufe"]:checked'); return r ? r.value : 'community'; }
   function stufeHinweis() { $('stufeHinweis').textContent = STUFE_TEXT[stufe()]; }

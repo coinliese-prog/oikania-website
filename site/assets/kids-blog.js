@@ -120,7 +120,7 @@
     if (window.supabase && window.supabase.createClient) return Promise.resolve();
     return new Promise(function (ok, fehler) {
       var s = document.createElement('script');
-      s.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      s.src = 'assets/vendor/supabase-js-2.121.0.js';
       s.onload = ok; s.onerror = fehler; document.head.appendChild(s);
     });
   }

@@ -1,0 +1,182 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AGB | OIKANIA</title><style>
+:root{--bg:#f6f0e7;--paper:#fffaf4;--ink:#20372f;--muted:#68756f;--forest:#2f5244;--gold:#c99b51;--line:rgba(47,82,68,.14)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--bg));line-height:1.72}
+a{color:var(--forest)}.container{width:min(920px,calc(100% - 36px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(255,250,244,.94)}
+header .container{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 1.05rem Georgia,serif;text-decoration:none}.back{text-decoration:none;font-weight:800}
+main{padding:70px 0 100px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2.8rem,7vw,4.8rem);margin-bottom:28px}h2{font-size:1.58rem;margin:36px 0 11px}
+p,li{color:var(--muted)}ul{padding-left:22px;margin:9px 0}.card{background:rgba(255,255,255,.78);border:1px solid white;border-radius:27px;padding:clamp(25px,5vw,44px);box-shadow:0 18px 50px rgba(39,64,53,.08)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>header{background:#1a1f41!important;border-bottom:0!important}header .brand,header .back{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style><link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+<style>
+.legal-entwurf{background:#fff4dc;border:1px solid #e8c98a;border-radius:14px;padding:12px 16px;margin:0 0 24px;font-size:.95rem;color:#5b4515}
+mark.ergaenzen{background:#ffe7a3;color:#5b4515;padding:0 4px;border-radius:4px}
+.card h3{font-family:Georgia,serif;font-weight:500;font-size:1.2rem;margin:22px 0 6px}
+.card p+p{margin-top:10px}.card table{border-collapse:collapse;margin:10px 0}.card td{padding:4px 14px 4px 0;vertical-align:top;color:var(--muted)}
+.kf label{display:block;font-weight:600;margin:16px 0 6px;color:var(--ink)}.kf input[type=text],.kf input[type=email],.kf input[type=date],.kf textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.kf .wahl{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;color:var(--ink)}.kf .wahl input{margin-top:6px}
+.kf button{margin-top:22px;padding:14px 26px;border:0;border-radius:999px;background:var(--forest,#2f5244);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.kf button:disabled{opacity:.6}.kf .fehler{color:#a2321f;margin-top:12px}.kf-ok{background:#eaf5ee;border:1px solid #b9dcc5;border-radius:16px;padding:18px 20px;margin-top:10px}
+</style></head><body>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#oekosystem">Zukunftsfelder</a>
+      <a href="mitgliedschaft.html">Mitgliedschaft</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#oekosystem">Zukunftsfelder</a>
+        <a href="mitgliedschaft.html">Mitgliedschaft</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main><div class="container"><div class="card"><h1>Allgemeine Geschäftsbedingungen</h1><p class="legal-entwurf"><b>Entwurf, Stand 29.12.2026.</b> Bitte vor dem Livegang auf oikania.com rechtlich prüfen lassen.</p>
+<h2>1. Anbieter und Geltungsbereich</h2>
+<p>Diese AGB gelten für alle Mitgliedschaften bei OIKANIA, die über oikania.com bzw. oikania.info abgeschlossen werden. Anbieter und Vertragspartner ist die MIND ENERGY INC., 8 The Green, Suite B, Dover, Delaware 19901, USA, E-Mail info@oikania.com (nachfolgend „OIKANIA“ oder „wir“). Abweichende Bedingungen des Mitglieds gelten nicht.</p>
+<h2>2. Mitgliedschaften</h2>
+<p><b>Community</b> ist kostenlos und unbefristet. Sie umfasst ein Mitgliedskonto, eine Visitenkarte in der Standardgestaltung, den Zugang zur Community und die Möglichkeit, KI-Werkzeuge über kostenpflichtige Token-Pakete zu nutzen.</p>
+<p><b>Premium</b> kostet 199 € pro Jahr. Der Leistungsumfang ergibt sich aus der Beschreibung auf der Seite <a href="mitgliedschaft.html">Mitgliedschaft</a> zum Zeitpunkt der Buchung, insbesondere: volle Visitenkarte mit Logo, Bild, Vorlagen und allen Kontaktwegen, Anzeige auf der Startseite und im Verzeichnis, eigene Angebote und Veranstaltungen, Zugang zum Backoffice, 5.000 KI-Token je Mitgliedsjahr, Nutzung des KI-Studios sowie ein Spendenabo für OIKANIA KIDS &amp; CARE (1 € pro Monat für ein Jahr), das OIKANIA aus dem Mitgliedsbeitrag leistet.</p>
+<h2>3. Vertragsschluss</h2>
+<p>Die Darstellung der Mitgliedschaften auf der Website ist kein verbindliches Angebot. Community kommt mit der Registrierung und der Bestätigung der E-Mail-Adresse zustande. Für Premium wählst du „Premium jetzt buchen“, bestätigst diese AGB und gibst auf der Bezahlseite unseres Zahlungsdienstleisters Stripe mit dem Bestellknopf ein verbindliches Angebot ab. Der Vertrag kommt mit der Bestätigung der Zahlung zustande. Den Vertragstext speichern wir nicht gesondert; diese AGB kannst du jederzeit auf dieser Seite abrufen und speichern. Vertragssprache ist Deutsch.</p>
+<h2>4. Preise und Zahlung</h2>
+<p>Alle Preise sind Endpreise. <mark class="ergaenzen">[bitte ergänzen: Hinweis zur Umsatzsteuer, z. B. „inkl. gesetzlicher MwSt.“, nach Rücksprache mit dem Steuerberater]</mark> Der Jahresbeitrag für Premium ist jeweils für ein Mitgliedsjahr im Voraus fällig und wird über Stripe abgerechnet (z. B. Kreditkarte, SEPA-Lastschrift oder andere dort angebotene Zahlungsarten).</p>
+<h2>5. Laufzeit, Verlängerung und Kündigung</h2>
+<p>Premium hat eine Mindestlaufzeit von 12 Monaten ab Vertragsschluss. Wird nicht bis zum Ende der Mindestlaufzeit gekündigt, verlängert sich der Vertrag auf unbestimmte Zeit und kann dann jederzeit mit einer Frist von einem Monat gekündigt werden. Der Beitrag wird weiter jährlich im Voraus berechnet; bereits gezahlte Beiträge für die Zeit nach Vertragsende erstatten wir anteilig.</p>
+<p>Du kannst bequem über die Seite <a href="kuendigung.html">Verträge hier kündigen</a> oder per E-Mail an info@oikania.com kündigen. Community kannst du jederzeit ohne Frist beenden. Das Recht zur außerordentlichen Kündigung aus wichtigem Grund bleibt unberührt.</p>
+<h2>6. KI-Token</h2>
+<p>Die in Premium enthaltenen 5.000 KI-Token gelten jeweils für ein Mitgliedsjahr. Nicht verbrauchte Inklusiv-Token verfallen am Ende des Mitgliedsjahres. Gesondert gekaufte Token-Pakete verfallen nicht mit dem Mitgliedsjahr.</p>
+<h2>7. Pflichten der Mitglieder</h2>
+<p>Du machst wahre Angaben und hältst deine Zugangsdaten geheim. Inhalte, die du einstellst (Texte, Bilder, Logos, Links, Angebote, Veranstaltungen), dürfen keine Rechte Dritter verletzen und nicht gegen Gesetze verstoßen. Du räumst uns das einfache, auf die Dauer der Mitgliedschaft beschränkte Recht ein, diese Inhalte auf OIKANIA anzuzeigen. Bei Verstößen dürfen wir Inhalte entfernen und das Konto nach vorheriger Abmahnung sperren, bei schweren Verstößen auch sofort.</p>
+<h2>8. Angebote von Partnern</h2>
+<p>Über OIKANIA kannst du Angebote von Partnerunternehmen kennenlernen und eigene Empfehlungslinks hinterlegen. Verträge mit diesen Partnern kommen ausschließlich zwischen dir und dem jeweiligen Partner zustande. Provisionen rechnet der Partner direkt mit dir ab. OIKANIA ist hierfür nicht Vertragspartner und übernimmt keine Gewähr für Leistungen oder Zahlungen der Partner.</p>
+<h2>9. Verfügbarkeit</h2>
+<p>Wir bemühen uns um eine möglichst unterbrechungsfreie Verfügbarkeit. Kurzzeitige Einschränkungen durch Wartung, Weiterentwicklung oder Störungen, die wir nicht zu vertreten haben, lassen sich nicht vollständig ausschließen.</p>
+<h2>10. Haftung</h2>
+<p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit sowie nach dem Produkthaftungsgesetz. Bei leicht fahrlässiger Verletzung wesentlicher Vertragspflichten haften wir begrenzt auf den vertragstypischen, vorhersehbaren Schaden. Im Übrigen ist die Haftung für leichte Fahrlässigkeit ausgeschlossen.</p>
+<h2>11. Widerrufsrecht</h2>
+<p>Verbraucher haben ein gesetzliches Widerrufsrecht. Einzelheiten findest du in der <a href="widerruf.html">Widerrufsbelehrung</a>.</p>
+<h2>12. Änderungen dieser AGB</h2>
+<p>Änderungen teilen wir dir mindestens sechs Wochen vor ihrem Inkrafttreten per E-Mail mit. Änderungen, die Leistung oder Preis zu deinem Nachteil betreffen, werden nur mit deiner ausdrücklichen Zustimmung wirksam. Ohne Zustimmung kannst du den Vertrag zum Zeitpunkt des Inkrafttretens kündigen.</p>
+<h2>13. Schlussbestimmungen</h2>
+<p>Es gilt das Recht der Bundesrepublik Deutschland unter Ausschluss des UN-Kaufrechts. Bist du Verbraucher, bleiben die zwingenden Verbraucherschutzvorschriften des Staates, in dem du deinen gewöhnlichen Aufenthalt hast, unberührt. Wir sind nicht verpflichtet und nicht bereit, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+</div></div></main><footer><div class="container"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">© 2026 MIND ENERGY INC. · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="kuendigung.html">Verträge hier kündigen</a></div></footer><script src="assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body></html>

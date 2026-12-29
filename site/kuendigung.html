@@ -1,0 +1,205 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Verträge hier kündigen | OIKANIA</title><style>
+:root{--bg:#f6f0e7;--paper:#fffaf4;--ink:#20372f;--muted:#68756f;--forest:#2f5244;--gold:#c99b51;--line:rgba(47,82,68,.14)}
+*{box-sizing:border-box;margin:0;padding:0}body{font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--paper),var(--bg));line-height:1.72}
+a{color:var(--forest)}.container{width:min(920px,calc(100% - 36px));margin:auto}header{padding:22px 0;border-bottom:1px solid var(--line);background:rgba(255,250,244,.94)}
+header .container{display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font:700 1.05rem Georgia,serif;text-decoration:none}.back{text-decoration:none;font-weight:800}
+main{padding:70px 0 100px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.15}h1{font-size:clamp(2.8rem,7vw,4.8rem);margin-bottom:28px}h2{font-size:1.58rem;margin:36px 0 11px}
+p,li{color:var(--muted)}ul{padding-left:22px;margin:9px 0}.card{background:rgba(255,255,255,.78);border:1px solid white;border-radius:27px;padding:clamp(25px,5vw,44px);box-shadow:0 18px 50px rgba(39,64,53,.08)}
+footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+</style><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><style>header{background:#1a1f41!important;border-bottom:0!important}header .brand,header .back{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
+/* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
+   Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
+:root {
+  --stage: #1a1f41;
+  --on-stage: #eef0f8;
+  --on-stage-muted: #bcc0da;
+  --brass: #b9822c;
+  --brass-hover: #d29a3d;
+  --brass-ink: #1a1407;
+  --brass-soft: #f3e6cf;
+  --card: #ffffff;
+  /* Variablennamen der bestehenden Seiten auf die neuen Farben umbiegen */
+  --bg: #f3f4f8;
+  --paper: #f3f4f8;
+  --ink: #171b34;
+  --muted: #4f5470;
+  --forest: #1a1f41;
+  --gold: #b9822c;
+  --line: #d9dcea;
+  --primary: #b9822c;
+  --accent: #b9822c;
+  /* Variablen aus assets/styles.css: Grün wird Gold bzw. Dunkelblau */
+  --bg-soft: #ecedf5;
+  --surface: #ffffff;
+  --surface-2: #f3f4f8;
+  --text: #171b34;
+  --text-strong: #171b34;
+  --green: #b9822c;
+  --green-deep: #1a1f41;
+  --sage: #c9cce0;
+  --sage-soft: #ecedf5;
+  --gold-soft: #e8d7ad;
+  --gold-pale: #f7f0df;
+  --success: #b9822c;
+  --shadow: 0 18px 55px rgba(26, 31, 65, .10);
+  --shadow-soft: 0 8px 30px rgba(26, 31, 65, .07);
+}
+input[type="checkbox"], input[type="radio"] { accent-color: var(--brass); }
+
+html body { background: var(--paper) !important; color: var(--ink); font-family: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif; }
+h1, h2, h3 { font-family: "Instrument Serif", Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: -0.01em; color: var(--ink); }
+a { color: var(--forest); }
+
+/* Header */
+html body header { background: var(--stage) !important; border-bottom: 1px solid rgba(255, 255, 255, .08) !important; }
+html body header .brand, html body header .brand strong, html body header .back { color: #fff !important; }
+html body header .brand small { color: var(--on-stage-muted) !important; }
+html body header .links a:not(.btn) { color: #d4d7ea !important; }
+html body header .links a:not(.btn):hover, html body header .links a.active { color: #fff !important; }
+
+/* Buttons exakt wie auf der Startseite */
+html body .btn, html body button.btn, html body a.btn {
+  border-radius: 999px !important; font-weight: 600 !important; font-family: inherit;
+  background-image: none !important; box-shadow: none !important; text-shadow: none !important;
+}
+/* Hauptbutton: Gold */
+html body .btn.primary, html body a.btn.primary, html body button.btn.primary, html body .btn-primary {
+  background: var(--brass) !important; background-color: var(--brass) !important;
+  border: 1.5px solid var(--brass) !important; color: var(--brass-ink) !important;
+}
+html body .btn.primary:hover, html body .btn-primary:hover { background: var(--brass-hover) !important; border-color: var(--brass-hover) !important; }
+/* Zweitbutton: Rahmen in Dunkelblau */
+html body .btn:not(.primary):not(.danger):not(.btn-primary) {
+  background: transparent !important; background-color: transparent !important;
+  border: 1.5px solid var(--stage) !important; color: var(--stage) !important;
+}
+html body .btn:not(.primary):not(.danger):not(.btn-primary):hover { background: var(--stage) !important; color: var(--on-stage) !important; }
+/* Auf dunklem Grund heller Rahmen */
+html body .page-hero .btn:not(.primary):not(.danger), html body header .btn:not(.primary):not(.danger) {
+  border-color: var(--on-stage) !important; color: var(--on-stage) !important;
+}
+html body .page-hero .btn:not(.primary):not(.danger):hover { background: var(--on-stage) !important; color: var(--stage) !important; }
+
+/* Kleine Überschriften */
+.eyebrow { color: var(--brass) !important; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
+
+/* Seitenkopf wie der Hero der Startseite */
+html body .page-hero { background: var(--stage) !important; color: var(--on-stage); }
+html body .page-hero h1 { color: var(--on-stage) !important; }
+html body .page-hero p { color: var(--on-stage-muted) !important; }
+
+/* Flächen und Karten */
+html body .section.soft { background: var(--card) !important; border-block: 1px solid var(--line); }
+.form-card, .auth-card, .modal-card, .box, .info, .sidebar, .dashboard-banner, .calendar-side, .card {
+  background: var(--card) !important; border-color: var(--line) !important;
+}
+.avatar { background: var(--brass-soft) !important; color: var(--brass) !important; }
+html body .tab.active, html body .tab[aria-selected="true"], html body .filter.active, html body .filter:hover { background: var(--brass) !important; color: var(--brass-ink) !important; border-color: var(--brass) !important; }
+html body .calendar-cell.today { border-color: var(--brass) !important; }
+html body .calendar-cell.today .calendar-day { background: var(--brass) !important; color: var(--brass-ink) !important; }
+html body .calendar-event-pill { background: var(--gold-pale) !important; color: var(--stage) !important; }
+html body .event-datebox { background: var(--stage) !important; color: var(--on-stage) !important; }
+html body .tag { background: var(--sage-soft) !important; color: var(--stage) !important; }
+
+/* Formulare */
+input, textarea, select { border-color: var(--line); }
+input:focus, textarea:focus, select:focus { outline: 2px solid var(--brass); outline-offset: 1px; border-color: var(--brass); }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; }
+
+/* Footer */
+html body footer { background: var(--stage) !important; color: var(--on-stage-muted) !important; border-top: 0 !important; }
+html body footer a { color: var(--on-stage) !important; }
+
+</style><link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+<style>
+.legal-entwurf{background:#fff4dc;border:1px solid #e8c98a;border-radius:14px;padding:12px 16px;margin:0 0 24px;font-size:.95rem;color:#5b4515}
+mark.ergaenzen{background:#ffe7a3;color:#5b4515;padding:0 4px;border-radius:4px}
+.card h3{font-family:Georgia,serif;font-weight:500;font-size:1.2rem;margin:22px 0 6px}
+.card p+p{margin-top:10px}.card table{border-collapse:collapse;margin:10px 0}.card td{padding:4px 14px 4px 0;vertical-align:top;color:var(--muted)}
+.kf label{display:block;font-weight:600;margin:16px 0 6px;color:var(--ink)}.kf input[type=text],.kf input[type=email],.kf input[type=date],.kf textarea{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.kf .wahl{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:8px 0;color:var(--ink)}.kf .wahl input{margin-top:6px}
+.kf button{margin-top:22px;padding:14px 26px;border:0;border-radius:999px;background:var(--forest,#2f5244);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.kf button:disabled{opacity:.6}.kf .fehler{color:#a2321f;margin-top:12px}.kf-ok{background:#eaf5ee;border:1px solid #b9dcc5;border-radius:16px;padding:18px 20px;margin-top:10px}
+</style></head><body>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="index.html#oekosystem">Zukunftsfelder</a>
+      <a href="mitgliedschaft.html">Mitgliedschaft</a>
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" data-konto>Login</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="index.html#oekosystem">Zukunftsfelder</a>
+        <a href="mitgliedschaft.html">Mitgliedschaft</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" data-konto>Login</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<main><div class="container"><div class="card"><h1>Verträge hier kündigen</h1>
+<p>Hier kannst du deine OIKANIA-Mitgliedschaft kündigen, auch ohne dich einzuloggen. Nach dem Absenden siehst du sofort eine Bestätigung mit Datum und Uhrzeit, und wir schicken dir die Bestätigung zusätzlich per E-Mail.</p>
+<form class="kf" id="kf" novalidate>
+<label>Welche Art der Kündigung?</label>
+<span class="wahl"><input type="radio" name="art" value="ordentlich" id="artO" checked><label for="artO" style="all:unset">Ordentliche Kündigung</label></span>
+<span class="wahl"><input type="radio" name="art" value="ausserordentlich" id="artA"><label for="artA" style="all:unset">Außerordentliche Kündigung aus wichtigem Grund</label></span>
+<div id="grundBox" hidden><label for="grund">Grund der außerordentlichen Kündigung *</label><textarea id="grund" name="grund" rows="3" maxlength="2000"></textarea></div>
+<label for="vertrag">Welchen Vertrag möchtest du kündigen? *</label>
+<span class="wahl"><input type="radio" name="vertrag" value="OIKANIA Premium-Mitgliedschaft" id="vP" checked><label for="vP" style="all:unset">OIKANIA Premium-Mitgliedschaft</label></span>
+<span class="wahl"><input type="radio" name="vertrag" value="OIKANIA Community-Mitgliedschaft (Konto löschen)" id="vC"><label for="vC" style="all:unset">OIKANIA Community-Mitgliedschaft (Konto löschen)</label></span>
+<label for="name">Vor- und Nachname *</label><input type="text" id="name" name="name" autocomplete="name" maxlength="120" required>
+<label for="email">E-Mail-Adresse deines Kontos *</label><input type="email" id="email" name="email" autocomplete="email" maxlength="200" required>
+<label for="kennung">Kundennummer oder Zahlungsreferenz (optional)</label><input type="text" id="kennung" name="kennung" maxlength="200">
+<label>Zu wann möchtest du kündigen?</label>
+<span class="wahl"><input type="radio" name="zeitpunkt" value="naechstmoeglich" id="zN" checked><label for="zN" style="all:unset">Zum nächstmöglichen Zeitpunkt</label></span>
+<span class="wahl"><input type="radio" name="zeitpunkt" value="datum" id="zD"><label for="zD" style="all:unset">Zu einem bestimmten Datum</label></span>
+<div id="datumBox" hidden><input type="date" id="datum" name="datum" aria-label="Kündigungsdatum"></div>
+<input type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<button type="submit" id="kfKnopf">Jetzt kündigen</button>
+<p class="fehler" id="kfFehler" hidden></p>
+</form>
+<div class="kf-ok" id="kfOk" hidden></div>
+<p style="margin-top:22px;font-size:.92rem">Du kannst auch formlos per E-Mail an <a href="mailto:info@oikania.com">info@oikania.com</a> kündigen. Hinweise zur Laufzeit findest du in den <a href="agb.html">AGB</a>.</p>
+<script>
+(function(){
+  var f=document.getElementById('kf'),ok=document.getElementById('kfOk'),fe=document.getElementById('kfFehler'),kn=document.getElementById('kfKnopf');
+  function sync(){document.getElementById('grundBox').hidden=!document.getElementById('artA').checked;document.getElementById('datumBox').hidden=!document.getElementById('zD').checked;}
+  f.addEventListener('change',sync);sync();
+  function wert(n){var e=f.querySelector('[name="'+n+'"]:checked')||f.elements[n];return e?String(e.value||'').trim():'';}
+  function txt(el,t){var p=document.createElement('p');p.textContent=t;el.appendChild(p);}
+  f.addEventListener('submit',async function(ev){
+    ev.preventDefault();fe.hidden=true;
+    var d={art:wert('art'),grund:wert('grund'),vertrag:wert('vertrag'),name:wert('name'),email:wert('email'),kennung:wert('kennung'),zeitpunkt:wert('zeitpunkt'),datum:wert('datum'),website:f.elements.website.value};
+    var fehlt=!d.name?'Bitte gib deinen Namen an.':!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email)?'Bitte gib eine gültige E-Mail-Adresse an.':(d.art==='ausserordentlich'&&!d.grund)?'Bitte nenne den Grund der außerordentlichen Kündigung.':(d.zeitpunkt==='datum'&&!d.datum)?'Bitte wähle ein Datum.':'';
+    if(fehlt){fe.textContent=fehlt;fe.hidden=false;return;}
+    kn.disabled=true;kn.textContent='Wird gesendet …';
+    try{
+      var r=await fetch('kuendigung-senden.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      var j=await r.json().catch(function(){return{};});
+      if(!r.ok||!j.ok)throw new Error(j.fehler||'Senden fehlgeschlagen');
+      f.hidden=true;ok.hidden=false;ok.textContent='';
+      var h=document.createElement('h2');h.style.marginTop='0';h.textContent='Deine Kündigung ist eingegangen';ok.appendChild(h);
+      txt(ok,'Eingang: '+(j.zeit||new Date().toLocaleString('de-DE')));
+      txt(ok,'Vertrag: '+d.vertrag);
+      txt(ok,'Art: '+(d.art==='ausserordentlich'?'Außerordentliche Kündigung':'Ordentliche Kündigung'));
+      txt(ok,'Beendigung: '+(d.zeitpunkt==='datum'?'zum '+new Date(d.datum).toLocaleDateString('de-DE'):'zum nächstmöglichen Zeitpunkt'));
+      txt(ok,'Wir haben dir eine Bestätigung an '+d.email+' geschickt. Bitte speichere oder drucke diese Seite für deine Unterlagen.');
+      ok.scrollIntoView({behavior:'smooth',block:'start'});
+    }catch(e){var m=e.message||'Fehler';fe.textContent=/info@/.test(m)?m:m+'. Du kannst auch per E-Mail an info@oikania.com kündigen.';fe.hidden=false;kn.disabled=false;kn.textContent='Jetzt kündigen';}
+  });
+})();
+</script>
+</div></div></main><footer><div class="container"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">© 2026 MIND ENERGY INC. · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · <a href="agb.html">AGB</a> · <a href="widerruf.html">Widerruf</a> · <a href="kuendigung.html">Verträge hier kündigen</a></div></footer><script src="assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+</body></html>

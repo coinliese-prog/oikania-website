@@ -7,7 +7,8 @@ AuthName "OIKANIA Testserver"
 # Pfad ggf. anpassen: pfad.php im Browser aufrufen, angezeigten Pfad + /.htpasswd eintragen
 AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd
 # Ohne Passwort offen (Heiko, 29.12.2026): Umfrage, Registrierung/Login samt Bestätigungs-Ziel, Rechtstexte und assets/
-SetEnvIf Request_URI "^/(umfrage|login|mein-profil|premium|reset-password|datenschutz|impressum)\.html$" oik_offen
+SetEnvIf Request_URI "^/(umfrage|login|mein-profil|premium|reset-password|datenschutz|impressum|agb|widerruf|kuendigung)\.html$" oik_offen
+SetEnvIf Request_URI "^/kuendigung-senden\.php$" oik_offen
 SetEnvIf Request_URI "^/assets/" oik_offen
 <RequireAny>
   Require env oik_offen
@@ -30,4 +31,10 @@ SetEnvIf Request_URI "^/assets/" oik_offen
 <IfModule mod_headers.c>
   Header set X-Robots-Tag "noindex, nofollow"
   Header set Cache-Control "no-cache, must-revalidate"
+  # Sicherheits-Header (29.12.2026, gehören auch auf oikania.com)
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
 </IfModule>
