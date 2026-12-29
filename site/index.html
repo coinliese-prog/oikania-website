@@ -834,7 +834,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 <script src="assets/konto.js?v=20261117-1"></script>
 <script src="assets/partner-werden.js?v=20261229-2"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
-<script src="assets/werber.js?v=20261228-2"></script><script src="assets/programme.js?v=20261228-10"></script><script src="assets/startseite-empfehler.js?v=20261228-4"></script>
+<script src="assets/werber.js?v=20261229-1"></script><script src="assets/programme.js?v=20261228-10"></script><script src="assets/startseite-empfehler.js?v=20261228-4"></script>
 <script>
 // Entwurf 2027: „Was möchtest du bewegen?“ + Ökosystem-Kreis (aus Heikos Entwurf, an echte Seiten angebunden)
 (function () {
@@ -864,15 +864,16 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   });
   function sinFn(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / REIHE.length; return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) }; }
   function ext(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
+  var aktWelt = 'menschen', aktZiel = 'menschen';
   function welt(id) {
-    var w = W[id];
+    var w = W[id]; aktWelt = id;
     document.querySelectorAll('.e27-knoten').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
     detail.innerHTML = '<p class="tag">' + w.tag + '</p><h3>' + w.name + '</h3><p>' + w.text + '</p><p>Im Ökosystem mit: <b>' + w.partner + '</b></p>' +
       '<a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a>' +
       (w.live ? '<div class="live"><b>' + w.live[0] + ' · live erleben:</b> ' + w.live[1] + '<br><a href="' + Z + '" target="_blank" rel="noopener">Zum Zoom-Raum →</a> · <a href="veranstaltungen.html">Alle Veranstaltungen</a></div>' : '');
   }
   function ziel(id) {
-    var w = W[id];
+    var w = W[id]; aktZiel = id;
     document.querySelectorAll('.e27-ziel').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
     weg.innerHTML = '<h3>Dein Weg: ' + w.name + '</h3><p>' + w.text + '</p><div class="links"><a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a><a class="btn btn-ghost" href="#oekosystem">Im Ökosystem ansehen</a></div>';
     welt(id);
@@ -880,6 +881,35 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   kreis.addEventListener('click', function (e) { var b = e.target.closest('.e27-knoten'); if (b) welt(b.dataset.welt); });
   document.querySelector('.e27-ziele').addEventListener('click', function (e) { var b = e.target.closest('.e27-ziel'); if (b) ziel(b.dataset.welt); });
   ziel('menschen');
+
+  // Empfehlungslinks: VOLTAG (Stromtarife & Speicher) und Novaro (Geldkreislauf & Cashback) laufen über den Link
+  // des Mitglieds, das empfohlen hat (?ref=… oder persönliche Landingpage, gemerkt von werber.js), sonst über OIKANIA.
+  // Die Links trägt das Mitglied in „Meine Einkommensströme“ ein (RPC empfehler_reflinks, SQL 20261229_empfehler-reflinks.sql).
+  function prog(id) { return (window.OIKANIA_PROGRAMM && window.OIKANIA_PROGRAMM(id)) || {}; }
+  function novaroZiel(link) { var m = String(link || '').match(/(?:Account\/Start\/|Account\/Email\/|[?&]ref=)([A-Za-z0-9]{6,40})/); return m ? 'https://home.novaro.vip/landing/index.html?ref=' + m[1] : link; }
+  function linksSetzen(voltag, novaro, name) {
+    if (voltag) W.energie.url = 'https://voltag.oikania.com/?ref_link=' + encodeURIComponent(voltag) + (name ? '&name=' + encodeURIComponent(name) : '');
+    if (novaro) W.geld.url = novaroZiel(novaro);
+    var w0 = aktWelt; ziel(aktZiel); welt(w0);
+  }
+  linksSetzen(prog('voltag').url, prog('novaro').url, '');
+  var c = window.OIKANIA_CONFIG || {};
+  function empfehlerLaden() {
+    var wer = window.OIKANIA_WERBER && window.OIKANIA_WERBER();
+    if (!wer || !c.SUPABASE_URL || !c.SUPABASE_ANON_KEY) return false;
+    fetch(c.SUPABASE_URL + '/rest/v1/rpc/empfehler_reflinks', { method: 'POST', body: JSON.stringify({ p_ref: wer }),
+      headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (d) {
+        if (!Array.isArray(d) || !d.length) return;
+        var l = {}; d.forEach(function (x) { l[x.programm] = x.reflink; });
+        if (!l.voltag && !l.novaro) return;
+        linksSetzen(l.voltag, l.novaro, d[0].anzeigename || '');
+      }).catch(function () {});
+    return true;
+  }
+  // Persönliche Landingpage (?m=…): der Empfehler wird erst nach dem Laden der Landingpage gemerkt
+  if (!empfehlerLaden() && /[?&]m=/.test(location.search)) setTimeout(empfehlerLaden, 1800);
 })();
 // Bühne: Punktwolke + wechselnde Paare „Sucht – Bietet – Neue Verbindung“
 (function () {
