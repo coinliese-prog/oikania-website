@@ -7,7 +7,7 @@ AuthName "OIKANIA Testserver"
 # Pfad ggf. anpassen: pfad.php im Browser aufrufen, angezeigten Pfad + /.htpasswd eintragen
 AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd
 # Ohne Passwort offen (Heiko, 29.12.2026): Umfrage, Registrierung/Login samt Bestätigungs-Ziel, Rechtstexte und assets/
-SetEnvIf Request_URI "^/(umfrage|login|mein-profil|reset-password|datenschutz|impressum)\.html$" oik_offen
+SetEnvIf Request_URI "^/(umfrage|login|mein-profil|premium|reset-password|datenschutz|impressum)\.html$" oik_offen
 SetEnvIf Request_URI "^/assets/" oik_offen
 <RequireAny>
   Require env oik_offen

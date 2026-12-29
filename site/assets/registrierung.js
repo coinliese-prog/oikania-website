@@ -22,7 +22,7 @@
   // Stufe: Community (dauerhaft kostenlos) oder Premium (199 €/Jahr), vorgewählt über ?stufe=premium
   var STUFE_TEXT = {
     community: 'Du startest kostenlos und kannst jederzeit auf Premium wechseln.',
-    premium: 'Du registrierst dich zuerst kostenlos. Die Bezahlung für Premium wird gerade eingerichtet. Wir melden uns bei dir, bis dahin nutzt du alle Community-Funktionen.'
+    premium: 'Du registrierst dich zuerst kostenlos und bestätigst deine E-Mail-Adresse. Der Link in der E-Mail führt dich direkt zur sicheren Bezahlung von Premium (199 € im Jahr) über Stripe.'
   };
   function stufe() { var r = document.querySelector('input[name="stufe"]:checked'); return r ? r.value : 'community'; }
   function stufeHinweis() { $('stufeHinweis').textContent = STUFE_TEXT[stufe()]; }
@@ -70,6 +70,8 @@
       });
       // Bestätigungslink führt auf die Seite, auf der man sich registriert hat (Testserver statt oikania.com)
       if (/(^|\.)oikania\.info$/i.test(location.hostname)) a.options.emailRedirectTo = location.origin + '/mein-profil.html';
+      // Premium gewählt: nach der Bestätigung direkt auf die Premium-Seite mit dem Bezahl-Knopf (Heiko, 29.12.)
+      if (stufe() === 'premium') a.options.emailRedirectTo = location.origin + '/premium.html';
       return orig(a).then(function (r) {
         if (r && r.error && /sending confirmation/i.test(r.error.message || '')) {
           try { r.error.message = 'Die Bestätigungs-E-Mail konnte gerade nicht verschickt werden. Bitte versuche es später noch einmal oder schreib uns an info@oikania.com.'; } catch (e) {}
