@@ -368,6 +368,8 @@ footer a:hover { color: var(--on-stage); }
 .e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: 1; transform: scale(.96); background: #e6e8f0; }
 @media (max-width: 560px) { .e27-karte { font-size: 13.5px; padding: 11px 12px; width: 46%; } .e27-verbindung { font-size: 15px; width: 64%; margin-left: -32%; } }
 @media (prefers-reduced-motion: reduce) { .e27-karte, .e27-linien path { transition: none; } }
+.e27-karte span { transition: opacity .45s ease; }
+.e27-buehne.wechsel .e27-karte span { opacity: 0; }
 /* Anordnung 2 (Heiko 29.12. 12:14): Verbindung oben, Sucht/Bietet mittig und größer */
 .e27-karte { width: 42%; max-width: 270px; padding: 18px 20px; font-size: 17.5px; border-radius: 18px; }
 .e27-karte b { font-size: 12.5px; }
@@ -1039,7 +1041,15 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   var i = 0;
   function setze(n) { t.sucht.textContent = PAARE[n][0]; t.bietet.textContent = PAARE[n][1]; t.verbindung.textContent = PAARE[n][2]; }
   function phase(p) { b.classList.remove('p1', 'p2', 'p3', 'p4'); if (p) b.classList.add('p' + p); }
-  if (reduce) { setze(0); phase(4); }
+  if (reduce) {
+    // „Bewegung reduzieren“ (z. B. iPhone-Einstellung): keine Bewegung, aber die Paare wechseln sanft per Überblendung
+    setze(0); phase(4);
+    setInterval(function () {
+      if (document.hidden) return;
+      b.classList.add('wechsel');
+      setTimeout(function () { i = (i + 1) % PAARE.length; setze(i); b.classList.remove('wechsel'); }, 450);
+    }, 5000);
+  }
   else {
     (function runde() {
       setze(i); phase(0);
