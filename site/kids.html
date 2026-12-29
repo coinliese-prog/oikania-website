@@ -185,6 +185,8 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; back
 @media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
 
 /* Menschen */
+.kc-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 22px; margin-bottom: 26px; }
+.kc-karten > .vk { max-width: 360px; }
 .people { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
 .person { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
 .avatar { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-weight: 700; font-size: 16px; overflow: hidden; }
@@ -221,6 +223,7 @@ section[id] { scroll-margin-top: 140px; }
 .menu-panel .soon{margin-left:0}
 </style>
 <link rel="stylesheet" href="assets/menue.css?v=20261118-1">
+<link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
@@ -408,21 +411,20 @@ section[id] { scroll-margin-top: 140px; }
         </div>
       </div>
 
-      <div class="sub-head"><h3>Deine Ansprechpartner</h3></div>
-      <div class="people">
-        <article class="person"><span class="avatar" aria-hidden="true">SF</span><div><h3>Sandra Isabell Frenzel</h3><p class="role"><b>OIKANIA KIDS</b></p><div class="buttons"><a class="btn btn-gold" href="https://kristallsein.eu/ueber-mich/" rel="noopener">Website</a><a class="btn btn-ghost" href="mailto:sandra.isabell@kristallsein.eu">E-Mail</a><a class="btn btn-ghost" href="tel:+491787600392">+49 178 7600392</a></div></div></article>
-        <article class="person"><span class="avatar" aria-hidden="true">MB</span><div><h3>Matthias Bühler</h3><p class="role"><b>OIKANIA CARE</b></p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=OIKANIA%20CARE%20f%C3%BCr%20Matthias%20B%C3%BChler">E-Mail über OIKANIA</a></div></div></article>
-      </div>
-
       <div class="sub-head" id="partner">
         <h3>Projektpaten und Unterstützer</h3>
         <p class="lead">Projektpaten begleiten die Vorhaben vor Ort. Partner und Unterstützer bringen ihr Wissen, ihre Kontakte und ihre Erfahrung ein.</p>
       </div>
+      <!-- Visitenkarten aus dem Mitgliederbereich (Supabase, Tabelle visitenkarten); Klick öffnet das Profil.
+           Die Kacheln mit data-vk-id sind der Ersatz, falls die Karten nicht geladen werden können. -->
+      <div class="kc-karten" id="kc-karten" hidden></div>
       <div class="people">
-        <article class="person"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Krämer</h3><p class="role">OIKANIA und Structura</p><div class="buttons"><a class="btn btn-gold" href="https://www.nadja-kraemer.de/" rel="noopener">Website</a><a class="btn btn-ghost" href="mailto:kontakt@nadja-kraemer.de">E-Mail</a><a class="btn btn-ghost" href="https://wa.me/4915167479774" rel="noopener">WhatsApp</a></div></div></article>
-        <article class="person"><span class="avatar" aria-hidden="true">LR</span><div><h3>Lavanya Raj</h3><p class="role">Structura Handelspartnerin</p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=Anfrage%20f%C3%BCr%20Lavanya%20Raj">E-Mail über OIKANIA</a></div></div></article>
+        <article class="person" data-vk-id="ab35b91a-1b5c-419f-b0fb-7c08fc2edc26"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Krämer</h3><p class="role">OIKANIA und Structura</p><div class="buttons"><a class="btn btn-gold" href="https://www.nadja-kraemer.de/" rel="noopener">Website</a><a class="btn btn-ghost" href="mailto:kontakt@nadja-kraemer.de">E-Mail</a><a class="btn btn-ghost" href="https://wa.me/4915167479774" rel="noopener">WhatsApp</a></div></div></article>
+        <article class="person" data-vk-id="c0bdebfa-4585-4260-992b-46e1c858a983"><span class="avatar" aria-hidden="true">LR</span><div><h3>Lavanya Raj</h3><p class="role">Structura Handelspartnerin</p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=Anfrage%20f%C3%BCr%20Lavanya%20Raj">E-Mail über OIKANIA</a></div></div></article>
+        <article class="person" data-vk-id="6b3db90e-1ce6-47b7-94f9-d0f22aeebb58"><span class="avatar" aria-hidden="true">CB</span><div><h3>Carmen Brablec</h3><p class="role">Image-Sells</p><div class="buttons"><a class="btn btn-gold" href="https://www.image-sells.de/" rel="noopener">Website</a></div></div></article>
+        <article class="person" data-vk-id="ee61387e-5775-4ddd-84fa-dcb505b88367"><span class="avatar" aria-hidden="true">MP</span><div><h3>Manuela Pfeifer</h3><p class="role">Wegbereiterin für Wegbereiter</p><div class="buttons"><a class="btn btn-gold" href="mitglieder.html?p=ee61387e-5775-4ddd-84fa-dcb505b88367">Profil ansehen</a></div></div></article>
+        <article class="person"><span class="avatar" aria-hidden="true">MB</span><div><h3>Matthias Bühler</h3><p class="role"><b>OIKANIA CARE</b></p><div class="buttons"><a class="btn btn-gold" href="mailto:info@oikania.com?subject=OIKANIA%20CARE%20f%C3%BCr%20Matthias%20B%C3%BChler">E-Mail über OIKANIA</a></div></div></article>
         <article class="person"><span class="avatar" aria-hidden="true">NW<img src="https://pangera.net/wp-content/uploads/2022/11/Nadja-Witt-Human-Design.jpg" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Witt</h3><p class="role">Human Design Wissen Akademie</p><div class="buttons"><a class="btn btn-gold" href="https://de.linkedin.com/in/nadja-witt-a30307102" rel="noopener">LinkedIn</a></div></div></article>
-        <article class="person"><span class="avatar" aria-hidden="true">CB</span><div><h3>Carmen Brablec</h3><p class="role">Image-Sells</p><div class="buttons"><a class="btn btn-gold" href="https://www.image-sells.de/" rel="noopener">Website</a></div></div></article>
         <article class="person"><span class="avatar" aria-hidden="true">KI</span><div><h3>Klaus Irlenbusch</h3><p class="role">Unterstützer</p></div></article>
       </div>
     </div>
@@ -495,6 +497,30 @@ section[id] { scroll-margin-top: 140px; }
       var t0 = null, dauer = 1400;
       (function schritt(t) { t0 = t0 || t; var k = Math.min(1, (t - t0) / dauer), e = 1 - Math.pow(1 - k, 3);
         el.textContent = euro(k < 1 ? Math.round(d.summe * e) : d.summe); if (k < 1) requestAnimationFrame(schritt); })(performance.now());
+    })
+    .catch(function () {});
+})();
+</script>
+<script src="assets/visitenkarte.js?v=20261113-1"></script>
+<script>
+// KIDS & CARE: Visitenkarten der Projektpaten aus dem Mitgliederbereich, Klick öffnet das Profil
+(function () {
+  var IDS = ['ab35b91a-1b5c-419f-b0fb-7c08fc2edc26', 'c0bdebfa-4585-4260-992b-46e1c858a983', '6b3db90e-1ce6-47b7-94f9-d0f22aeebb58', 'ee61387e-5775-4ddd-84fa-dcb505b88367'];
+  var c = window.OIKANIA_CONFIG || {}, ziel = document.getElementById('kc-karten');
+  if (!ziel || !window.OIKANIA_VK || !c.SUPABASE_URL || !c.SUPABASE_ANON_KEY) return;
+  var url = c.SUPABASE_URL + '/rest/v1/visitenkarten?select=id,firma,name,bietet,vorlage,farbe,logo_url,bild_url&id=in.(' + IDS.join(',') + ')';
+  fetch(url, { headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY } })
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .then(function (d) {
+      if (!Array.isArray(d) || !d.length) return;
+      d.sort(function (a, b) { return IDS.indexOf(a.id) - IDS.indexOf(b.id); });
+      d.forEach(function (p) {
+        p.link = 'mitglieder.html?p=' + encodeURIComponent(p.id);
+        ziel.appendChild(window.OIKANIA_VK.render(p));
+        var ersatz = document.querySelector('.person[data-vk-id="' + p.id + '"]');
+        if (ersatz) ersatz.remove();
+      });
+      ziel.hidden = false;
     })
     .catch(function () {});
 })();
