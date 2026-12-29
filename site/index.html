@@ -361,7 +361,7 @@ footer a:hover { color: var(--on-stage); }
 .e27-buehne.p1 .e27-sucht, .e27-buehne.p2 .e27-sucht, .e27-buehne.p3 .e27-sucht, .e27-buehne.p4 .e27-sucht,
 .e27-buehne.p2 .e27-bietet, .e27-buehne.p3 .e27-bietet, .e27-buehne.p4 .e27-bietet { opacity: 1; transform: none; }
 .e27-buehne.p4 .e27-verbindung { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 8px rgba(214,160,72,.22), 0 22px 60px rgba(185,130,44,.55); }
-.e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: .82; transform: scale(.96); }
+.e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: 1; transform: scale(.96); background: #e6e8f0; }
 @media (max-width: 560px) { .e27-karte { font-size: 13.5px; padding: 11px 12px; width: 46%; } .e27-verbindung { font-size: 15px; width: 64%; margin-left: -32%; } }
 @media (prefers-reduced-motion: reduce) { .e27-karte, .e27-linien path { transition: none; } }
 /* Anordnung 2 (Heiko 29.12. 12:14): Verbindung oben, Sucht/Bietet mittig und größer */
@@ -1043,17 +1043,24 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   }
   // Punktwolke (wie auf der jetzigen Startseite, ohne die festen Linien)
   var c = document.getElementById('e27Spiral'); if (!c || !c.getContext) return;
-  var ctx = c.getContext('2d'), N = 520, GA = Math.PI * (3 - Math.sqrt(5)), box;
+  var ctx = c.getContext('2d'), N = 520, GA = Math.PI * (3 - Math.sqrt(5)), box, LIT = [37, 112, 203, 288, 341, 417, 466];
   function size() { var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); box = r; }
   size(); window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
   function draw(tm) {
     var w = box.width, h = box.height, cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.48, rot = tm * 0.00005;
+    var pulse = (Math.sin(tm * 0.0012) + 1) / 2, pts = [];
     ctx.clearRect(0, 0, w, h);
     for (var k = 0; k < N; k++) {
-      var r = R * Math.sqrt(k / N), a = k * GA + rot;
-      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.92, 0.8 + 2.2 * (1 - k / N), 0, Math.PI * 2);
+      var r = R * Math.sqrt(k / N), a = k * GA + rot, x = cx + r * Math.cos(a), y = cy + r * Math.sin(a) * 0.92;
+      pts.push([x, y]);
+      ctx.beginPath(); ctx.arc(x, y, 0.8 + 2.2 * (1 - k / N), 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(238,244,239,' + (0.18 + 0.5 * (1 - k / N)) + ')'; ctx.fill();
     }
+    // Verknüpfende goldene Punkte mit zarten Linien (wie auf der früheren Startseite)
+    ctx.strokeStyle = 'rgba(214,160,72,' + (0.22 + 0.3 * pulse) + ')'; ctx.lineWidth = 1; ctx.beginPath();
+    for (var m = 0; m < LIT.length; m++) { var p = pts[LIT[m]], q = pts[LIT[(m + 2) % LIT.length]]; ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); }
+    ctx.stroke();
+    for (var n = 0; n < LIT.length; n++) { var g = pts[LIT[n]]; ctx.beginPath(); ctx.arc(g[0], g[1], 3.5 + pulse * 2, 0, Math.PI * 2); ctx.fillStyle = '#d6a048'; ctx.fill(); }
   }
   if (reduce) { draw(0); return; }
   (function loop(tm) { draw(tm || 0); requestAnimationFrame(loop); })();
