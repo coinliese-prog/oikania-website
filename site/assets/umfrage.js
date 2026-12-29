@@ -41,6 +41,7 @@
     }).catch(function () {});
   }
 
+  var EINLADUNG = 'Hallo! 👋 Wir möchten Kindern gemeinsam eine wirklich bessere Zukunft ermöglichen, und dafür brauchen wir deine Sicht. Ob als Mutter oder Vater, Oma oder Opa, Lehrkraft, Erzieher*in, Trainer*in oder Nachbar*in: Du erlebst Kinder aus deiner ganz eigenen Rolle, und genau diese Erfahrung zählt. Nimm dir 3 Minuten und mach mit bei „1000 Stimmen. 1000 Möglichkeiten.“ von OIKANIA KIDS & CARE. Danke, dass du mithilfst! 💛';
   var basis = location.origin + location.pathname.replace(/[^/]*$/, '') + 'umfrage.html';
   var meinLink = ich ? basis + '?ref=' + ich : '';
   var teilenLink = meinLink || (werber ? basis + '?ref=' + werber : basis);
@@ -49,10 +50,13 @@
   if (ich) {
     $('mein-url').value = meinLink;
     $('mein-link').hidden = false;
+    $('mein-wa').href = 'https://wa.me/?text=' + encodeURIComponent(EINLADUNG + '\n\n' + meinLink);
     $('mein-kopieren').addEventListener('click', function () {
       var b = this;
-      (navigator.clipboard ? navigator.clipboard.writeText(meinLink) : Promise.reject()).catch(function () { $('mein-url').select(); document.execCommand('copy'); })
-        .then(function () { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Kopieren'; }, 2000); });
+      var text = EINLADUNG + '\n\n' + meinLink;
+      (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).catch(function () {
+        var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove();
+      }).then(function () { b.textContent = 'Kopiert ✓'; setTimeout(function () { b.textContent = 'Einladung kopieren'; }, 2000); });
     });
     if (token) fetch(c.SUPABASE_URL + '/rest/v1/rpc/meine_umfrage_stimmen', { method: 'POST', body: '{}', headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' } })
       .then(function (r) { return r.ok ? r.json() : null; })
@@ -120,9 +124,9 @@
 
   $('share').addEventListener('click', function () {
     var status = $('share-status');
-    var text = 'OIKANIA Kids & Care: 1000 Stimmen – 1000 Möglichkeiten. Was fehlt Kindern und Familien wirklich? Schenke uns deine Stimme!';
+    var text = EINLADUNG;
     var teilen = navigator.share ? navigator.share({ title: 'OIKANIA Kids & Care', text: text, url: teilenLink })
-      : navigator.clipboard.writeText(text + ' ' + teilenLink).then(function () { status.textContent = 'Einladung wurde kopiert.'; });
+      : navigator.clipboard.writeText(text + '\n\n' + teilenLink).then(function () { status.textContent = 'Einladung wurde kopiert.'; });
     teilen.catch(function () { status.textContent = 'Teilen wurde abgebrochen oder ist nicht möglich.'; });
   });
 })();

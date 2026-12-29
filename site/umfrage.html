@@ -6,8 +6,15 @@
 <title>1000 Stimmen – 1000 Möglichkeiten | OIKANIA Kids &amp; Care</title>
 <meta name="description" content="Was brauchen Kinder und Familien wirklich? Schenke OIKANIA KIDS &amp; CARE deine Stimme. Die Umfrage dauert etwa 3 Minuten.">
 <meta property="og:title" content="1000 Stimmen. 1000 Möglichkeiten. – OIKANIA KIDS &amp; CARE">
-<meta property="og:description" content="Was brauchen Kinder und Familien wirklich? Schenke uns deine Stimme.">
-<meta property="og:image" content="assets/umfrage-hero.webp">
+<meta property="og:description" content="Hilf mit, Kindern eine wirklich bessere Zukunft zu schenken. Deine Sicht zählt: Umfrage, 3 Minuten.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OIKANIA KIDS &amp; CARE">
+<meta property="og:image" content="https://oikania.info/assets/umfrage-vorschau.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="1000 Stimmen. 1000 Möglichkeiten. Familie mit Kindern und Großeltern im Garten">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon-2026.png">
 <style>
 :root{color-scheme:light;--green:#204d41;--ink:#173a32;--muted:#5a6d62;--cream:#fbf8f1;--gold:#dcb574;--line:#dddcd2;--white:#fff;--shadow:0 20px 60px #203e3212}
@@ -42,17 +49,19 @@ a.kc-brand{color:inherit;text-decoration:none;width:max-content}
 .kc-mein{display:grid;grid-template-columns:1fr minmax(280px,1.2fr);gap:12px 20px;align-items:center;background:#fff;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:14px;padding:16px 18px;margin:0 0 18px}
 .kc-mein p{margin:2px 0 0;font-size:14px;color:var(--muted)}.kc-mein-zeile{display:flex;gap:8px}
 .kc-mein input{flex:1;min-width:0;font:inherit;font-size:14px;padding:10px 12px;border:1px solid #c7cec3;border-radius:10px;background:#fcfcf9;color:var(--ink)}
-.kc-mein button{border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:650;padding:0 16px;cursor:pointer}
+.kc-wa{display:inline-flex;align-items:center;border-radius:10px;background:#25d366;color:#fff;font-weight:650;padding:0 14px;text-decoration:none;font-size:15px}.kc-mein-text{font-size:12px!important;margin-top:6px!important}
+.kc-mein button{font:inherit;font-size:15px;border:0;border-radius:10px;background:var(--green);color:#fff;font-weight:650;padding:0 16px;cursor:pointer}
 .kc-weiter{display:block;text-align:center;text-decoration:none;background:var(--gold);color:var(--ink);margin-bottom:10px}.kc-weiter:hover{background:#ecc78b}
 .kc-footer a{color:inherit}
-@media(max-width:760px){.kc-mein{grid-template-columns:1fr}}
+.kc-mein>div{min-width:0}
+@media(max-width:760px){.kc-mein{grid-template-columns:1fr}.kc-mein-zeile{flex-wrap:wrap}.kc-mein input{flex-basis:100%}.kc-mein button,.kc-wa{flex:1;justify-content:center;padding:11px 12px}}
 </style>
 </head>
 <body>
 <main class="kc-shell">
 <a class="kc-brand" href="index.html">OIKANIA <span>KIDS &amp; CARE</span></a>
 <div class="kc-einlader" id="einlader" hidden><span class="kc-ava" id="einlader-ava"></span><span>Eingeladen von <b id="einlader-name"></b></span></div>
-<div class="kc-mein" id="mein-link" hidden><div><strong>Dein persönlicher Umfrage-Link</strong><p>Jede Stimme über diesen Link wird dir zugeordnet. <span id="mein-zahl"></span></p></div><div class="kc-mein-zeile"><input id="mein-url" readonly aria-label="Dein persönlicher Umfrage-Link"><button type="button" id="mein-kopieren">Kopieren</button></div></div>
+<div class="kc-mein" id="mein-link" hidden><div><strong>Dein persönlicher Umfrage-Link</strong><p>Jede Stimme über diesen Link wird dir zugeordnet. <span id="mein-zahl"></span></p></div><div><div class="kc-mein-zeile"><input id="mein-url" readonly aria-label="Dein persönlicher Umfrage-Link"><button type="button" id="mein-kopieren">Einladung kopieren</button><a class="kc-wa" id="mein-wa" target="_blank" rel="noopener">WhatsApp</a></div><p class="kc-mein-text">Kopiert wird dieser Einladungstext mit deinem Link. In WhatsApp erscheint dazu automatisch das Vorschaubild.</p></div></div>
 <section class="kc-hero">
 <div class="kc-hero-content">
 <div class="kc-kicker">Deine Stimme zählt</div>
@@ -147,6 +156,6 @@ a.kc-brand{color:inherit;text-decoration:none;width:max-content}
 </main>
 <script src="assets/config.js"></script>
 <script src="assets/werber.js?v=20261228-2"></script>
-<script src="assets/umfrage.js?v=20261229-1"></script>
+<script src="assets/umfrage.js?v=20261229-2"></script>
 </body>
 </html>
