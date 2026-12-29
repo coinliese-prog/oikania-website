@@ -496,8 +496,9 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       <div class="section-head">
         <span class="label">Menschen hinter OIKANIA</span>
         <h2>Dein nächster Kontakt <em>kann alles verändern.</em></h2>
-        <p class="lead">Lerne die Founder von OIKANIA kennen – sowie Menschen, die unsere gemeinsame Vision begleiten.</p>
-        <p class="lead">Entdecke spannende Persönlichkeiten, wertvolle Angebote und überraschende Möglichkeiten zur Zusammenarbeit.</p>
+        <p class="lead">Lerne die Founder von OIKANIA und inspirierende Menschen kennen, die unsere gemeinsame Vision mitgestalten.</p>
+        <p class="lead">Werde selbst Teil der Community, mach deine Talente, Fähigkeiten und Angebote sichtbar und teile, was du suchst.</p>
+        <p class="lead">Knüpfe wertvolle Kontakte und entdecke neue Chancen für Zusammenarbeit und gemeinsames Wachstum.</p>
       </div>
       <div class="partners partners--founder" id="founder-grid" hidden></div>
       <div class="partners partners--wechsel" id="partner-grid" aria-live="off"></div>
@@ -853,6 +854,8 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   function mischen(l) { for (var i = l.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = l[i]; l[i] = l[j]; l[j] = t; } return l; }
   function zeigen(echte) {
     var founder = [], andere = [];
+    // Klick auf eine Karte öffnet das Profil im Mitgliederverzeichnis, nicht die eigene Website (Heiko 29.12.)
+    echte.forEach(function (p) { if (p.id) p.link = 'mitglieder.html?p=' + encodeURIComponent(p.id); });
     echte.forEach(function (p) { (FOUNDER.indexOf(p.id) >= 0 ? founder : andere).push(p); });
     founder.sort(function (a, b) { return FOUNDER.indexOf(a.id) - FOUNDER.indexOf(b.id); });
     if (fgrid) {
