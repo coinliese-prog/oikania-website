@@ -30,6 +30,8 @@ window.OIKANIA_PROGRAMME = [
           knopf: 'Jetzt Novaro entdecken',
           botschaft: 'Ich arbeite mit Novaro und empfehle es dir gern weiter. Bei Fragen bin ich für dich da.' } },
   { id: 'lebensfreude', name: 'Lebensfreude Plus', bereich: 'Gesundheit & Lebensfreude', farbe: '#6f8f6a', url: 'https://lebensfreude-steigern.de/',
+    // Kein Affiliate-Programm: der Link wird aus der Adresse der Landingpage gebaut (Heiko, 29.12.)
+    reflinkVorlage: 'https://lebensfreude-steigern.de/ratgeber/?von=oikania-{adresse}',
     text: 'Teile Produkte und Angebote rund um Gesundheit und Lebensfreude.',
     lp: { titel: 'Mehr Energie, Gesundheit und Lebensfreude',
           intro: 'Produkte und Angebote, die dir im Alltag guttun.',

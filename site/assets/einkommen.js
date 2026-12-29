@@ -56,8 +56,14 @@
   }
 
   // ---------- Generator ----------
+  // Partner ohne Affiliate-Programm (reflinkVorlage): Link = Vorlage mit der Adresse der Landingpage
+  function vorlageLink() {
+    var v = aktuell && aktuell.reflinkVorlage; if (!v) return '';
+    return v.replace('{adresse}', slugAus($('genSlug').value) || slugAus(profil.full_name || '') || 'mitglied');
+  }
   function schritt1Ok() { return /^https?:\/\/\S+$/i.test($('genRef').value.trim()); }
   function sperren() {
+    if (aktuell && aktuell.reflinkVorlage) $('genRef').value = vorlageLink();
     var ok = schritt1Ok();
     $('genSchritt2').classList.toggle('gesperrt', !ok);
     $('genSchritt2').querySelectorAll('input,textarea,button').forEach(function (el) { el.disabled = !ok; });
@@ -89,6 +95,9 @@
       ? (werberName ? 'Du wirst dabei ' + werberName + ' zugeordnet, der dich zu OIKANIA gebracht hat.' : 'Du wirst dabei OIKANIA zugeordnet.')
       : (p.oikaniaRef ? 'Du wirst dabei OIKANIA zugeordnet.' : '');
     $('genRef').value = meine[id] || '';
+    $('genRef').readOnly = !!p.reflinkVorlage;
+    $('genRef').title = p.reflinkVorlage ? 'Wird automatisch aus der Adresse deiner Seite gebaut.' : '';
+    if (p.reflinkVorlage) $('genWerberHinweis').textContent = p.name + ' hat kein eigenes Partnerprogramm. Dein Link wird automatisch aus der Adresse deiner Seite gebaut, so sieht ' + p.name + ', dass der Besuch von dir kommt.';
     // Neue Seite: Kontaktwege aus der zuletzt bearbeiteten Landingpage, sonst aus den Kontaktdaten im Profil
     var neu = !seite.slug, letzte = neu ? letzteSeite() : null, v = neu ? (letzte || {}) : seite;
     function wert(feld, ausProfil) { return neu ? (ausProfil || v[feld] || '') : (seite[feld] || ''); }
