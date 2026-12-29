@@ -365,6 +365,13 @@ footer a:hover { color: var(--on-stage); }
 .e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: .82; transform: scale(.96); }
 @media (max-width: 560px) { .e27-karte { font-size: 13.5px; padding: 11px 12px; width: 46%; } .e27-verbindung { font-size: 15px; width: 64%; margin-left: -32%; } }
 @media (prefers-reduced-motion: reduce) { .e27-karte, .e27-linien path { transition: none; } }
+/* Anordnung 2 (Heiko 29.12. 12:14): Verbindung oben, Sucht/Bietet mittig und größer */
+.e27-karte { width: 42%; max-width: 270px; padding: 18px 20px; font-size: 17.5px; border-radius: 18px; }
+.e27-karte b { font-size: 12.5px; }
+.e27-sucht { left: 5%; top: 50%; right: auto; text-align: left; }
+.e27-bietet { right: 5%; top: 50%; left: auto; text-align: left; }
+.e27-verbindung { top: 10%; width: 56%; max-width: 330px; margin-left: calc(-1 * min(28%, 165px)); font-size: 18.5px; padding: 20px 22px; transform: translateY(-14px) scale(.92); }
+@media (max-width: 560px) { .e27-karte { font-size: 14.5px; padding: 12px 13px; width: 45%; } .e27-sucht { left: 2%; } .e27-bietet { right: 2%; } .e27-verbindung { font-size: 15.5px; width: 70%; margin-left: -35%; } }
 
 </style>
 <link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
@@ -471,7 +478,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       </div>
       <div class="e27-buehne" aria-label="So verbindet OIKANIA: Eine Person sucht, eine andere bietet, OIKANIA stellt die Verbindung her.">
         <canvas id="e27Spiral" aria-hidden="true"></canvas>
-        <svg class="e27-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" id="e27L1" d="M20 30 Q 24 60 46 68"/><path pathLength="100" id="e27L2" d="M80 30 Q 76 60 54 68"/></svg>
+        <svg class="e27-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" id="e27L1" d="M27 50 Q 30 34 46 30"/><path pathLength="100" id="e27L2" d="M73 50 Q 70 34 54 30"/></svg>
         <div class="e27-karte e27-sucht"><b>Sucht</b><span data-t="sucht">Partner für ein neues Projekt</span></div>
         <div class="e27-karte e27-bietet"><b>Bietet</b><span data-t="bietet">Erfahrung und Umsetzungskraft</span></div>
         <div class="e27-karte e27-verbindung"><b>Neue Verbindung · über OIKANIA</b><span data-t="verbindung">Gemeinsam umsetzen</span></div>
