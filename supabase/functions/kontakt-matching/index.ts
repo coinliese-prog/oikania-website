@@ -6,13 +6,15 @@
 // Secrets (Supabase → Edge Functions → Secrets):
 //   ANTHROPIC_API_KEY   API-Schlüssel aus der Claude Console
 //   MATCHING_SECRET     beliebiges langes Passwort, dasselbe steht im Zeitplan-SQL
+//   MATCHING_MODELL     optional, z. B. claude-opus-5-6 (ohne Eintrag: claude-haiku-5-5)
 // SUPABASE_URL und SUPABASE_SERVICE_ROLE_KEY stellt Supabase automatisch bereit.
 // Beim Anlegen „Verify JWT“ ausschalten (Aufruf kommt vom Zeitplan mit MATCHING_SECRET).
 
 import Anthropic from "npm:@anthropic-ai/sdk";
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const MODELL = "claude-opus-5-6";
+// Modell: über das Secret MATCHING_MODELL umstellbar (z. B. claude-opus-5-6), Standard ist Claude Haiku 5.5
+const MODELL = Deno.env.get("MATCHING_MODELL") || "claude-haiku-5-5";
 const VORSCHLAEGE = 3;
 const GRUPPE = 10;        // so viele Mitglieder pro KI-Anfrage
 const TEXT_MAX = 1200;    // Zeichen je „Ich biete“ / „Ich suche“ (lange Profile werden gekürzt)
@@ -82,8 +84,8 @@ async function gruppeBerechnen(
   const antwort = await client.beta.messages.create({
     model: MODELL,
     max_tokens: 16000,
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
+    // Ersatzmodell bei einer Ablehnung gibt es serverseitig nur für Opus/Sonnet/Fable, nicht für Haiku
+    ...(MODELL.includes("haiku") ? {} : { betas: ["server-side-fallback-2026-07-01"], fallbacks: "default" }),
     output_config: { effort: "medium", format: { type: "json_schema", schema: SCHEMA } },
     system: SYSTEM,
     messages: [{
