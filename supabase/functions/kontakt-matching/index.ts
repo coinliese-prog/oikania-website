@@ -19,7 +19,7 @@ const VORSCHLAEGE = 3;
 const GRUPPE = 10;        // so viele Mitglieder pro KI-Anfrage
 const TEXT_MAX = 1200;    // Zeichen je „Ich biete“ / „Ich suche“ (lange Profile werden gekürzt)
 
-type Mitglied = { id: string; name: string; bietet: string; sucht: string; oeffentlich: boolean };
+type Mitglied = { id: string; kurz: string; name: string; bietet: string; sucht: string; oeffentlich: boolean };
 
 function kuerzen(t: unknown): string {
   const s = String(t ?? "").replace(/\*\*/g, "").replace(/\s+/g, " ").trim();
@@ -78,7 +78,7 @@ async function gruppeBerechnen(
   client: Anthropic, partnerListe: string, ziele: Mitglied[], bisher: Map<string, string[]>,
 ): Promise<Ergebnis[]> {
   const zielText = ziele.map((m) =>
-    `ID: ${m.id}\nName: ${m.name}\nIch biete: ${m.bietet}\nIch suche: ${m.sucht}\nbisher: ${(bisher.get(m.id) ?? []).join(", ") || "–"}`
+    `ID: ${m.kurz}\nName: ${m.name}\nIch biete: ${m.bietet}\nIch suche: ${m.sucht}\nbisher: ${(bisher.get(m.id) ?? []).join(", ") || "–"}`
   ).join("\n\n");
 
   const antwort = await client.beta.messages.create({
@@ -122,45 +122,65 @@ Deno.serve(async (req) => {
   const alle: Mitglied[] = (profile ?? [])
     .filter((p: any) => !p.admin_gesperrt && kuerzen(p.offering) && kuerzen(p.looking_for))
     .map((p: any) => ({
-      id: p.id, name: String(p.full_name ?? "").trim() || "Mitglied",
+      id: p.id, kurz: "", name: String(p.full_name ?? "").trim() || "Mitglied",
       bietet: kuerzen(p.offering), sucht: kuerzen(p.looking_for), oeffentlich: !!p.is_public,
     }));
+  // Kurze IDs (M1, M2 …) statt langer UUIDs: die KI kann sie nicht verwechseln
+  alle.forEach((m, i) => { m.kurz = "M" + (i + 1); });
+  const nachKurz = new Map(alle.map((m) => [m.kurz, m.id]));
   // Vorgeschlagen werden nur Mitglieder, die im Verzeichnis sichtbar sind.
   const partner = alle.filter((m) => m.oeffentlich);
   const partnerIds = new Set(partner.map((m) => m.id));
   if (partner.length < 2) return new Response(JSON.stringify({ ok: true, hinweis: "zu wenige Profile" }));
 
-  const partnerListe = partner.map((m) => `ID: ${m.id}\nName: ${m.name}\nIch biete: ${m.bietet}\nIch suche: ${m.sucht}`).join("\n\n");
+  const partnerListe = partner.map((m) => `ID: ${m.kurz}\nName: ${m.name}\nIch biete: ${m.bietet}\nIch suche: ${m.sucht}`).join("\n\n");
 
   const { data: alt } = await db.from("kontakt_vorschlaege").select("fuer, partner");
   const bisher = new Map<string, string[]>();
-  for (const r of alt ?? []) bisher.set(r.fuer, [...(bisher.get(r.fuer) ?? []), r.partner]);
-
-  const gruppen: Mitglied[][] = [];
-  for (let i = 0; i < alle.length; i += GRUPPE) gruppen.push(alle.slice(i, i + GRUPPE));
+  const kurzVon = new Map(alle.map((m) => [m.id, m.kurz]));
+  for (const r of alt ?? []) {
+    const k = kurzVon.get(r.partner);
+    if (k) bisher.set(r.fuer, [...(bisher.get(r.fuer) ?? []), k]);
+  }
 
   const zeilen: any[] = [];
   const fertig = new Set<string>();
   const fehler: string[] = [];
-  const ergebnisse = await Promise.allSettled(gruppen.map((g) => gruppeBerechnen(client, partnerListe, g, bisher)));
-  ergebnisse.forEach((e, i) => {
-    if (e.status === "rejected") { fehler.push(`Gruppe ${i + 1}: ${e.reason}`); return; }
-    for (const erg of e.value) {
-      if (!alle.some((m) => m.id === erg.fuer)) continue;
+
+  function auswerten(liste: Ergebnis[]) {
+    for (const erg of liste) {
+      const fuer = nachKurz.get(String(erg.fuer).trim());
+      if (!fuer || fertig.has(fuer)) continue;
       const gesehen = new Set<string>();
       const gueltig = (erg.vorschlaege ?? [])
-        .filter((v) => partnerIds.has(v.partner) && v.partner !== erg.fuer && !gesehen.has(v.partner) && gesehen.add(v.partner))
+        .map((v) => ({ ...v, partner: nachKurz.get(String(v.partner).trim()) ?? "" }))
+        .filter((v) => partnerIds.has(v.partner) && v.partner !== fuer && !gesehen.has(v.partner) && gesehen.add(v.partner))
         .slice(0, VORSCHLAEGE);
       if (!gueltig.length) continue;
-      fertig.add(erg.fuer);
+      fertig.add(fuer);
       gueltig.forEach((v, j) => zeilen.push({
-        fuer: erg.fuer, rang: j + 1, partner: v.partner,
+        fuer, rang: j + 1, partner: v.partner,
         prozent: Math.max(0, Math.min(100, Math.round(Number(v.prozent) || 0))),
         grund: String(v.grund ?? "").slice(0, 240),
         erstellt_am: new Date().toISOString(),
       }));
     }
-  });
+  }
+
+  async function runde(ziele: Mitglied[], groesse: number, name: string) {
+    const gruppen: Mitglied[][] = [];
+    for (let i = 0; i < ziele.length; i += groesse) gruppen.push(ziele.slice(i, i + groesse));
+    const erg = await Promise.allSettled(gruppen.map((g) => gruppeBerechnen(client, partnerListe, g, bisher)));
+    erg.forEach((e, i) => {
+      if (e.status === "rejected") fehler.push(`${name} ${i + 1}: ${e.reason}`);
+      else auswerten(e.value);
+    });
+  }
+
+  await runde(alle, GRUPPE, "Gruppe");
+  // Wer in der ersten Runde nichts bekommen hat, wird in kleineren Gruppen noch einmal versucht
+  const fehlt = alle.filter((m) => !fertig.has(m.id));
+  if (fehlt.length) await runde(fehlt, 4, "Nachlauf");
 
   // Nur Mitglieder mit neuen Vorschlägen werden ersetzt; bei einem Fehler bleiben die alten stehen.
   if (fertig.size) {
@@ -171,7 +191,7 @@ Deno.serve(async (req) => {
     if (ins.error) fehler.push(`Speichern: ${ins.error.message}`);
   }
 
-  return new Response(JSON.stringify({ ok: !fehler.length, mitglieder: alle.length, mit_vorschlaegen: fertig.size, fehler }), {
+  return new Response(JSON.stringify({ ok: !fehler.length, modell: MODELL, mitglieder: alle.length, mit_vorschlaegen: fertig.size, fehler }), {
     headers: { "Content-Type": "application/json" },
   });
 });
