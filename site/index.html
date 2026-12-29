@@ -292,7 +292,8 @@ footer a:hover { color: var(--on-stage); }
 .e27-foto figcaption span { padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 600; }
 @media (max-width: 900px) { .e27-hero .hero-grid { grid-template-columns: 1fr; } }
 
-.e27-ziele { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+.e27-ziele { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+@media (max-width: 1100px) and (min-width: 901px) { .e27-ziele { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 900px) { .e27-ziele { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .e27-ziel { display: flex; align-items: center; gap: 12px; text-align: left; padding: 18px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 15.5px/1.3 var(--body); cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
 .e27-ziel span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-size: 16px; }
@@ -537,10 +538,10 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     <div class="wrap">
       <div class="section-head">
         <span class="label">Dein persönlicher Einstieg</span>
-        <h2>Was möchtest du <em>bewegen?</em></h2>
-        <p class="lead">Wähle, was dich gerade am meisten interessiert. Wir zeigen dir, wo du bei OIKANIA anfängst.</p>
+        <h2>Was wünschst du dir gerade <em>am meisten?</em></h2>
+        <p class="lead">Wähle das Thema, das dich gerade beschäftigt, und entdecke, welche Lösungen und Möglichkeiten OIKANIA dir bietet.</p>
       </div>
-      <div class="e27-ziele" role="group" aria-label="Was möchtest du bewegen?">
+      <div class="e27-ziele" role="group" aria-label="Was wünschst du dir gerade am meisten?">
         <button type="button" class="e27-ziel" data-welt="menschen"><span aria-hidden="true">◎</span>Die richtigen Menschen finden</button>
         <button type="button" class="e27-ziel" data-welt="ki"><span aria-hidden="true">✳</span>Mein Unternehmen digitalisieren</button>
         <button type="button" class="e27-ziel" data-welt="geld"><span aria-hidden="true">↗</span>Geld und Wirtschaft neu denken</button>
@@ -549,6 +550,8 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
         <button type="button" class="e27-ziel" data-welt="sichtbar"><span aria-hidden="true">◉</span>Sichtbarkeit gewinnen</button>
         <button type="button" class="e27-ziel" data-welt="foerderung"><span aria-hidden="true">↔</span>Mein Unternehmen fördern lassen</button>
         <button type="button" class="e27-ziel" data-welt="kids"><span aria-hidden="true">♥</span>Gutes für Kinder tun</button>
+        <button type="button" class="e27-ziel" data-welt="einkommen"><span aria-hidden="true">€</span>Ein zusätzliches Einkommen aufbauen</button>
+        <button type="button" class="e27-ziel" data-welt="events"><span aria-hidden="true">✦</span>Gemeinsam Events erleben</button>
       </div>
       <div class="e27-weg" id="e27Weg" aria-live="polite"></div>
     </div>
@@ -996,7 +999,9 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     geld:      { k: 'Geldkreislauf & Cashback', icon: '↗', tag: 'Deine wirtschaftlichen Möglichkeiten', name: 'Geldkreislauf & Cashback', text: 'Neue Ansätze im Zahlungsverkehr, die Händler und Verbraucher verbinden. Cashback und Vorteile hängen vom jeweiligen Angebot ab.', partner: 'NOVARO', url: '#live', cta: 'Zur Novaro-Vorstellung', live: ['Dienstag', 'NOVARO Vorstellung'] },
     sichtbar:  { k: 'Sichtbarkeit & Empfehlungen', icon: '◉', tag: 'Deine Reichweite', name: 'Sichtbarkeit & Empfehlungen', text: 'Zeig, was du kannst, finde passende Kontakte und lass aus Empfehlungen neue Möglichkeiten entstehen. Mit Premium erscheint deine Visitenkarte auf der Startseite.', partner: 'OIKANIA Community', url: '#mitgliedschaft', cta: 'Mitgliedschaft ansehen', live: ['Freitag, 1× im Monat', 'OIKANIA Weinabend'] },
     foerderung:{ k: 'Förderung & Wachstum', icon: '↔', tag: 'Dein Unternehmen', name: 'Förderung & Wachstum', text: 'Prüfe in wenigen Minuten, welche Förderung für dein Unternehmen drin ist, zum Beispiel über BAFA oder INQA. Kostenlos und ohne Anmeldung.', partner: 'OIKANIA und Förderpartner', url: 'foerder-check.html', cta: 'Förder-Check starten' },
-    kids:      { k: 'Kids & Care', icon: '♥', tag: 'Unsere gemeinsame Verantwortung', name: 'OIKANIA KIDS & CARE', text: '1000 Stimmen, 1000 Möglichkeiten. Mit 1 € im Monat unterstützt die Gemeinschaft Kinderprojekte und soziale Projekte vor Ort.', partner: 'OIKANIA KIDS & CARE', url: 'kids.html', cta: 'KIDS & CARE entdecken' }
+    kids:      { k: 'Kids & Care', icon: '♥', tag: 'Unsere gemeinsame Verantwortung', name: 'OIKANIA KIDS & CARE', text: '1000 Stimmen, 1000 Möglichkeiten. Mit 1 € im Monat unterstützt die Gemeinschaft Kinderprojekte und soziale Projekte vor Ort.', partner: 'OIKANIA KIDS & CARE', url: 'kids.html', cta: 'KIDS & CARE entdecken' },
+    einkommen: { k: 'Zusätzliches Einkommen', icon: '€', tag: 'Deine Einkommensströme', name: 'Ein zusätzliches Einkommen aufbauen', text: 'Empfiehl Lösungen, von denen du selbst überzeugt bist, zum Beispiel VOLTAG, NOVARO oder OIKANIA. Mit deiner persönlichen Landingpage und deinem Empfehlungslink baust du dir Schritt für Schritt zusätzliche Einkommensströme auf.', partner: 'OIKANIA und Partner', url: 'login.html?registrieren', cta: 'Kostenlos Mitglied werden' },
+    events:    { k: 'Events & Begegnungen', icon: '✦', tag: 'Deine Begegnungen', name: 'Gemeinsam Events erleben', text: 'Lerne die Community live kennen: im wöchentlichen Online-Programm, bei Infoabenden und bei Treffen wie dem monatlichen Weinabend.', partner: 'OIKANIA Community', url: 'veranstaltungen.html', cta: 'Zu allen Events' },
   };
   var REIHE = ['menschen', 'ki', 'energie', 'freude', 'kids', 'foerderung', 'sichtbar', 'geld'];
   var kreis = document.querySelector('.e27-kreis'), detail = document.getElementById('e27Detail'), weg = document.getElementById('e27Weg');
