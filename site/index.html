@@ -887,13 +887,26 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   // Die Links trägt das Mitglied in „Meine Einkommensströme“ ein (RPC empfehler_reflinks, SQL 20261229_empfehler-reflinks.sql).
   function prog(id) { return (window.OIKANIA_PROGRAMM && window.OIKANIA_PROGRAMM(id)) || {}; }
   function novaroZiel(link) { var m = String(link || '').match(/(?:Account\/Start\/|Account\/Email\/|[?&]ref=)([A-Za-z0-9]{6,40})/); return m ? 'https://home.novaro.vip/landing/index.html?ref=' + m[1] : link; }
+  // VOLTAG-Seite liest name, tel, wa, tg, email und ref_link aus dem Link (wie empfehlung.js)
+  function voltagZiel(d) {
+    var u = new URLSearchParams();
+    function setze(k, v) { v = String(v || '').trim(); if (v) u.set(k, v); }
+    setze('name', d.anzeigename); setze('tel', d.telefon); setze('wa', String(d.whatsapp || '').replace(/\D/g, ''));
+    setze('tg', d.telegram); setze('email', d.email); setze('ref_link', d.reflink);
+    return 'https://voltag.oikania.com/?' + u.toString();
+  }
   function linksSetzen(voltag, novaro, name) {
-    if (voltag) W.energie.url = 'https://voltag.oikania.com/?ref_link=' + encodeURIComponent(voltag) + (name ? '&name=' + encodeURIComponent(name) : '');
+    if (voltag) W.energie.url = typeof voltag === 'object' ? voltagZiel(voltag) : voltagZiel({ anzeigename: name, reflink: voltag });
     if (novaro) W.geld.url = novaroZiel(novaro);
     var w0 = aktWelt; ziel(aktZiel); welt(w0);
   }
   linksSetzen(prog('voltag').url, prog('novaro').url, '');
   var c = window.OIKANIA_CONFIG || {};
+  function rpc(n, body) {
+    return fetch(c.SUPABASE_URL + '/rest/v1/rpc/' + n, { method: 'POST', body: JSON.stringify(body),
+      headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' } })
+      .then(function (r) { return r.ok ? r.json() : []; });
+  }
   function empfehlerLaden() {
     var wer = window.OIKANIA_WERBER && window.OIKANIA_WERBER();
     if (!wer || !c.SUPABASE_URL || !c.SUPABASE_ANON_KEY) return false;
@@ -902,9 +915,14 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       .then(function (r) { return r.ok ? r.json() : []; })
       .then(function (d) {
         if (!Array.isArray(d) || !d.length) return;
-        var l = {}; d.forEach(function (x) { l[x.programm] = x.reflink; });
+        var l = {}, slug = {}; d.forEach(function (x) { l[x.programm] = x.reflink; slug[x.programm] = x.slug; });
         if (!l.voltag && !l.novaro) return;
-        linksSetzen(l.voltag, l.novaro, d[0].anzeigename || '');
+        var name = d[0].anzeigename || '';
+        linksSetzen(l.voltag, l.novaro, name);
+        // Hat das Mitglied eine VOLTAG-Landingpage, kommen deren freigegebene Kontaktwege mit
+        if (l.voltag && slug.voltag) rpc('landingpage_oeffentlich', { p_programm: 'voltag', p_slug: slug.voltag }).then(function (lp) {
+          lp = Array.isArray(lp) ? lp[0] : lp; if (lp && lp.reflink) linksSetzen(lp, null, '');
+        }).catch(function () {});
       }).catch(function () {});
     return true;
   }
