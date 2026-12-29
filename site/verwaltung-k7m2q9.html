@@ -195,7 +195,7 @@ function geruest(){
   inhalt.innerHTML='<div class="adm-kopf"><div><div class="eyebrow">OIKANIA Verwaltung</div><h1>Partner verwalten</h1><p>Partner ausblenden, wieder einblenden oder endgültig löschen.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn small" href="'+(rolle==='superadmin'?'handbuch-superadmin-r9t3.html':'handbuch-admin-p4w8.html')+'">\ud83d\udcd6 Handbuch</a><span class="adm-rolle">'+(rolle==='superadmin'?'Super-Admin':'Admin')+'</span></div></div>'+
   '<section class="adm-karte" id="admTopf" style="margin:0 0 24px"><div class="eyebrow">KIDS &amp; CARE</div><h2>Spendenstand „Bisheriges Guthaben“</h2><p>Was hier steht, zeigt die Seite kids.html über dem Spenden-Knopf. Betrag und Anzahl aus PayPal übertragen und speichern.</p><div class="adm-topf"><label>Betrag im Topf (€)<input id="admTopfSumme" inputmode="decimal" placeholder="z. B. 1.250,00"></label><label>Anzahl Spenden<input id="admTopfAnzahl" type="number" min="0" step="1" placeholder="z. B. 42"></label><button class="btn primary" id="admTopfBtn" type="button">Speichern</button></div><div class="adm-topf-jetzt" id="admTopfJetzt">Wird geladen …</div></section>'+
   '<div class="adm-zahlen" id="admZahlen"></div>'+
-  '<div class="adm-werkzeuge"><input id="admSuche" type="search" placeholder="Name, Firma, E-Mail oder Ort suchen …"><select id="admFilter"><option value="alle">Alle Konten</option><option value="sichtbar">Sichtbar auf der Partner-Seite</option><option value="unvollstaendig">Sucht/Bietet fehlt</option><option value="gesperrt">Ausgeblendet durch Admin</option><option value="admins">Admins</option></select></div>'+
+  '<div class="adm-werkzeuge"><input id="admSuche" type="search" placeholder="Name, Firma, E-Mail oder Ort suchen …"><select id="admFilter"><option value="alle">Alle Konten</option><optgroup label="Mitgliedschaft"><option value="premium">★ Premium</option><option value="community">Community</option><option value="wunsch">Wünscht Premium</option></optgroup><optgroup label="Rollen"><option value="kids">KIDS-Team</option><option value="admins">Admins</option></optgroup><optgroup label="Sichtbarkeit"><option value="sichtbar">Sichtbar auf der Partner-Seite</option><option value="privat">Profil privat</option><option value="gesperrt">Ausgeblendet durch Admin</option></optgroup><optgroup label="Profil"><option value="unvollstaendig">Sucht/Bietet fehlt</option><option value="visitenkarte">Mit Visitenkarte</option><option value="ohnekarte">Ohne Visitenkarte</option><option value="angebote">Mit Angeboten</option><option value="veranstaltungen">Mit Veranstaltungen</option></optgroup></select></div>'+
   '<div class="adm-liste" id="admListe"></div>'+
   (rolle==='superadmin'?'<section class="adm-karte"><div class="eyebrow">Nur Super-Admin</div><h2>Admin-Rechte vergeben</h2><p>Die Person muss sich vorher auf oikania.com registriert haben. Admins können Partner ausblenden und löschen, aber keine Rechte vergeben.</p><div class="adm-rechte"><input id="admNeuMail" type="email" placeholder="E-Mail-Adresse des neuen Admins"><button class="btn primary" type="button" id="admNeuBtn">Zum Admin machen</button></div></section>':'');
   document.getElementById('admSuche').oninput=zeigen;
@@ -220,13 +220,17 @@ function istPremium(p){return !!(stufen&&stufen[p.id]&&stufen[p.id].aktiv)}
 function zahlen(){
   var z=[[alle.length,'Konten gesamt'],[alle.filter(sichtbar).length,'sichtbar auf der Partner-Seite'],[alle.filter(function(p){return !voll(p)&&!p.rolle}).length,'ohne Sucht/Bietet'],[alle.filter(function(p){return p.admin_gesperrt}).length,'ausgeblendet']];
   if(stufen)z.push([alle.filter(istPremium).length,'Premium-Mitglieder']);
+  if(kids)z.push([alle.filter(function(p){return kids[p.id]}).length,'im KIDS-Team']);
   document.getElementById('admZahlen').innerHTML=z.map(function(x){return '<div class="adm-zahl"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
 }
 function zeigen(){
   var q=(document.getElementById('admSuche').value||'').toLowerCase().trim(), f=document.getElementById('admFilter').value;
   var liste=alle.filter(function(p){
     var t=[p.full_name,p.company,p.email,p.location].join(' ').toLowerCase(); if(q&&t.indexOf(q)<0)return false;
-    if(f==='sichtbar')return sichtbar(p); if(f==='unvollstaendig')return !voll(p); if(f==='gesperrt')return p.admin_gesperrt; if(f==='admins')return !!p.rolle; return true});
+    if(f==='sichtbar')return sichtbar(p); if(f==='unvollstaendig')return !voll(p); if(f==='gesperrt')return p.admin_gesperrt; if(f==='admins')return !!p.rolle;
+    if(f==='premium')return istPremium(p); if(f==='community')return !istPremium(p); if(f==='wunsch')return !!(stufen&&stufen[p.id]&&stufen[p.id].wunsch==='premium');
+    if(f==='kids')return !!(kids&&kids[p.id]); if(f==='privat')return !p.is_public&&!p.admin_gesperrt;
+    if(f==='visitenkarte')return !!p.hat_visitenkarte; if(f==='ohnekarte')return !p.hat_visitenkarte; if(f==='angebote')return p.angebote>0; if(f==='veranstaltungen')return p.veranstaltungen>0; return true});
   var box=document.getElementById('admListe');
   if(!liste.length){box.innerHTML='<div class="adm-hinweis">Keine passenden Konten.</div>';return}
   box.innerHTML=liste.map(function(p){
