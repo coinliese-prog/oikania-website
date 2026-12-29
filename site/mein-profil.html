@@ -141,10 +141,11 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="setup-warning">Supabase ist noch nicht konfiguriert. Trage URL und Publishable/Anon Key in <b>assets/config.js</b> ein.</div>
 <div class="dashboard-banner"><div><div class="eyebrow">Deine Sichtbarkeit im Netzwerk</div><h2>Mach dein Profil lebendig.</h2><p>Mit einem guten Profilbild, einem klaren „Suche/Biete“-Profil und konkreten Angeboten wird dein Auftritt im OIKANIA-Netzwerk deutlich greifbarer und einladender.</p></div><div class="dashboard-banner-visual"><img src="assets/nadja-portrait.png" alt="Nadja Krämer"><span class="photo-label">Gemeinsam. Offen. Verbunden.</span></div></div>
 <div class="dashboard-grid"><aside class="sidebar"><div class="me"><div class="avatar" id="sideAvatar">OI</div><strong id="sideName">OIKANIA Mitglied</strong><small id="sideRole"></small></div>
-<div class="side-menu"><a href="#basis">✦ Mein Profil</a><a href="#visitenkarte">▭ Visitenkarte</a><a href="#vernetzung">◎ Vernetzungsprofil</a><a href="#angebote">◇ Meine Angebote</a><a href="#veranstaltungen">▣ Veranstaltungen</a><a href="#kontakt">⌁ Kontaktdaten</a><a href="mitglieder.html">♙ Mitglieder entdecken</a><a href="einkommen.html">✧ Meine Einkommensströme</a></div>
+<div class="side-menu"><a href="#basis">✦ Mein Profil</a><a href="#kontaktvorschlaege" style="display:none">✺ Kontakt-Vorschläge</a><a href="#visitenkarte">▭ Visitenkarte</a><a href="#vernetzung">◎ Vernetzungsprofil</a><a href="#angebote">◇ Meine Angebote</a><a href="#veranstaltungen">▣ Veranstaltungen</a><a href="#kontakt">⌁ Kontaktdaten</a><a href="mitglieder.html">♙ Mitglieder entdecken</a><a href="einkommen.html">✧ Meine Einkommensströme</a></div>
 <a class="btn primary" id="backofficeBtn" href="#" style="display:flex;justify-content:center;margin-top:14px;width:100%">Mein Backoffice ↗</a>
 <div class="help" style="margin-top:16px">Angemeldet als:<br><span id="accountEmail"></span></div></aside>
 <div class="content">
+<section class="form-card" id="kontaktvorschlaege" style="display:none"><div class="kv-kopf"><div><span class="kv-ki">✦ KI-Matching</span><h2>Deine Kontakt-Vorschläge</h2><p class="kv-stand">Jeden Morgen wählt die OIKANIA-KI drei Mitglieder aus, die zu deinem „Ich biete“ und „Ich suche“ am besten passen.</p></div></div><div class="kv-liste"></div></section>
 <section class="form-card" id="basis"><h2>Basisdaten</h2><p>Deine digitale OIKANIA-Visitenkarte.</p>
 <div class="pflicht-hinweis"><b>Wichtig:</b> Bitte fülle alle Felder mit <span class="pflicht">*</span> aus (Name, Was suche ich?, Was biete ich?, E-Mail und Telefon). Erst dann wird dein Profil auf der Partner-Seite angezeigt.</div>
 <div class="upload-row"><div class="avatar" id="avatarBox">OI</div><div style="flex:1;min-width:220px"><label>Profilbild</label><input id="avatarFile" type="file" accept="image/*"><button class="btn small" style="margin-top:8px" onclick="uploadAvatar()">Bild hochladen</button><div class="help">Quadratisch, ideal 400 × 400 px oder größer, JPG oder PNG, max. 3 MB. Ohne Bild werden deine Initialen gezeigt.</div><button class="btn small" type="button" id="avatarEntfernen" hidden style="margin-top:8px">Profilbild löschen</button></div></div>
@@ -212,6 +213,6 @@ html body footer a { color: var(--on-stage) !important; }
  };
 })();
 </script>
-<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261229-2"></script><script src="assets/stufen.js?v=20261228-4"></script>
+<script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/partner-werden.js?v=20261229-2"></script><script src="assets/kontakt-vorschlaege.js?v=20261229-1"></script><script src="assets/stufen.js?v=20261228-4"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 </body></html>
