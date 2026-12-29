@@ -119,16 +119,17 @@
       // Schritt 4: im Backoffice (Struktura) anmelden, über den Empfehlungslink des Empfehlers.
       // Geht nur, wenn das SQL 20261228_mitgliedsstufen.sql (partner_reflinks) da ist.
       if (r[4] && !r[4].error && Array.isArray(r[4].data)) {
-        bo = { eigen: '', empfehler: '', werberLink: '', werberName: '' };
+        bo = { eigen: '', empfehler: '', werberLink: '', werberName: '', angemeldet: false };
         r[4].data.forEach(function (x) {
           if (x.programm === 'struktura') bo.eigen = x.reflink;
           if (x.programm === 'empfehler-struktura') bo.empfehler = x.reflink;
+          if (x.programm === 'backoffice-ok') bo.angemeldet = true; // Häkchen „Ich habe mich angemeldet“ (Heiko, 29.12.)
         });
         if (r[5] && !r[5].error && Array.isArray(r[5].data)) r[5].data.forEach(function (x) {
           if (x.werber_name) bo.werberName = x.werber_name;
           if (x.programm === 'struktura' && x.reflink && x.quelle === 'werber') bo.werberLink = x.reflink;
         });
-        punkte.push({ ok: voll(bo.eigen), titel: 'Im Backoffice anmelden', text: 'Dein Zugang zu Kundenverwaltung und KI-Werkzeugen. Die Anmeldung läuft über den Empfehlungslink deines Empfehlers.', backoffice: true, los: 'Jetzt anmelden' });
+        punkte.push({ ok: bo.angemeldet || voll(bo.eigen), titel: 'Im Backoffice anmelden', text: 'Dein Zugang zu Kundenverwaltung und KI-Werkzeugen. Die Anmeldung läuft über den Empfehlungslink deines Empfehlers.', backoffice: true, los: 'Jetzt anmelden' });
       }
       zeichnen(punkte);
     }
@@ -171,10 +172,11 @@
                   : '<span>Du wirst ' + esc(wer) + ' zugeordnet. Hat dich jemand anderes empfohlen, trag hier seinen Link ein.</span>') +
             '<input type="url" data-bo-empf placeholder="https://…" value="' + esc(fest ? bo.werberLink : bo.empfehler) + '"' + (fest ? ' readonly style="background:#f1f2f6;color:#4f5470;cursor:not-allowed"' : '') + '>' +
             '<button type="button" class="pw-los pw-bo-los" data-bo-reg>Zur Backoffice-Anmeldung ↗</button></div>' +
-          '<div class="pw-bo-schritt"><b>2. Dein eigener Empfehlungslink aus dem Backoffice</b>' +
-            '<span>Nach der Anmeldung findest du ihn in deinem Backoffice. Damit werden deine eigenen Empfehlungen dir zugeordnet.</span>' +
-            '<input type="url" data-bo-eigen placeholder="https://…" value="' + esc(bo.eigen) + '">' +
-            '<button type="button" class="pw-los pw-bo-los" data-bo-speichern>Speichern</button></div>' +
+          '<div class="pw-bo-schritt"><b>2. Anmeldung abgeschlossen?</b>' +
+            (x.ok ? '<span>Erledigt. Du bist im Backoffice angemeldet.</span>'
+                  : '<span>Wenn du dich im Backoffice registriert hast, hake diesen Schritt hier ab.</span>' +
+                    '<button type="button" class="pw-los pw-bo-los" data-bo-fertig>✓ Ich habe mich im Backoffice angemeldet</button>') +
+            '<span style="margin-top:6px">Deinen eigenen Empfehlungslink aus dem Backoffice brauchst du erst später: Du trägst ihn unter <a href="einkommen.html">✧ Meine Einkommensströme</a> ein, wenn du deine persönliche OIKANIA-Landingpage erstellst.</span></div>' +
         '</div></li>';
     }
     async function boSpeichern(programm, wert) {
@@ -197,10 +199,9 @@
         window.open(ziel, '_blank', 'noopener');
         return;
       }
-      if (e.target.closest('[data-bo-speichern]')) {
-        var eigen = box.querySelector('[data-bo-eigen]').value.trim();
-        if (!istLink(eigen)) { meldung('Bitte deinen Link komplett mit https:// eintragen.'); return; }
-        if (await boSpeichern('struktura', eigen)) { meldung('Gespeichert. Willkommen im Backoffice!'); laden(); }
+      if (e.target.closest('[data-bo-fertig]')) {
+        var genutzt = istLink(bo.werberLink) ? bo.werberLink : (bo.empfehler || STRUKTURA_OIKANIA);
+        if (await boSpeichern('backoffice-ok', genutzt)) { meldung('Super, willkommen im Backoffice!'); laden(); }
         else meldung('Speichern hat nicht geklappt. Bitte später noch einmal versuchen.');
         return;
       }
