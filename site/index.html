@@ -213,9 +213,13 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; back
 /* Startseite: erste Reihe Founder (fest), darunter 6 Karten im Wechsel */
 .partners[hidden] { display: none; }
 .partners--founder { margin-bottom: 34px; padding-bottom: 34px; border-bottom: 1px solid rgba(185,130,44,.25); }
-.partners--wechsel > .vk { transition: opacity .6s ease; }
-.partners--wechsel.ist-blende > .vk { opacity: 0; }
-@media (prefers-reduced-motion: reduce) { .partners--wechsel > .vk { transition: none; } }
+/* Laufband der Mitgliederkarten (Heiko 29.12.): langsam, Pause bei Maus/Antippen, bei „Bewegung reduzieren“ zum Wischen */
+.partners--wechsel { display: block; overflow: hidden; margin-inline: calc(50% - 50vw); padding: 10px 0 18px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+.lauf-spur { display: flex; gap: 28px; width: max-content; will-change: transform; }
+.lauf-spur > .vk { flex: none; width: 320px; }
+@media (max-width: 560px) { .lauf-spur > .vk { width: 270px; } .lauf-spur { gap: 18px; } }
+.partners--wechsel.wischen { overflow-x: auto; scroll-snap-type: x mandatory; -webkit-mask-image: none; mask-image: none; padding-inline: var(--gut); }
+.partners--wechsel.wischen .lauf-spur > .vk { scroll-snap-align: start; }
 .offer-box { margin-top: 34px; display: grid; grid-template-columns: 1fr auto; gap: 20px 32px; align-items: center; padding: 26px 30px; border-radius: 20px; border: 1.5px solid var(--brass); background: var(--paper); }
 .offer-box .price { font-family: var(--display); font-size: clamp(30px, 3.4vw, 40px); line-height: 1.1; }
 .offer-box .price em { color: var(--brass); }
@@ -836,7 +840,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   }).catch(function () {});
 })();
 
-// Partner-Visitenkarten: erste Reihe Founder (Henry, Nadja, Heiko), darunter 6 Karten im Wechsel (alle 12 Sekunden)
+// Partner-Visitenkarten: erste Reihe Founder (Henry, Nadja, Heiko), darunter alle Premium-Karten als Laufband
 (function () {
   var fgrid = document.getElementById('founder-grid'), grid = document.getElementById('partner-grid'), src = document.getElementById('partner-data');
   if (!grid || !window.OIKANIA_VK) return;
@@ -854,26 +858,31 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       founder.forEach(function (p) { fgrid.appendChild(window.OIKANIA_VK.render(p)); });
       fgrid.hidden = !founder.length;
     }
-    // Echte Partner zuerst; solange es weniger als 6 gibt, kommen die Beispiele mit in den Wechsel
+    // Echte Partner zuerst; solange es weniger als 6 gibt, kommen die Beispiele mit ins Laufband
     var pool = mischen(andere);
     if (pool.length < ANZAHL) pool = pool.concat(mischen(beispiele.slice()));
-    var pos = 0;
-    function fuellen() {
-      grid.textContent = '';
-      for (var i = 0; i < Math.min(ANZAHL, pool.length); i++) grid.appendChild(window.OIKANIA_VK.render(pool[(pos + i) % pool.length]));
-    }
-    fuellen();
-    if (pool.length <= ANZAHL || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    var pause = false;
+    grid.textContent = '';
+    var spur = document.createElement('div'); spur.className = 'lauf-spur'; grid.appendChild(spur);
+    var ruhig = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    pool.forEach(function (p) { spur.appendChild(window.OIKANIA_VK.render(p)); });
+    if (ruhig || pool.length < 2) { grid.classList.add('wischen'); return; }
+    // Zweite Runde anhängen, damit das Band nahtlos weiterläuft
+    pool.forEach(function (p) { var k = window.OIKANIA_VK.render(p); k.setAttribute('aria-hidden', 'true'); k.querySelectorAll('a,button').forEach(function (x) { x.tabIndex = -1; }); spur.appendChild(k); });
+    var TEMPO = 55; // Pixel pro Sekunde: eine Karte braucht etwa 6 Sekunden über den Bildschirm
+    var x = 0, letzte = 0, pause = false, halb = 0;
+    function messen() { halb = spur.scrollWidth / 2; }
+    messen(); window.addEventListener('resize', messen); window.addEventListener('load', messen);
     grid.addEventListener('mouseenter', function () { pause = true; });
     grid.addEventListener('mouseleave', function () { pause = false; });
     grid.addEventListener('focusin', function () { pause = true; });
     grid.addEventListener('focusout', function () { pause = false; });
-    setInterval(function () {
-      if (pause || document.hidden) return;
-      grid.classList.add('ist-blende');
-      setTimeout(function () { pos = (pos + ANZAHL) % pool.length; fuellen(); grid.classList.remove('ist-blende'); }, 600);
-    }, TAKT);
+    var tippZeit = null;
+    grid.addEventListener('touchstart', function () { pause = true; clearTimeout(tippZeit); }, { passive: true });
+    grid.addEventListener('touchend', function () { clearTimeout(tippZeit); tippZeit = setTimeout(function () { pause = false; }, 4000); }, { passive: true });
+    (function schritt(t) {
+      if (letzte && !pause && !document.hidden && halb) { x -= TEMPO * Math.min(0.05, (t - letzte) / 1000); if (-x >= halb) x += halb; spur.style.transform = 'translateX(' + x + 'px)'; }
+      letzte = t; requestAnimationFrame(schritt);
+    })(0);
   }
   var c = window.OIKANIA_CONFIG || {};
   if (!c.SUPABASE_URL || !c.SUPABASE_ANON_KEY || /DEIN|PROJEKT-REF/.test(c.SUPABASE_URL)) { zeigen([]); return; }
