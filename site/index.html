@@ -279,6 +279,99 @@ footer a:hover { color: var(--on-stage); }
 .links .soon{position:absolute;left:50%;bottom:100%;margin:0 0 3px;transform:translateX(-50%);font-size:10px;padding:0 6px}
 .menu-panel a:has(.soon){white-space:nowrap;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:3px}
 .menu-panel .soon{margin-left:0}
+/* ===== Entwurf 2027: Kombination aus Heikos Entwurf und der jetzigen Startseite ===== */
+.e27-hero .hero-grid { grid-template-columns: 1fr 1fr; }
+.e27-hero h1 { font-size: clamp(42px, 5.6vw, 76px); }
+.e27-foto { margin: 0; position: relative; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(0,0,0,.35); min-width: 0; }
+.e27-foto img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.e27-foto figcaption { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; gap: 8px; padding: 16px; background: linear-gradient(transparent, rgba(10,12,30,.75)); }
+.e27-foto figcaption span { padding: 7px 13px; border-radius: 999px; background: rgba(255,255,255,.14); backdrop-filter: blur(6px); color: #fff; font-size: 13px; font-weight: 600; }
+@media (max-width: 900px) { .e27-hero .hero-grid { grid-template-columns: 1fr; } }
+
+.e27-ziele { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 8px; }
+@media (max-width: 900px) { .e27-ziele { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.e27-ziel { display: flex; align-items: center; gap: 12px; text-align: left; padding: 18px 18px; border-radius: 18px; border: 1px solid var(--line); background: var(--card); color: var(--ink); font: 600 15.5px/1.3 var(--body); cursor: pointer; transition: border-color .15s, transform .15s, background .15s; }
+.e27-ziel span { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-size: 16px; }
+.e27-ziel:hover { border-color: var(--brass); transform: translateY(-2px); }
+.e27-ziel[aria-pressed="true"] { border-color: var(--brass); background: var(--brass-soft); }
+.e27-ziel[aria-pressed="true"] span { background: var(--brass); color: #fff; }
+.e27-weg { margin-top: 18px; padding: 24px 26px; border-radius: 22px; background: var(--card); border-left: 5px solid var(--brass); display: grid; gap: 8px; }
+.e27-weg h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: 28px; }
+.e27-weg p { margin: 0; color: var(--muted); }
+.e27-weg .links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+
+.e27-oeko { background: var(--stage); color: var(--on-stage); }
+.e27-oeko .lead { color: var(--on-stage-muted); }
+.e27-oeko-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); gap: 36px; align-items: center; }
+@media (max-width: 900px) { .e27-oeko-grid { grid-template-columns: 1fr; } }
+.e27-kreis { position: relative; aspect-ratio: 1 / 1; max-width: 560px; width: 100%; margin: 0 auto; }
+.e27-kreis:before { content: ""; position: absolute; inset: 15%; border-radius: 50%; border: 1px dashed rgba(185,130,44,.5); }
+.e27-mitte { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 30%; aspect-ratio: 1; border-radius: 50%; display: grid; place-content: center; text-align: center; background: radial-gradient(circle, #2a3061, #1a1f41); border: 2px solid var(--brass); box-shadow: 0 0 50px rgba(185,130,44,.35); }
+.e27-mitte b { font-size: clamp(14px, 2vw, 20px); letter-spacing: .12em; color: #fff; }
+.e27-mitte small { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.e27-knoten { position: absolute; transform: translate(-50%, -50%); width: 25%; min-height: 21%; padding: 8px; border-radius: 18px; border: 1px solid rgba(255,255,255,.16); background: rgba(255,255,255,.06); color: var(--on-stage); font: 600 clamp(11px, 1.35vw, 13.5px)/1.25 var(--body); display: grid; place-content: center; gap: 6px; text-align: center; cursor: pointer; transition: background .15s, border-color .15s, transform .15s; }
+.e27-knoten span { font-size: 20px; color: var(--brass); }
+.e27-knoten:hover { border-color: var(--brass); transform: translate(-50%, -50%) scale(1.04); }
+.e27-knoten[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #1a1407; }
+.e27-knoten[aria-pressed="true"] span { color: #1a1407; }
+.e27-detail { padding: 30px; border-radius: 26px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; }
+.e27-detail .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0; }
+.e27-detail h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); color: #fff; }
+.e27-detail p { margin: 0; color: var(--on-stage-muted); }
+.e27-detail .btn { justify-self: start; }
+.e27-detail .live { margin-top: 6px; padding: 14px 16px; border-radius: 14px; border-left: 3px solid var(--brass); background: rgba(0,0,0,.18); font-size: 14.5px; color: var(--on-stage); }
+.e27-detail .live a { color: var(--brass); font-weight: 600; }
+
+.e27-live-kopf { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.e27-woche { list-style: none; padding: 0; margin: 26px 0 14px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 1000px) { .e27-woche { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .e27-woche { grid-template-columns: 1fr; } }
+.e27-woche li { padding: 20px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 6px; align-content: start; }
+.e27-woche .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); }
+.e27-woche b { font-size: 17px; }
+.e27-woche span:not(.tag) { color: var(--muted); font-size: 14.5px; }
+.e27-woche small { margin-top: 6px; font-weight: 600; color: var(--ink); }
+.e27-woche .highlight { background: var(--stage); color: var(--on-stage); border-color: var(--brass); }
+.e27-woche .highlight span:not(.tag), .e27-woche .highlight small { color: var(--on-stage-muted); }
+.e27-live .fine a { color: inherit; }
+
+.e27-werte { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 900px) { .e27-werte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .e27-werte { grid-template-columns: 1fr; } }
+.e27-werte article { padding: 24px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); display: grid; gap: 8px; align-content: start; }
+.e27-werte article > span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-size: 18px; }
+.e27-werte h3 { margin: 4px 0 0; font-size: 18px; }
+.e27-werte p { margin: 0; color: var(--muted); font-size: 15px; }
+.e27-final .label { color: var(--brass); }
+.e27-final h2 { max-width: 20ch; }
+.e27-entwurf { position: fixed; right: 14px; bottom: 14px; z-index: 50; padding: 8px 14px; border-radius: 999px; background: #fff1c2; color: #6b4d00; font: 700 12.5px var(--body); box-shadow: 0 6px 20px rgba(0,0,0,.18); }
+/* Bühne „Sucht – Bietet – Neue Verbindung“ (Heiko 29.12.) */
+.e27-buehne { position: relative; aspect-ratio: 1 / 0.92; width: 100%; max-width: 620px; justify-self: center; min-width: 0; }
+.e27-buehne canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.e27-linien { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.e27-linien path { fill: none; stroke: #d6a048; stroke-width: .5; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; opacity: .9; stroke-width: .7; transition: stroke-dashoffset .9s ease; }
+.e27-buehne.p3 .e27-linien path, .e27-buehne.p4 .e27-linien path { stroke-dashoffset: 0; }
+.e27-karte { position: absolute; width: 40%; max-width: 240px; padding: 14px 16px; border-radius: 16px; background: rgba(255,255,255,.97); color: #171b34; font-size: 15px; line-height: 1.35; box-shadow: 0 16px 40px rgba(0,0,0,.32); opacity: 0; transform: translateY(14px) scale(.92); transition: opacity .5s ease, transform .5s cubic-bezier(.2,1.4,.4,1); }
+.e27-karte b { display: block; font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; color: #8a6020; margin-bottom: 4px; }
+.e27-karte span { display: block; font-weight: 600; }
+.e27-sucht { left: 0; top: 14%; }
+.e27-bietet { right: 0; top: 14%; text-align: right; }
+.e27-verbindung { left: 50%; top: 66%; width: 52%; max-width: 300px; text-align: center; background: #b9822c; color: #1a1407; margin-left: calc(-1 * min(26%, 150px)); padding: 18px 20px; font-size: 17px; }
+.e27-verbindung b { color: #1a1407; }
+.e27-buehne.p1 .e27-sucht, .e27-buehne.p2 .e27-sucht, .e27-buehne.p3 .e27-sucht, .e27-buehne.p4 .e27-sucht,
+.e27-buehne.p2 .e27-bietet, .e27-buehne.p3 .e27-bietet, .e27-buehne.p4 .e27-bietet { opacity: 1; transform: none; }
+.e27-buehne.p4 .e27-verbindung { opacity: 1; transform: scale(1.06); box-shadow: 0 0 0 8px rgba(214,160,72,.22), 0 22px 60px rgba(185,130,44,.55); }
+.e27-buehne.p4 .e27-sucht, .e27-buehne.p4 .e27-bietet { opacity: .82; transform: scale(.96); }
+@media (max-width: 560px) { .e27-karte { font-size: 13.5px; padding: 11px 12px; width: 46%; } .e27-verbindung { font-size: 15px; width: 64%; margin-left: -32%; } }
+@media (prefers-reduced-motion: reduce) { .e27-karte, .e27-linien path { transition: none; } }
+/* Anordnung 2 (Heiko 29.12. 12:14): Verbindung oben, Sucht/Bietet mittig und größer */
+.e27-karte { width: 42%; max-width: 270px; padding: 18px 20px; font-size: 17.5px; border-radius: 18px; }
+.e27-karte b { font-size: 12.5px; }
+.e27-sucht { left: 5%; top: 50%; right: auto; text-align: left; }
+.e27-bietet { right: 5%; top: 50%; left: auto; text-align: left; }
+.e27-verbindung { top: 10%; width: 56%; max-width: 330px; margin-left: calc(-1 * min(28%, 165px)); font-size: 18.5px; padding: 20px 22px; transform: translateY(-14px) scale(.92); }
+@media (max-width: 560px) { .e27-karte { font-size: 14.5px; padding: 12px 13px; width: 45%; } .e27-sucht { left: 2%; } .e27-bietet { right: 2%; } .e27-verbindung { font-size: 15.5px; width: 70%; margin-left: -35%; } }
+
 </style>
 <link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
 <link rel="stylesheet" href="assets/partner-werden.css?v=20261228-2">
@@ -365,55 +458,107 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 </header>
 
 <main>
-  <section class="hero" id="vision">
+  <section class="hero e27-hero" id="vision">
     <div class="wrap hero-grid">
       <div class="hero-copy">
-        <span class="label">Das Netzwerk für Unternehmer, Experten und Macher</span>
-        <h1>Die richtigen Menschen <em>finden dich.</em></h1>
-        <p class="lead">Bei OIKANIA zeigst du, was du kannst und was du suchst. Daraus werden Partnerschaften, Aufträge und gemeinsame Projekte in Energie, Geld, Community, Leben &amp; Wohnen, Wirtschaft und Marketing.</p>
+        <span class="label">Das Ökosystem für Zukunftsgestalter und Umsetzer</span>
+        <h1>Zukunft entsteht, wenn die richtigen <em>Menschen zusammenkommen.</em></h1>
+        <p class="lead">Verbinde dich mit Menschen, Wissen, Technologien und Lösungen, die dich persönlich und unternehmerisch weiterbringen. Gemeinsam schaffen wir Möglichkeiten, die keiner allein schaffen könnte.</p>
         <div class="hero-actions">
-          <a class="btn btn-gold" href="login.html?registrieren">Kostenlos Mitglied werden <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="#infoabend" data-invite>Erst den Infoabend besuchen</a>
+          <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Kostenlos Mitglied werden <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#mitglieder">Mitglieder entdecken</a>
         </div>
         <ul class="facts">
           <li>Kostenlos starten</li>
           <li>Du bestimmst, was sichtbar ist</li>
-          <li>Infoabend mittwochs, 18 Uhr</li>
+          <li>Jede Woche live erleben</li>
           <li id="mitglieder-zahl" hidden><span></span> Mitglieder</li>
         </ul>
       </div>
-      <div class="stage" aria-hidden="true">
-        <canvas id="spiral"></canvas>
-        <div class="match m1"><b>Sucht</b>Partner für ein PV-Projekt mit Speicher</div>
-        <div class="match m2"><b>Bietet</b>KI-Automatisierung für kleine Betriebe</div>
-        <div class="match m3"><b>Neue Verbindung</b>Zwei Mitglieder, ein gemeinsames Angebot</div>
+      <div class="e27-buehne" aria-label="So verbindet OIKANIA: Eine Person sucht, eine andere bietet, OIKANIA stellt die Verbindung her.">
+        <canvas id="e27Spiral" aria-hidden="true"></canvas>
+        <svg class="e27-linien" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="100" id="e27L1" d="M27 50 Q 30 34 46 30"/><path pathLength="100" id="e27L2" d="M73 50 Q 70 34 54 30"/></svg>
+        <div class="e27-karte e27-sucht"><b>Sucht</b><span data-t="sucht">Partner für ein neues Projekt</span></div>
+        <div class="e27-karte e27-bietet"><b>Bietet</b><span data-t="bietet">Erfahrung und Umsetzungskraft</span></div>
+        <div class="e27-karte e27-verbindung"><b>Neue Verbindung · über OIKANIA</b><span data-t="verbindung">Gemeinsam umsetzen</span></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="warum">
+  <section class="section steps-band" id="mitglieder">
     <div class="wrap">
       <div class="section-head">
-        <span class="label">Warum OIKANIA</span>
-        <h2>Gute Leute gibt es überall. Gefunden werden sie selten.</h2>
+        <span class="label">Menschen hinter OIKANIA</span>
+        <h2>Dein nächster Kontakt <em>kann alles verändern.</em></h2>
+        <p class="lead">Lerne die Founder von OIKANIA kennen – sowie Menschen, die unsere gemeinsame Vision begleiten.</p>
+        <p class="lead">Entdecke spannende Persönlichkeiten, wertvolle Angebote und überraschende Möglichkeiten zur Zusammenarbeit.</p>
       </div>
-      <div class="contrast">
-        <div class="before">
-          <h3>Wie es oft läuft</h3>
-          <ul>
-            <li>Nach dem Netzwerkabend liegen zwanzig Visitenkarten auf dem Tisch, und es passiert nichts.</li>
-            <li>Sichtbarkeit kostet Werbebudget, und jeder kämpft allein um dieselbe Aufmerksamkeit.</li>
-            <li>Gute Ideen bleiben liegen, weil der passende Partner fehlt.</li>
-          </ul>
+      <div class="partners partners--founder" id="founder-grid" hidden></div>
+      <div class="partners partners--wechsel" id="partner-grid" aria-live="off"></div>
+      <noscript><p class="lead"><a href="mitglieder.html">Alle Mitglieder im Mitgliederverzeichnis ansehen</a></p></noscript>
+      <div class="offer-box">
+        <div>
+          <span class="label">Deine Karte hier</span>
+          <div class="price">Mit Premium erscheint deine Visitenkarte <em>auf der Startseite.</em></div>
+          <p>Mit Logo, Hintergrundbild, Firmenname, deinem Namen und deinem Angebot, hier und im Mitgliederverzeichnis.</p>
         </div>
-        <div class="after">
-          <h3>Wie es bei OIKANIA läuft</h3>
-          <ul>
-            <li>Dein Profil sagt klar, was du suchst und was du bietest. Wer dich braucht, findet dich.</li>
-            <li>Mitglieder empfehlen sich gegenseitig und teilen ihre Reichweite.</li>
-            <li>Aus Begegnungen werden konkrete Kooperationen, mit Menschen, die du persönlich kennst.</li>
-          </ul>
+        <div class="btns">
+          <a class="btn btn-gold" href="#mitgliedschaft">Mitgliedschaft ansehen <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="mitglieder.html">Alle Mitglieder anzeigen</a>
         </div>
+      </div>
+    </div>
+    <!-- [PLATZHALTER] Hier stehen alle Mitglieder mit bezahlter (Premium-)Visitenkarte. Die Seite zeigt bei jedem Aufruf 6 davon in zufälliger Reihenfolge.
+         Beispiele löschen und echte Partner eintragen (mit Einverständnis). Echte Karten kommen automatisch aus Supabase (Tabelle visitenkarten, Pflege in „Mein Profil“). Diese Beispiele erscheinen nur, solange es weniger als 6 bezahlte Karten gibt.
+         Felder: firma, name, bietet (kurz, max. ca. 70 Zeichen), logo_url (Bildpfad), bild_url (Hintergrundbild, quer, mind. 1000 × 650 px),
+         vorlage (foto, klassisch, farbe oder geteilt), farbe (Akzentfarbe als #rrggbb), link, beispiel (true nur für Beispiele). -->
+    <script type="application/json" id="partner-data">
+    [
+      {"name": "Markus Keller", "vorlage": "foto", "farbe": "#c98a2b", "firma": "Keller Energieberatung", "rolle": "Energieberater", "ort": "Leipzig", "feld": "Energie", "bietet": "Förderberatung, Energieausweise und Sanierungsfahrpläne", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Sabine Lorenz", "vorlage": "farbe", "farbe": "#8b4a5c", "firma": "Lorenz Kommunikation", "rolle": "Marketing-Strategin", "ort": "online", "feld": "Marketing", "bietet": "Positionierung, Content und Empfehlungsmarketing", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Tobias Rauch", "vorlage": "geteilt", "farbe": "#2f3a7a", "firma": "Rauch Automation", "rolle": "KI-Entwickler", "ort": "München", "feld": "Wirtschaft", "bietet": "KI-Assistenten und Prozessanalyse für den Mittelstand", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Elena Weiß", "vorlage": "klassisch", "farbe": "#1f4e5f", "firma": "Weiß Finanzplanung", "rolle": "Finanzberaterin", "ort": "Dresden", "feld": "Geld", "bietet": "Unabhängige Finanzplanung für Selbstständige", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Jonas Brandt", "vorlage": "geteilt", "farbe": "#6f8f6a", "firma": "Brandt & Partner Architekten", "rolle": "Architekt", "ort": "Hamburg", "feld": "Leben & Wohnen", "bietet": "Planung gemeinschaftlicher Wohnprojekte", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Aylin Demir", "vorlage": "klassisch", "farbe": "#b0583a", "firma": "Raum für Begegnung", "rolle": "Community-Gastgeberin", "ort": "Berlin", "feld": "Community", "bietet": "Moderation von Netzwerkabenden und Workshops", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Frank Hoffmann", "vorlage": "foto", "farbe": "#d29a3d", "firma": "Hoffmann Solartechnik", "rolle": "Installateur", "ort": "Chemnitz", "feld": "Energie", "bietet": "PV-Anlagen mit Speicher, Planung bis Inbetriebnahme", "link": "mitglieder.html", "beispiel": true},
+      {"name": "Lisa Neumann", "vorlage": "farbe", "farbe": "#1f4e5f", "firma": "Neumann Media", "rolle": "Videoproduzentin", "ort": "Köln", "feld": "Marketing", "bietet": "Imagefilme und Social-Media-Clips", "link": "mitglieder.html", "beispiel": true}
+    ]
+    </script>
+  </section>
+
+  <section class="section" id="bewegen">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Dein persönlicher Einstieg</span>
+        <h2>Was möchtest du <em>bewegen?</em></h2>
+        <p class="lead">Wähle, was dich gerade am meisten interessiert. Wir zeigen dir, wo du bei OIKANIA anfängst.</p>
+      </div>
+      <div class="e27-ziele" role="group" aria-label="Was möchtest du bewegen?">
+        <button type="button" class="e27-ziel" data-welt="menschen"><span aria-hidden="true">◎</span>Die richtigen Menschen finden</button>
+        <button type="button" class="e27-ziel" data-welt="ki"><span aria-hidden="true">✳</span>Mein Unternehmen digitalisieren</button>
+        <button type="button" class="e27-ziel" data-welt="geld"><span aria-hidden="true">↗</span>Geld und Wirtschaft neu denken</button>
+        <button type="button" class="e27-ziel" data-welt="energie"><span aria-hidden="true">ϟ</span>Energie neu denken</button>
+        <button type="button" class="e27-ziel" data-welt="freude"><span aria-hidden="true">♡</span>Mehr Lebensfreude gewinnen</button>
+        <button type="button" class="e27-ziel" data-welt="sichtbar"><span aria-hidden="true">◉</span>Sichtbarkeit gewinnen</button>
+        <button type="button" class="e27-ziel" data-welt="foerderung"><span aria-hidden="true">↔</span>Mein Unternehmen fördern lassen</button>
+        <button type="button" class="e27-ziel" data-welt="kids"><span aria-hidden="true">♥</span>Gutes für Kinder tun</button>
+      </div>
+      <div class="e27-weg" id="e27Weg" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section class="section e27-oeko" id="oekosystem">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Alles ist miteinander verbunden</span>
+        <h2>Ein Ökosystem. <em>Unzählige Möglichkeiten.</em></h2>
+        <p class="lead">Im Mittelpunkt steht der Mensch. Um ihn herum verbinden sich Lösungen, die dich wirklich weiterbringen, getragen von den Kompetenzen unserer Mitglieder und Partner.</p>
+      </div>
+      <div class="e27-oeko-grid">
+        <div class="e27-kreis" role="group" aria-label="Bereiche des Ökosystems">
+          <div class="e27-mitte"><b>OIKANIA</b><small>Der Mensch</small></div>
+        </div>
+        <div class="e27-detail" id="e27Detail" aria-live="polite"></div>
       </div>
     </div>
   </section>
@@ -423,7 +568,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       <div class="section-head">
         <span class="label">So funktioniert's</span>
         <h2>In drei Schritten von Neugier zu Verbindung.</h2>
-        <p class="lead">Kostenlos, in deinem Tempo. Wer OIKANIA erst kennenlernen möchte, kommt mittwochs um 18 Uhr zum Infoabend.</p>
+        <p class="lead">Kostenlos, in deinem Tempo. Wer OIKANIA erst kennenlernen möchte, schaut bei einer unserer <a href="#live">Live-Vorstellungen</a> vorbei.</p>
       </div>
       <ol class="steps">
         <li>
@@ -478,25 +623,6 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     </div>
   </section>
 
-  <section class="section" id="zukunftsfelder">
-    <span id="zukunft"></span>
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Sechs Zukunftsfelder</span>
-        <h2>Wo unsere Mitglieder gemeinsam anpacken.</h2>
-        <p class="lead">Die Felder greifen ineinander: Ein Energieprojekt braucht Finanzierung, und jedes Angebot braucht Sichtbarkeit.</p>
-      </div>
-      <div class="fields fields--kurz">
-        <div class="field"><h3>Energie</h3><p>Versorgung, Tarife und Technik für mehr Unabhängigkeit.</p></div>
-        <div class="field"><h3>Geld</h3><p>Finanzielle Perspektiven und gemeinschaftliche Modelle.</p></div>
-        <div class="field"><h3>Community</h3><p>Aus Begegnungen werden Kooperationen.</p></div>
-        <div class="field"><h3>Leben &amp; Wohnen</h3><p>Wohnen, Arbeiten und Gemeinschaft zusammen gedacht.</p></div>
-        <div class="field"><h3>Wirtschaft</h3><p>Unternehmertum, KI und Vernetzung.</p></div>
-        <div class="field"><h3>Marketing</h3><p>Reichweite teilen und Empfehlungen ermöglichen.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section class="section" id="foerder-check" style="padding-top:0">
     <div class="wrap">
       <div class="check-teaser">
@@ -519,6 +645,45 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     </div>
   </section>
 
+  <section class="section e27-live" id="live">
+    <div class="wrap">
+      <div class="e27-live-kopf">
+        <div class="section-head">
+          <span class="label">Unser Wochenprogramm</span>
+          <h2>Erlebe OIKANIA <em>live.</em></h2>
+          <p class="lead">Lerne die Menschen, Lösungen und Möglichkeiten im persönlichen Austausch kennen. Online, kostenlos und ohne Verpflichtung.</p>
+        </div>
+        <a class="btn btn-gold" href="https://oikania.com/zoom" target="_blank" rel="noopener">Zum OIKANIA Zoom-Raum <span aria-hidden="true">→</span></a>
+      </div>
+      <ol class="e27-woche">
+        <li><span class="tag">Montag</span><b>OIKANIA Vorstellung</b><span>Das Ökosystem kennenlernen</span><small>Im Anschluss: Lebensfreude+</small></li>
+        <li><span class="tag">Dienstag</span><b>NOVARO Vorstellung</b><span>Geld neu denken: Geldkreislauf &amp; Cashback</span></li>
+        <li><span class="tag">Mittwoch</span><b>OIKANIA Backoffice</b><span>KI, Kundenverwaltung &amp; Automatisierung</span></li>
+        <li><span class="tag">Donnerstag</span><b>VOLTAG</b><span>Energie neu denken: Stromtarife &amp; Speicher</span></li>
+        <li class="highlight"><span class="tag">Freitag · 1× im Monat</span><b>OIKANIA Weinabend</b><span>Offener Community-Austausch. Begegnungen, Ideen und gute Gespräche.</span><small>Unser Community-Highlight</small></li>
+      </ol>
+      <p class="fine">Uhrzeiten und den nächsten Weinabend findest du bei den <a href="veranstaltungen.html">Veranstaltungen</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="warum">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Was uns verbindet</span>
+        <h2>Mehr als ein Netzwerk.</h2>
+        <p class="lead">Es geht nicht darum, möglichst viele Kontakte zu sammeln. Es geht darum, was wir gemeinsam daraus machen.</p>
+      </div>
+      <div class="e27-werte">
+        <article><span aria-hidden="true">◎</span><h3>Vernetzung, die etwas bewegt</h3><p>Finde Gleichgesinnte, Experten und Partner für deine Ideen. Dein Profil sagt klar, was du suchst und was du bietest.</p></article>
+        <article><span aria-hidden="true">↗</span><h3>Gemeinsam wirtschaften</h3><p>Entdecke zusätzliche Angebote und Möglichkeiten durch Kooperationen und Empfehlungen.</p></article>
+        <article><span aria-hidden="true">✳</span><h3>Mensch trifft Technologie</h3><p>Lerne KI und digitale Werkzeuge für deinen Alltag kennen, direkt in deinem Backoffice.</p></article>
+        <article><span aria-hidden="true">↔</span><h3>Umsetzen statt nur reden</h3><p>Aus Begegnungen werden konkrete nächste Schritte, mit Menschen, die du persönlich kennst.</p></article>
+        <article><span aria-hidden="true">◉</span><h3>Gemeinsame Sichtbarkeit</h3><p>Mitglieder empfehlen sich gegenseitig und teilen ihre Reichweite über Medien und Veranstaltungen.</p></article>
+        <article><span aria-hidden="true">♡</span><h3>Erfolg mit Lebensfreude</h3><p>Verbinde unternehmerisches Wachstum mit persönlicher Entwicklung und Verantwortung.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="section" id="kids-care" style="padding-top:0">
     <div class="wrap kids-hinweis">
       <img src="assets/kids-garten.webp" alt="" loading="lazy" width="800" height="600">
@@ -529,47 +694,6 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
         <a class="btn btn-gold" href="kids.html">KIDS &amp; CARE entdecken <span aria-hidden="true">→</span></a>
       </div>
     </div>
-  </section>
-
-  <section class="section steps-band" id="mitglieder">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Mitglieder mit Visitenkarte</span>
-        <h2>Menschen, die OIKANIA gestalten. <em>Menschen, die Zukunft verbinden.</em></h2>
-        <p class="lead">Lerne die Founder von OIKANIA kennen – sowie Menschen, die unsere gemeinsame Vision begleiten.</p>
-        <p class="lead">Entdecke spannende Persönlichkeiten, wertvolle Angebote und überraschende Möglichkeiten zur Zusammenarbeit.</p>
-      </div>
-      <div class="partners partners--founder" id="founder-grid" hidden></div>
-      <div class="partners partners--wechsel" id="partner-grid" aria-live="off"></div>
-      <noscript><p class="lead"><a href="mitglieder.html">Alle Mitglieder im Mitgliederverzeichnis ansehen</a></p></noscript>
-      <div class="offer-box">
-        <div>
-          <span class="label">Deine Karte hier</span>
-          <div class="price">Mit Premium erscheint deine Visitenkarte <em>auf der Startseite.</em></div>
-          <p>Mit Logo, Hintergrundbild, Firmenname, deinem Namen und deinem Angebot, hier und im Mitgliederverzeichnis.</p>
-        </div>
-        <div class="btns">
-          <a class="btn btn-gold" href="#mitgliedschaft">Mitgliedschaft ansehen <span aria-hidden="true">→</span></a>
-          <a class="btn btn-ghost" href="mitglieder.html">Alle Mitglieder anzeigen</a>
-        </div>
-      </div>
-    </div>
-    <!-- [PLATZHALTER] Hier stehen alle Mitglieder mit bezahlter (Premium-)Visitenkarte. Die Seite zeigt bei jedem Aufruf 6 davon in zufälliger Reihenfolge.
-         Beispiele löschen und echte Partner eintragen (mit Einverständnis). Echte Karten kommen automatisch aus Supabase (Tabelle visitenkarten, Pflege in „Mein Profil“). Diese Beispiele erscheinen nur, solange es weniger als 6 bezahlte Karten gibt.
-         Felder: firma, name, bietet (kurz, max. ca. 70 Zeichen), logo_url (Bildpfad), bild_url (Hintergrundbild, quer, mind. 1000 × 650 px),
-         vorlage (foto, klassisch, farbe oder geteilt), farbe (Akzentfarbe als #rrggbb), link, beispiel (true nur für Beispiele). -->
-    <script type="application/json" id="partner-data">
-    [
-      {"name": "Markus Keller", "vorlage": "foto", "farbe": "#c98a2b", "firma": "Keller Energieberatung", "rolle": "Energieberater", "ort": "Leipzig", "feld": "Energie", "bietet": "Förderberatung, Energieausweise und Sanierungsfahrpläne", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Sabine Lorenz", "vorlage": "farbe", "farbe": "#8b4a5c", "firma": "Lorenz Kommunikation", "rolle": "Marketing-Strategin", "ort": "online", "feld": "Marketing", "bietet": "Positionierung, Content und Empfehlungsmarketing", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Tobias Rauch", "vorlage": "geteilt", "farbe": "#2f3a7a", "firma": "Rauch Automation", "rolle": "KI-Entwickler", "ort": "München", "feld": "Wirtschaft", "bietet": "KI-Assistenten und Prozessanalyse für den Mittelstand", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Elena Weiß", "vorlage": "klassisch", "farbe": "#1f4e5f", "firma": "Weiß Finanzplanung", "rolle": "Finanzberaterin", "ort": "Dresden", "feld": "Geld", "bietet": "Unabhängige Finanzplanung für Selbstständige", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Jonas Brandt", "vorlage": "geteilt", "farbe": "#6f8f6a", "firma": "Brandt & Partner Architekten", "rolle": "Architekt", "ort": "Hamburg", "feld": "Leben & Wohnen", "bietet": "Planung gemeinschaftlicher Wohnprojekte", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Aylin Demir", "vorlage": "klassisch", "farbe": "#b0583a", "firma": "Raum für Begegnung", "rolle": "Community-Gastgeberin", "ort": "Berlin", "feld": "Community", "bietet": "Moderation von Netzwerkabenden und Workshops", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Frank Hoffmann", "vorlage": "foto", "farbe": "#d29a3d", "firma": "Hoffmann Solartechnik", "rolle": "Installateur", "ort": "Chemnitz", "feld": "Energie", "bietet": "PV-Anlagen mit Speicher, Planung bis Inbetriebnahme", "link": "mitglieder.html", "beispiel": true},
-      {"name": "Lisa Neumann", "vorlage": "farbe", "farbe": "#1f4e5f", "firma": "Neumann Media", "rolle": "Videoproduzentin", "ort": "Köln", "feld": "Marketing", "bietet": "Imagefilme und Social-Media-Clips", "link": "mitglieder.html", "beispiel": true}
-    ]
-    </script>
   </section>
 
   <section class="section" id="partner-werden" style="padding-bottom:0"></section>
@@ -600,7 +724,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
         <article class="stufe premium">
           <span class="tag">Empfohlen</span>
           <h3>Premium-Mitglied</h3>
-          <div class="preis">199 € <small>pro Jahr</small></div>
+          <div class="preis">199 € <small>pro Jahr*</small></div>
           <p class="fuer">Für alle, die aus Kontakten Kunden machen wollen.</p>
           <ul>
             <li>Alles aus Community</li>
@@ -608,12 +732,14 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
             <li>Dein eigenes Backoffice mit Kundenverwaltung (CRM)</li>
             <li>Kontakte, Anfragen und Termine an einem Ort</li>
             <li>5.000 KI-Token Guthaben pro Mitgliedsjahr inklusive</li>
+            <li>Nutzung des KI-Studios inklusive</li>
+            <li>Spendenabo für OIKANIA KIDS &amp; CARE inklusive: 1 € pro Monat für ein Jahr</li>
           </ul>
           <p class="zusatz"><b>Zubuchbar:</b> dein KI-Assistent im Backoffice.</p>
-          <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=premium">Premium-Mitglied werden <span aria-hidden="true">→</span></a>
+          <a class="btn btn-gold" href="premium.html">Premium-Mitglied werden <span aria-hidden="true">→</span></a>
         </article>
       </div>
-      <p class="stufen-fine">Die Premium-Mitgliedschaft läuft 12 Monate und verlängert sich automatisch um ein Jahr, wenn du nicht vorher kündigst. Die 5.000 KI-Token gibt es mit jedem Mitgliedsjahr neu. Nicht genutzte Token aus dem Guthaben verfallen am Ende des Mitgliedsjahres, gekaufte Token-Pakete bleiben erhalten.</p>
+      <p class="stufen-fine">* Mindestlaufzeit 12 Monate. Danach verlängert sich die Mitgliedschaft automatisch und der Beitrag von 199 € wird jedes Jahr im Voraus berechnet. Nach den ersten 12 Monaten kannst du jederzeit mit einer Frist von einem Monat kündigen, bereits gezahlte Beiträge für die Zeit danach erstatten wir anteilig.</p>
     </div>
   </section>
 
@@ -625,8 +751,8 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
       </div>
       <div class="faq">
         <details><summary>Für wen ist OIKANIA?</summary><p>Für Unternehmer, Selbstständige, Experten und Macher, die Partner suchen, sichtbarer werden wollen und Lust auf gemeinsame Projekte in den sechs Zukunftsfeldern haben.</p></details>
-        <details><summary>Was kostet die Mitgliedschaft?</summary><p>Die Community-Mitgliedschaft ist kostenlos. Premium kostet 199 € im Jahr und verlängert sich automatisch um ein Jahr, wenn du nicht vorher kündigst. Die KI-Werkzeuge im Backoffice kannst du schon als Community-Mitglied nutzen, dafür kaufst du Token-Pakete nach Bedarf. Premium enthält 5.000 KI-Token pro Mitgliedsjahr, und den KI-Assistenten kannst du zusätzlich buchen. Der Infoabend ist immer kostenfrei.</p></details>
-        <details><summary>Was passiert beim Infoabend?</summary><p>Wir stellen OIKANIA vor, zeigen das Mitgliederverzeichnis und beantworten deine Fragen. Du musst nichts vorbereiten und gehst keine Verpflichtung ein.</p></details>
+        <details><summary>Was kostet die Mitgliedschaft?</summary><p>Die Community-Mitgliedschaft ist kostenlos. Premium kostet 199 € im Jahr bei 12 Monaten Mindestlaufzeit, danach ist sie monatlich kündbar. Die KI-Werkzeuge im Backoffice kannst du schon als Community-Mitglied nutzen, dafür kaufst du Token-Pakete nach Bedarf. Premium enthält 5.000 KI-Token pro Mitgliedsjahr, und den KI-Assistenten kannst du zusätzlich buchen. Die Live-Vorstellungen sind immer kostenfrei.</p></details>
+        <details><summary>Was passiert bei der Live-Vorstellung?</summary><p>Wir stellen OIKANIA vor, zeigen das Mitgliederverzeichnis und beantworten deine Fragen. Du musst nichts vorbereiten und gehst keine Verpflichtung ein.</p></details>
         <details><summary>Was ist der Unterschied zwischen Community und Premium?</summary><p>Als Community-Mitglied hast du ein kostenloses Konto und eine digitale Visitenkarte, die du selbst teilen kannst. Als Premium-Mitglied erscheint deine Karte mit Logo, Hintergrundbild, Firmenname, deinem Namen und deinem Angebot auch auf der Startseite und im Mitgliederverzeichnis, und du bekommst dein eigenes Backoffice mit Kundenverwaltung.</p></details>
         <details><summary>Wer sieht meine Kontaktdaten?</summary><p>Nur Mitglieder, und nur die Daten, die du selbst freigibst.</p></details>
         <details><summary>Kann ich die Weiterentwicklung meines Unternehmens fördern lassen?</summary><p>Oft ja, zum Beispiel über BAFA oder INQA. Mit unserem <a href="foerder-check.html">Förder-Check</a> siehst du in wenigen Minuten, welche Förderung für dein Unternehmen drin ist.</p></details>
@@ -635,13 +761,14 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
     </div>
   </section>
 
-  <section class="section final">
+  <section class="section final e27-final">
     <div class="wrap">
-      <h2>Wer wartet schon darauf, <em>dich zu finden?</em></h2>
-      <p class="lead">Werde kostenlos Mitglied, oder lern uns erst am Mittwoch um 18 Uhr beim Infoabend kennen.</p>
+      <span class="label">Unsere Vision</span>
+      <h2>Eine Million Menschen. <em>Eine gemeinsame Zukunft.</em></h2>
+      <p class="lead">Wir verbinden Menschen, die nicht darauf warten, dass sich die Welt verändert, sondern bereit sind, sie gemeinsam zu gestalten.</p>
       <div class="hero-actions" style="justify-content:center">
-        <a class="btn btn-gold" href="login.html?registrieren">Kostenlos Mitglied werden <span aria-hidden="true">→</span></a>
-        <a class="btn btn-ghost" href="veranstaltungen.html">Zu allen Events</a>
+        <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Ich möchte kostenlos dazugehören <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#live">Erst live kennenlernen</a>
       </div>
     </div>
   </section>
@@ -842,5 +969,96 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 <script src="assets/partner-werden.js?v=20261228-6"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 <script src="assets/werber.js?v=20261228-2"></script><script src="assets/programme.js?v=20261228-10"></script><script src="assets/startseite-empfehler.js?v=20261228-4"></script>
+<script>
+// Entwurf 2027: „Was möchtest du bewegen?“ + Ökosystem-Kreis (aus Heikos Entwurf, an echte Seiten angebunden)
+(function () {
+  'use strict';
+  var Z = 'https://oikania.com/zoom';
+  var W = {
+    menschen:  { k: 'Menschen & Kooperation', icon: '◎', tag: 'Dein Netzwerk', name: 'Menschen & Kooperationen', text: 'Finde Menschen mit passenden Kompetenzen, lerne Experten kennen und entwickle Kooperationen. Aus Begegnungen entstehen gemeinsame Projekte.', partner: 'OIKANIA Community', url: 'mitglieder.html', cta: 'Mitglieder entdecken', live: ['Montag', 'OIKANIA Vorstellung'] },
+    ki:        { k: 'KI, CRM & Automatisierung', icon: '✳', tag: 'Dein Business', name: 'KI, Kundenverwaltung & Automatisierung', text: 'Entdecke, wie KI-Werkzeuge, Kundenverwaltung und automatisierte Abläufe in deinem OIKANIA-Backoffice deinen Arbeitsalltag vereinfachen.', partner: 'OIKANIA Backoffice', url: 'premium.html', cta: 'Premium ansehen', live: ['Mittwoch', 'OIKANIA Backoffice'] },
+    energie:   { k: 'Stromtarife & Speicher', icon: 'ϟ', tag: 'Deine Energie', name: 'Stromtarife & Energiespeicher', text: 'Optimiere deine Energieversorgung mit dynamischen Stromtarifen, Speichern und weiteren Lösungen. Das Einsparpotenzial hängt von deiner Situation ab.', partner: 'VOLTAG', url: 'https://voltag.oikania.com/', cta: 'Energielösungen entdecken', live: ['Donnerstag', 'VOLTAG'] },
+    freude:    { k: 'Lebensfreude & Entwicklung', icon: '♡', tag: 'Deine Lebensqualität', name: 'Lebensfreude & persönliche Entwicklung', text: 'Persönliche Entwicklung, bewusste Lebensgestaltung und Inspiration für mehr Lebensfreude, mit ergänzenden Angeboten und Begleitung.', partner: 'Lebensfreude+', url: 'https://lebensfreude-steigern.de/', cta: 'Lebensfreude+ entdecken', live: ['Montag', 'Lebensfreude+ im Anschluss an die Vorstellung'] },
+    geld:      { k: 'Geldkreislauf & Cashback', icon: '↗', tag: 'Deine wirtschaftlichen Möglichkeiten', name: 'Geldkreislauf & Cashback', text: 'Neue Ansätze im Zahlungsverkehr, die Händler und Verbraucher verbinden. Cashback und Vorteile hängen vom jeweiligen Angebot ab.', partner: 'NOVARO', url: '#live', cta: 'Zur Novaro-Vorstellung', live: ['Dienstag', 'NOVARO Vorstellung'] },
+    sichtbar:  { k: 'Sichtbarkeit & Empfehlungen', icon: '◉', tag: 'Deine Reichweite', name: 'Sichtbarkeit & Empfehlungen', text: 'Zeig, was du kannst, finde passende Kontakte und lass aus Empfehlungen neue Möglichkeiten entstehen. Mit Premium erscheint deine Visitenkarte auf der Startseite.', partner: 'OIKANIA Community', url: '#mitgliedschaft', cta: 'Mitgliedschaft ansehen', live: ['Freitag, 1× im Monat', 'OIKANIA Weinabend'] },
+    foerderung:{ k: 'Förderung & Wachstum', icon: '↔', tag: 'Dein Unternehmen', name: 'Förderung & Wachstum', text: 'Prüfe in wenigen Minuten, welche Förderung für dein Unternehmen drin ist, zum Beispiel über BAFA oder INQA. Kostenlos und ohne Anmeldung.', partner: 'OIKANIA und Förderpartner', url: 'foerder-check.html', cta: 'Förder-Check starten' },
+    kids:      { k: 'Kids & Care', icon: '♥', tag: 'Unsere gemeinsame Verantwortung', name: 'OIKANIA KIDS & CARE', text: '1000 Stimmen, 1000 Möglichkeiten. Mit 1 € im Monat unterstützt die Gemeinschaft Kinderprojekte und soziale Projekte vor Ort.', partner: 'OIKANIA KIDS & CARE', url: 'kids.html', cta: 'KIDS & CARE entdecken' }
+  };
+  var REIHE = ['menschen', 'ki', 'energie', 'freude', 'kids', 'foerderung', 'sichtbar', 'geld'];
+  var kreis = document.querySelector('.e27-kreis'), detail = document.getElementById('e27Detail'), weg = document.getElementById('e27Weg');
+  if (!kreis || !detail || !weg) return;
+  REIHE.forEach(function (id, i) {
+    var w = sinFn(i), b = document.createElement('button');
+    b.type = 'button'; b.className = 'e27-knoten'; b.dataset.welt = id;
+    b.style.left = w.x + '%'; b.style.top = w.y + '%';
+    b.innerHTML = '<span aria-hidden="true">' + W[id].icon + '</span>' + W[id].k;
+    kreis.appendChild(b);
+  });
+  function sinFn(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / REIHE.length; return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) }; }
+  function ext(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
+  function welt(id) {
+    var w = W[id];
+    document.querySelectorAll('.e27-knoten').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
+    detail.innerHTML = '<p class="tag">' + w.tag + '</p><h3>' + w.name + '</h3><p>' + w.text + '</p><p>Im Ökosystem mit: <b>' + w.partner + '</b></p>' +
+      '<a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a>' +
+      (w.live ? '<div class="live"><b>' + w.live[0] + ' · live erleben:</b> ' + w.live[1] + '<br><a href="' + Z + '" target="_blank" rel="noopener">Zum Zoom-Raum →</a> · <a href="#live">Wochenprogramm</a></div>' : '');
+  }
+  function ziel(id) {
+    var w = W[id];
+    document.querySelectorAll('.e27-ziel').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
+    weg.innerHTML = '<h3>Dein Weg: ' + w.name + '</h3><p>' + w.text + '</p><div class="links"><a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a><a class="btn btn-ghost" href="#oekosystem">Im Ökosystem ansehen</a></div>';
+    welt(id);
+  }
+  kreis.addEventListener('click', function (e) { var b = e.target.closest('.e27-knoten'); if (b) welt(b.dataset.welt); });
+  document.querySelector('.e27-ziele').addEventListener('click', function (e) { var b = e.target.closest('.e27-ziel'); if (b) ziel(b.dataset.welt); });
+  ziel('menschen');
+})();
+// Bühne: Punktwolke + wechselnde Paare „Sucht – Bietet – Neue Verbindung“
+(function () {
+  'use strict';
+  var b = document.querySelector('.e27-buehne'); if (!b) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var PAARE = [
+    ['Partner für ein neues Projekt', 'Erfahrung und Umsetzungskraft', 'Gemeinsam umsetzen'],
+    ['Mehr Sichtbarkeit für mein Angebot', 'Reichweite und Empfehlungen', 'Neue Kunden gewinnen'],
+    ['Digitale Lösungen für mein Unternehmen', 'KI und Automatisierung', 'Zeit sparen, Wachstum schaffen'],
+    ['Unterstützung bei der Finanzierung', 'Wissen über Fördermittel', 'Förderung gemeinsam sichern'],
+    ['Gleichgesinnte für meine Idee', 'Netzwerk und Austausch', 'Eine neue Kooperation'],
+    ['Neue Wege für mehr Lebensqualität', 'Begleitung und Inspiration', 'Wachsen mit Lebensfreude']
+  ];
+  var t = { sucht: b.querySelector('[data-t="sucht"]'), bietet: b.querySelector('[data-t="bietet"]'), verbindung: b.querySelector('[data-t="verbindung"]') };
+  var i = 0;
+  function setze(n) { t.sucht.textContent = PAARE[n][0]; t.bietet.textContent = PAARE[n][1]; t.verbindung.textContent = PAARE[n][2]; }
+  function phase(p) { b.classList.remove('p1', 'p2', 'p3', 'p4'); if (p) b.classList.add('p' + p); }
+  if (reduce) { setze(0); phase(4); }
+  else {
+    (function runde() {
+      setze(i); phase(0);
+      setTimeout(function () { phase(1); }, 300);
+      setTimeout(function () { phase(2); }, 1100);
+      setTimeout(function () { phase(3); }, 1900);
+      setTimeout(function () { phase(4); }, 2800);
+      setTimeout(function () { i = (i + 1) % PAARE.length; runde(); }, 6600);
+    })();
+  }
+  // Punktwolke (wie auf der jetzigen Startseite, ohne die festen Linien)
+  var c = document.getElementById('e27Spiral'); if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d'), N = 520, GA = Math.PI * (3 - Math.sqrt(5)), box;
+  function size() { var r = c.getBoundingClientRect(), d = window.devicePixelRatio || 1; c.width = r.width * d; c.height = r.height * d; ctx.setTransform(d, 0, 0, d, 0, 0); box = r; }
+  size(); window.addEventListener('resize', function () { size(); if (reduce) draw(0); });
+  function draw(tm) {
+    var w = box.width, h = box.height, cx = w / 2, cy = h / 2, R = Math.min(w, h) * 0.48, rot = tm * 0.00005;
+    ctx.clearRect(0, 0, w, h);
+    for (var k = 0; k < N; k++) {
+      var r = R * Math.sqrt(k / N), a = k * GA + rot;
+      ctx.beginPath(); ctx.arc(cx + r * Math.cos(a), cy + r * Math.sin(a) * 0.92, 0.8 + 2.2 * (1 - k / N), 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(238,244,239,' + (0.18 + 0.5 * (1 - k / N)) + ')'; ctx.fill();
+    }
+  }
+  if (reduce) { draw(0); return; }
+  (function loop(tm) { draw(tm || 0); requestAnimationFrame(loop); })();
+})();
+
+</script>
 </body>
 </html>
