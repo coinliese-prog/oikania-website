@@ -22,9 +22,23 @@
     try { if (UUID.test(id || '') && !(window.OIKANIA_WERBER && window.OIKANIA_WERBER())) localStorage.setItem('oik_ref', JSON.stringify({ id: id.toLowerCase(), t: Date.now() })); } catch (e) {}
   }
 
+  // /?ref= oder gemerkter Empfehler: hat das Mitglied eine OIKANIA-Landingpage, kommen deren freigegebene
+  // Kontaktwege mit (RPC empfehler_reflinks liefert die Adresse), sonst nur Name und Foto.
+  function viaRef(id) {
+    return fetch(c.SUPABASE_URL + '/rest/v1/rpc/empfehler_reflinks', {
+      method: 'POST', body: JSON.stringify({ p_ref: id }),
+      headers: { apikey: c.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + c.SUPABASE_ANON_KEY, 'Content-Type': 'application/json' }
+    }).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) {
+      var s = (Array.isArray(d) ? d : []).filter(function (x) { return x.programm === 'struktura' && x.slug; })[0];
+      return s ? rpc('landingpage_oeffentlich', { p_programm: 'struktura', p_slug: s.slug }) : null;
+    }).catch(function () { return null; }).then(function (lp) {
+      return lp && lp.reflink ? lp : rpc('startseite_empfehler', { p_ref: id });
+    });
+  }
+
   var laden = /^[a-z0-9-]{3,40}$/.test(slug)
     ? rpc('landingpage_oeffentlich', { p_programm: 'struktura', p_slug: slug })
-    : ref ? rpc('startseite_empfehler', { p_ref: ref }) : Promise.resolve(null);
+    : ref ? viaRef(ref) : Promise.resolve(null);
 
   laden.then(function (d) {
     if (!d || !/^https?:\/\//i.test(d.reflink || '')) return;
