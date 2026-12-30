@@ -266,11 +266,12 @@ section[id] { scroll-margin-top: 140px; }
 .hero-punkte { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--on-stage-muted); }
 .hero-punkte span::before { content: "✦"; color: var(--brass); margin-right: 7px; }
 .tore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(40px, 7vw, 90px); }
-.tor { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 30px); border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: rgba(26,31,65,.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
-.tor .sym { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(185,130,44,.18); color: var(--brass); font-size: 22px; }
-.tor .wer { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.tor { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 30px); border-radius: 22px; border: 1px solid rgba(255,255,255,.35); background: rgba(255,255,255,.16); backdrop-filter: blur(14px) saturate(1.2); -webkit-backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 18px 40px rgba(10,12,30,.18); }
+.tor .sym { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.85); color: var(--brass); font-size: 22px; }
+.tor .wer { font-size: 13px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #f3cf8a; }
 .tor h2 { font-size: clamp(28px, 2.8vw, 36px); }
-.tor p { color: #dfe2f2; font-size: 16px; }
+.tor h2 { color: #fff; }
+.tor p { color: #f4f5fb; font-size: 16px; }
 .tor .rhythmus { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--on-stage); }
 .tor .btn { align-self: flex-start; }
 @media (max-width: 900px) { .tore { grid-template-columns: 1fr; } }
@@ -407,7 +408,6 @@ section[id] { scroll-margin-top: 140px; }
           <h2>Täglicher Impuls</h2>
           <p>Jeden Tag zwei kostenfreie Impulse, einer persönlich und einer unternehmerisch. Für alle, die bei OIKANIA registriert sind.</p>
           <span class="rhythmus">Täglich · kostenfrei</span>
-          <a class="btn btn-gold btn-small" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren <span aria-hidden="true">→</span></a>
         </article>
         <article class="tor">
           <span class="sym" aria-hidden="true">✧</span>
@@ -415,7 +415,6 @@ section[id] { scroll-margin-top: 140px; }
           <h2>Wöchentliche Live-Vertiefung</h2>
           <p>ANKommen: gemeinsam in das Wochenthema eintauchen, Erfahrungen austauschen und bewusst erleben.</p>
           <span class="rhythmus">Wöchentlich live</span>
-          <a class="btn btn-ghost btn-small" href="#termine">Mehr erfahren</a>
         </article>
         <article class="tor">
           <span class="sym" aria-hidden="true">♡</span>
@@ -423,7 +422,6 @@ section[id] { scroll-margin-top: 140px; }
           <h2>Herzöffnungs&shy;session</h2>
           <p>Sonntags gemeinsam das Herz öffnen. Die erste Teilnahme ist kostenfrei, jede weitere Session buchst du zum halben regulären Preis.</p>
           <span class="rhythmus">Sonntags · 1× kostenfrei, danach 50 %</span>
-          <a class="btn btn-ghost btn-small" href="#termine">Mehr erfahren</a>
         </article>
       </div>
     </div>
@@ -559,15 +557,13 @@ section[id] { scroll-margin-top: 140px; }
       <div class="section-head">
         <span class="label">TAO-Expertennetzwerk</span>
         <h2 id="experten-titel">Menschen, die <em>dich begleiten</em></h2>
-        <p class="lead">Drei eigenständige Menschen mit einer gemeinsamen Vision. Lerne sie, ihre Kompetenzen und ihre Angebote kennen.</p>
+        <p class="lead">Eigenständige Menschen mit einer gemeinsamen Vision. Lerne sie, ihre Kompetenzen und ihre Angebote kennen.</p>
       </div>
       <!-- TAO-Experten aus der Verwaltung (Knopf „TAO“): Visitenkarten aus dem Mitgliederbereich, Klick öffnet das Profil.
-           Die Kacheln unten sind der Ersatz, falls die Datenbank nicht erreichbar ist. Rica steht als Platzhalter da,
-           bis sie ein OIKANIA-Konto hat und in der Verwaltung den Knopf „TAO“ bekommt. -->
+           Die Kacheln unten sind der Ersatz, falls die Datenbank nicht erreichbar ist. -->
       <div class="tao-karten" id="tao-karten" hidden></div>
       <div class="people">
         <article class="person" data-vk-id="ab35b91a-1b5c-419f-b0fb-7c08fc2edc26"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Krämer</h3><p class="role"><span class="marke">OIKANIA · Welt in neu</span>Persönliche und unternehmerische Entwicklung</p><p class="bio">Nadja verbindet persönliche Entwicklung mit unternehmerischem Wirken und gestaltet die täglichen Impulse.</p><div class="buttons"><a class="btn btn-gold" href="mitglieder.html?p=ab35b91a-1b5c-419f-b0fb-7c08fc2edc26">Profil ansehen</a><a class="btn btn-ghost" href="https://nadja-kraemer.de/" rel="noopener">Website</a></div></div></article>
-        <article class="person" data-platzhalter="rica"><span class="avatar" aria-hidden="true">RJ</span><div><h3>Rica-Jannice</h3><p class="role"><span class="marke">Ankademie · Urwissen</span>Ganzheitliche Entwicklung und innere Alchemie</p><p class="bio">Rica bringt die Philosophie der Ankademie in die gemeinsame Reise ein. In ihrer wöchentlichen Live-Vertiefung ANKommen entsteht Raum für gemeinsames Erleben.</p><div class="buttons"><a class="btn btn-ghost" href="#termine">Live-Vertiefung</a></div></div></article>
         <article class="person" data-vk-id="b9ca2825-1147-4f67-adfd-f4f3cecfb404"><span class="avatar" aria-hidden="true">DK</span><div><h3>Daniel Kluge</h3><p class="role"><span class="marke">Lebe dich selbst</span>Herzöffnung und Verbindung</p><p class="bio">Daniel lädt sonntags zur Herzöffnungssession ein. Die erste Teilnahme ist kostenfrei.</p><div class="buttons"><a class="btn btn-gold" href="mitglieder.html?p=b9ca2825-1147-4f67-adfd-f4f3cecfb404">Profil ansehen</a></div></div></article>
       </div>
       <p class="experten-hinweis">Unser Expertennetzwerk wächst Schritt für Schritt. Weitere Experten nehmen wir nach gemeinsamer Abstimmung auf.</p>
