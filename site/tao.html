@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>TAO 365 · OIKANIA – Wachstum beginnt in dir</title>
+<meta name="description" content="TAO 365 bei OIKANIA: tägliche Impulse mit Nadja, wöchentliche Live-Vertiefung mit Rica und die Herzöffnungssession mit Daniel. Kostenfrei registrieren und jederzeit einsteigen.">
+<link rel="canonical" href="https://oikania.com/tao.html">
+<link rel="icon" type="image/png" href="assets/favicon-2026.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#1a1f41">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:site_name" content="OIKANIA">
+<meta property="og:title" content="TAO 365 · OIKANIA – Wachstum beginnt in dir">
+<meta property="og:description" content="Tägliche Impulse, wöchentliche Live-Vertiefung und Herzöffnung. Kostenfrei bei OIKANIA registrieren.">
+<meta property="og:url" content="https://oikania.com/tao.html">
+<meta property="og:image" content="https://oikania.com/assets/tao-hero.webp">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<style>
+/* Gleiche Farben, Schriften, Kopf- und Fußzeile wie die OIKANIA-Startseite (index.html). */
+:root {
+  --paper: #f3f4f8; --card: #ffffff; --ink: #171b34; --muted: #4f5470;
+  --forest: #1a1f41; --stage: #1a1f41; --on-stage: #eef0f8; --on-stage-muted: #bcc0da;
+  --brass: #b9822c; --brass-soft: #f3e6cf; --line: #d9dcea;
+  /* zarte Akzentflächen für die Werte-Karten (K-I-D-S / C-A-R-E) */
+  --t1: #fbeee3; --t2: #eeeafb; --t3: #e4f3ee; --t4: #fbf3dc;
+  --t1-ink: #a2552a; --t2-ink: #5b4aa8; --t3-ink: #2f7a62; --t4-ink: #8a6420;
+  --display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --body: "Figtree", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --gut: max(16px, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, env(safe-area-inset-right, 0px));
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+    --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+    --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+    --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0f1226; --card: #171b33; --ink: #e6e8f2; --muted: #a7abc6; --forest: #aab0de;
+  --stage: #11142b; --on-stage: #eef0f8; --on-stage-muted: #aeb2cf; --brass: #e2b45e; --brass-soft: #3a2f1a;
+  --line: #2a2f4d; --t1: #2a1f22; --t2: #221f38; --t3: #172a2a; --t4: #2a2617;
+  --t1-ink: #f0a77c; --t2-ink: #b9acf5; --t3-ink: #86d3b6; --t4-ink: #e8c27a; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--stage); }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--brass); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; text-wrap: balance; margin: 0; }
+h2 { font-size: clamp(34px, 4.6vw, 54px); }
+h3 { font-size: 26px; }
+h2 em, h1 em { color: var(--brass); }
+p { margin: 0; }
+.wrap { max-width: 1160px; margin: 0 auto; padding-left: var(--gut); padding-right: var(--gut-r); }
+.label { font-size: 13px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--brass); }
+.lead { font-size: clamp(18px, 1.6vw, 20px); color: var(--muted); max-width: 62ch; }
+.fine { font-size: 14px; color: var(--muted); }
+.section { padding-block: clamp(64px, 9vw, 112px); }
+.section-head { display: grid; gap: 14px; margin-bottom: 44px; max-width: 760px; }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 16px; top: 16px; z-index: 50; background: var(--card); padding: 10px 14px; border-radius: 8px; }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 24px; border-radius: 999px; font-weight: 600; font-size: 16px; text-decoration: none; border: 1.5px solid transparent; transition: transform .15s ease, background .15s ease; cursor: pointer; font-family: inherit; }
+.btn:hover { transform: translateY(-1px); }
+.btn-gold { background: var(--brass); color: #1a1407; }
+.btn-gold:hover { background: #d29a3d; }
+.btn-ghost { border-color: currentColor; background: transparent; color: inherit; }
+.btn-small { padding: 9px 16px; font-size: 14px; }
+@media (prefers-reduced-motion: reduce) { .btn { transition: none; } .btn:hover { transform: none; } }
+
+/* Kopfzeile wie Startseite */
+header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--stage); color: var(--on-stage); border-bottom: 1px solid rgba(255,255,255,.08); }
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand img { height: 44px; width: auto; max-width: 160px; object-fit: contain; }
+.brand b { display: block; font-size: 18px; letter-spacing: 0.14em; }
+.brand small { display: block; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--on-stage-muted); }
+.links { display: flex; align-items: center; gap: 26px; font-size: 15px; }
+.links a { text-decoration: none; color: var(--on-stage-muted); white-space: nowrap; }
+.links a:hover, .links a[aria-current] { color: var(--on-stage); }
+.links .btn { color: #1a1407; padding: 10px 18px; font-size: 15px; }
+.menu { display: none; position: relative; }
+.menu summary { list-style: none; cursor: pointer; padding: 10px 14px; border: 1px solid rgba(255,255,255,.25); border-radius: 999px; font-size: 15px; }
+.menu summary::-webkit-details-marker { display: none; }
+.menu-panel { position: absolute; right: 0; top: calc(100% + 10px); background: var(--stage); border: 1px solid rgba(255,255,255,.15); border-radius: 14px; padding: 10px; display: grid; min-width: 220px; box-shadow: 0 18px 40px rgba(0,0,0,.3); }
+.menu-panel a { padding: 10px 12px; text-decoration: none; border-radius: 8px; }
+.menu-panel a:hover { background: rgba(255,255,255,.07); }
+@media (max-width: 1300px) { .links { display: none; } .menu { display: block; } }
+
+/* Unterseiten-Leiste TAO */
+.subnav { background: var(--card); border-bottom: 1px solid var(--line); position: sticky; top: calc(env(safe-area-inset-top, 0px) + 73px); z-index: 15; }
+.subnav .wrap { display: flex; gap: 6px; overflow-x: auto; padding-block: 10px; scrollbar-width: none; }
+.subnav .wrap::-webkit-scrollbar { display: none; }
+.subnav a { flex: none; text-decoration: none; font-size: 14px; font-weight: 600; padding: 8px 14px; border-radius: 999px; color: var(--muted); }
+.subnav a:hover { background: var(--paper); color: var(--ink); }
+.subnav .tag { color: var(--brass); letter-spacing: .1em; text-transform: uppercase; font-size: 12px; padding-left: 0; }
+
+/* Bühne mit Foto */
+.hero { position: relative; color: var(--on-stage); background: var(--stage) url("assets/tao-hero.webp") 62% 40% / cover no-repeat; overflow: hidden; }
+.hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(17,22,50,.92) 0%, rgba(17,22,50,.78) 38%, rgba(17,22,50,.35) 70%, rgba(17,22,50,.2) 100%), linear-gradient(180deg, rgba(17,22,50,0) 55%, rgba(17,22,50,.85) 100%); }
+.hero .wrap { position: relative; display: grid; gap: 22px; padding-block: clamp(56px, 8vw, 104px) clamp(40px, 6vw, 72px); }
+.hero h1 { font-size: clamp(46px, 6.6vw, 86px); }
+.hero .lead { color: #e2e5f4; max-width: 56ch; }
+.hero .lead strong { color: #fff; }
+.hero .fine { color: var(--on-stage-muted); }
+.hero .fine a { color: var(--on-stage); }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.hero .btn-ghost, .final .btn-ghost { color: var(--on-stage); }
+#kontakt .btn-ghost { color: var(--ink); }
+.entries { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: clamp(40px, 10vw, 140px); }
+.entry { display: grid; gap: 14px; align-content: start; padding: clamp(24px, 3vw, 34px); border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: rgba(26,31,65,.82); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.entry.care { background: rgba(20,58,52,.82); }
+.entry h2 { font-size: clamp(34px, 4vw, 48px); }
+.entry p { color: #dfe2f2; }
+.entry .btn { justify-self: start; }
+@media (max-width: 760px) { .entries { grid-template-columns: 1fr; } }
+
+/* 1 € im Monat */
+.abo { background: var(--card); border-block: 1px solid var(--line); }
+.abo-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 40px; align-items: center; }
+.abo-copy { display: grid; gap: 16px; }
+.amount { border: 1.5px solid var(--brass); border-radius: 22px; padding: clamp(24px, 3vw, 36px); background: var(--paper); display: grid; gap: 10px; justify-items: start; }
+.amount .price { font-family: var(--display); font-size: clamp(64px, 8vw, 96px); line-height: 1; color: var(--brass); }
+.amount .unit { font-weight: 600; }
+/* Spendenstand „Schon im Topf“ (Daten: Supabase-Funktion spendenstand, Quelle PayPal) */
+.topf { width: 100%; display: grid; gap: 6px; padding: 0 0 20px; margin-bottom: 10px; border-bottom: 1px solid var(--line); }
+.topf[hidden] { display: none; }
+.topf .label { display: flex; align-items: center; gap: 8px; }
+.topf .live { width: 8px; height: 8px; border-radius: 50%; background: #2f9e6e; box-shadow: 0 0 0 0 rgba(47,158,110,.5); animation: puls 2s infinite; }
+@keyframes puls { 70% { box-shadow: 0 0 0 8px rgba(47,158,110,0); } 100% { box-shadow: 0 0 0 0 rgba(47,158,110,0); } }
+.topf .summe { font-family: var(--display); font-size: clamp(52px, 6.4vw, 76px); line-height: 1; color: var(--ink); font-variant-numeric: tabular-nums; }
+.topf .info { font-size: 15px; color: var(--muted); }
+.topf .info b { color: var(--ink); font-weight: 600; }
+.topf .stand { font-size: 13px; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) { .topf .live { animation: none; } }
+@media (max-width: 860px) { .abo-grid { grid-template-columns: 1fr; } }
+
+/* Werte */
+.values { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.value { border-radius: 18px; padding: 26px; display: grid; gap: 10px; align-content: start; border: 1px solid var(--line); }
+.value .letter { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; font-family: var(--display); font-size: 26px; background: var(--card); }
+.value h3 { font-style: italic; }
+.value p { color: var(--muted); font-size: 16px; }
+.value:nth-child(1) { background: var(--t1); } .value:nth-child(1) .letter { color: var(--t1-ink); }
+.value:nth-child(2) { background: var(--t2); } .value:nth-child(2) .letter { color: var(--t2-ink); }
+.value:nth-child(3) { background: var(--t3); } .value:nth-child(3) .letter { color: var(--t3-ink); }
+.value:nth-child(4) { background: var(--t4); } .value:nth-child(4) .letter { color: var(--t4-ink); }
+@media (max-width: 1000px) { .values { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .values { grid-template-columns: 1fr; } }
+
+/* Foto-Geschichte */
+.story { display: grid; grid-template-columns: 1.15fr .85fr; border-radius: 24px; overflow: hidden; background: var(--stage); color: var(--on-stage); margin: 0; }
+.story img { width: 100%; height: 100%; object-fit: cover; min-height: 280px; }
+.story figcaption { padding: clamp(26px, 4vw, 48px); display: grid; gap: 14px; align-content: center; }
+.story h3 { font-size: clamp(30px, 3.4vw, 42px); }
+.story h3 em { color: var(--brass); }
+.story p { color: var(--on-stage-muted); }
+@media (max-width: 800px) { .story { grid-template-columns: 1fr; } }
+
+/* Projektblog */
+.blog-band { background: var(--card); border-block: 1px solid var(--line); }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 28px; }
+.filters button { font: 600 14px var(--body); padding: 9px 16px; border-radius: 999px; border: 1.5px solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer; }
+.filters button[aria-pressed="true"] { background: var(--stage); color: var(--on-stage); border-color: var(--stage); }
+.posts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.post { border: 1px solid var(--line); border-radius: 18px; padding: 24px; background: var(--paper); display: grid; gap: 10px; align-content: start; }
+.post[hidden] { display: none; }
+.post .meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 14px; font-size: 13px; color: var(--muted); }
+.post .meta .label { font-size: 12px; }
+.post .cat { display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .1em; padding: 2px 9px; border-radius: 999px; background: var(--t2); color: var(--t2-ink); }
+.post .cat.care { background: var(--t3); color: var(--t3-ink); }
+.post p { color: var(--muted); font-size: 16px; }
+.post details summary { cursor: pointer; font-weight: 600; color: var(--brass); font-size: 15px; }
+.post details p { margin-top: 10px; }
+.post details a { display: inline-block; margin-top: 10px; font-weight: 600; color: var(--brass); }
+@media (max-width: 760px) { .posts { grid-template-columns: 1fr; } }
+
+/* Menschen */
+.kc-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 22px; margin-bottom: 26px; }
+.kc-karten > .vk { max-width: 360px; }
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+.person { display: grid; grid-template-columns: 56px 1fr; gap: 16px; align-items: start; padding: 20px 22px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.avatar { position: relative; width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-weight: 700; font-size: 16px; overflow: hidden; }
+.avatar img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.person h3 { font-size: 24px; }
+.person .role { color: var(--muted); font-size: 15px; margin: 2px 0 10px; }
+.person .role b { color: var(--brass); font-weight: 600; letter-spacing: .06em; }
+.person .buttons { display: flex; flex-wrap: wrap; gap: 8px; }
+.person .btn { padding: 7px 14px; font-size: 14px; }
+.person .btn-ghost { color: var(--ink); border-color: var(--line); }
+@media (max-width: 420px) { .people { grid-template-columns: 1fr; } .person { grid-template-columns: 1fr; } }
+.sub-head { margin: 56px 0 22px; display: grid; gap: 10px; }
+.sub-head h3 { font-size: clamp(28px, 3vw, 36px); }
+
+/* Schluss */
+.final { background: var(--stage); color: var(--on-stage); text-align: center; }
+.final .wrap { display: grid; justify-items: center; gap: 22px; }
+.final h2 { font-size: clamp(40px, 6vw, 72px); max-width: 16ch; }
+.final .lead { color: var(--on-stage-muted); }
+.final .hero-actions { justify-content: center; }
+
+footer { background: var(--stage); color: var(--on-stage-muted); border-top: 1px solid rgba(255,255,255,.08); font-size: 14px; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-block: 26px; }
+.foot-brand { display: inline-flex; align-items: center; gap: 10px; }
+.foot-brand img { width: 28px; height: 28px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
+footer a { text-decoration: none; }
+footer a:hover { color: var(--on-stage); }
+section[id] { scroll-margin-top: 140px; }
+.soon{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--brass-soft);color:var(--brass);font-size:11px;line-height:1.5;font-weight:600;letter-spacing:.02em;vertical-align:middle;white-space:nowrap}
+.links a:has(.soon){position:relative;white-space:nowrap}
+.links .soon{position:absolute;left:50%;bottom:100%;margin:0 0 3px;transform:translateX(-50%);font-size:10px;padding:0 6px}
+.menu-panel a:has(.soon){white-space:nowrap;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:3px}
+.menu-panel .soon{margin-left:0}
+
+/* ---------- TAO 365 ---------- */
+.hero .wrap > .lead, .hero h1 { max-width: 640px; }
+.hero-punkte { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--on-stage-muted); }
+.hero-punkte span::before { content: "✦"; color: var(--brass); margin-right: 7px; }
+.tore { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: clamp(40px, 7vw, 90px); }
+.tor { display: flex; flex-direction: column; gap: 10px; padding: clamp(22px, 2.6vw, 30px); border-radius: 22px; border: 1px solid rgba(255,255,255,.16); background: rgba(26,31,65,.84); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.tor .sym { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(185,130,44,.18); color: var(--brass); font-size: 22px; }
+.tor .wer { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--brass); }
+.tor h2 { font-size: clamp(28px, 2.8vw, 36px); }
+.tor p { color: #dfe2f2; font-size: 16px; }
+.tor .rhythmus { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 600; color: var(--on-stage); }
+.tor .btn { align-self: flex-start; }
+@media (max-width: 900px) { .tore { grid-template-columns: 1fr; } }
+
+.split { display: grid; grid-template-columns: 1.05fr .95fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.split-copy { display: grid; gap: 16px; }
+.perspektiven { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 6px 0; }
+.perspektive { border-radius: 16px; padding: 18px; border: 1px solid var(--line); background: var(--card); display: grid; gap: 6px; }
+.perspektive b { font-family: var(--display); font-weight: 400; font-size: 24px; font-style: italic; color: var(--brass); }
+.perspektive span { color: var(--muted); font-size: 15px; }
+.bildkarte { margin: 0; border-radius: 24px; overflow: hidden; background: var(--stage); color: var(--on-stage); }
+.bildkarte img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.bildkarte figcaption { padding: 22px 24px 26px; display: grid; gap: 6px; }
+.bildkarte .label { font-size: 12px; }
+.bildkarte h3 { font-size: 28px; }
+.bildkarte p { color: var(--on-stage-muted); font-size: 16px; }
+@media (max-width: 860px) { .split, .perspektiven { grid-template-columns: 1fr; } }
+
+.themen-band { background: var(--card); border-block: 1px solid var(--line); }
+.themen { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; list-style: none; margin: 0; padding: 0; counter-reset: monat; }
+.themen li { border: 1px solid var(--line); border-radius: 16px; padding: 18px 18px 20px; background: var(--paper); display: grid; gap: 4px; }
+.themen li b { font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); }
+.themen li span { font-family: var(--display); font-size: 21px; line-height: 1.2; }
+@media (max-width: 1000px) { .themen { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 700px) { .themen { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 420px) { .themen { grid-template-columns: 1fr; } }
+
+.termine { display: grid; gap: 14px; }
+.termin { display: grid; grid-template-columns: 110px 1fr auto; gap: 20px; align-items: center; padding: 20px 24px; border-radius: 18px; background: var(--card); border: 1px solid var(--line); }
+.termin .tag { display: grid; justify-items: center; gap: 2px; padding: 12px 8px; border-radius: 14px; background: var(--stage); color: var(--on-stage); text-align: center; }
+.termin .tag b { font-size: 13px; letter-spacing: .14em; color: var(--brass); }
+.termin .tag span { font-family: var(--display); font-size: 24px; line-height: 1.1; }
+.termin h3 { font-size: 26px; margin-bottom: 4px; }
+.termin p { color: var(--muted); font-size: 16px; }
+.termin .preis-hinweis { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; padding: 3px 10px; border-radius: 999px; background: var(--brass-soft); color: var(--brass); }
+@media (max-width: 760px) { .termin { grid-template-columns: 1fr; } .termin .tag { justify-self: start; grid-auto-flow: column; gap: 10px; padding: 8px 14px; } .termin .btn { justify-self: start; } }
+
+.stufen { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; max-width: 980px; }
+.stufe { background: var(--card); border: 1.5px solid var(--line); border-radius: 22px; padding: clamp(24px, 3vw, 34px); display: flex; flex-direction: column; gap: 14px; }
+.stufe.premium { border-color: var(--brass); box-shadow: 0 18px 50px rgba(26, 31, 65, .12); }
+.stufe .tag { align-self: flex-start; background: var(--brass); color: #1a1407; font-weight: 600; font-size: 14px; padding: 3px 12px; border-radius: 999px; }
+.stufe .preis { font-family: var(--display); font-size: clamp(40px, 4.4vw, 52px); line-height: 1; }
+.stufe .preis small { font-family: var(--body); font-size: 16px; color: var(--muted); }
+.stufe .fuer { color: var(--muted); }
+.stufe ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; flex: 1; }
+.stufe li { position: relative; padding-left: 26px; font-size: 16px; }
+.stufe li::before { content: ""; position: absolute; left: 2px; top: .45em; width: 12px; height: 7px; border-left: 2.5px solid var(--brass); border-bottom: 2.5px solid var(--brass); transform: rotate(-45deg); }
+.stufe .btn { justify-content: center; }
+.stufen-fine { margin-top: 18px; font-size: 14px; color: var(--muted); max-width: 70ch; }
+.stufen-fine a { color: var(--brass); font-weight: 600; }
+@media (max-width: 760px) { .stufen { grid-template-columns: 1fr; } }
+
+.tao-karten { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 26px 22px; margin-bottom: 26px; }
+.tao-karten > .vk { max-width: 360px; }
+.person .marke { display: block; font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--brass); margin-top: 2px; }
+.person .bio { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
+.experten-hinweis { margin-top: 22px; font-size: 15px; color: var(--muted); }
+
+.post .cat-impulse { background: var(--t4); color: var(--t4-ink); }
+.post .cat-wissen { background: var(--t3); color: var(--t3-ink); }
+
+.foerder { display: grid; grid-template-columns: auto 1fr auto; gap: 24px; align-items: center; padding: clamp(24px, 3.4vw, 40px); border-radius: 24px; background: var(--card); border: 1.5px solid var(--brass); }
+.foerder .sym { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--brass-soft); color: var(--brass); font-size: 30px; }
+.foerder h3 { font-size: clamp(28px, 3vw, 36px); margin-bottom: 6px; }
+.foerder p { color: var(--muted); }
+@media (max-width: 760px) { .foerder { grid-template-columns: 1fr; } .foerder .btn { justify-self: start; } }
+</style>
+<link rel="stylesheet" href="assets/menue.css?v=20261230-2">
+<link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="oik-kopf">
+  <div class="ok-wrap">
+    <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
+    <nav class="ok-links" aria-label="Hauptnavigation">
+      <a href="foerder-check.html">Förder-Check</a>
+      <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="tao.html" aria-current="page">TAO</a>
+      <a href="mitglieder.html">Mitgliederbereich</a>
+      <a href="login.html" data-konto>Login</a>
+      <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+    </nav>
+    <details class="ok-menu">
+      <summary>Menü</summary>
+      <nav class="ok-panel" aria-label="Mobile Navigation">
+        <a href="index.html">Startseite</a>
+        <a href="foerder-check.html">Förder-Check</a>
+        <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="tao.html" aria-current="page">TAO</a>
+        <a href="mitglieder.html">Mitgliederbereich</a>
+        <a href="login.html" data-konto>Login</a>
+        <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
+      </nav>
+    </details>
+  </div>
+</header>
+<nav class="subnav" aria-label="TAO 365">
+  <div class="wrap">
+    <a class="tag" href="#oben">TAO 365</a>
+    <a href="#tagesimpulse">Tagesimpulse</a>
+    <a href="#termine">Live-Termine</a>
+    <a href="#mitglied">Kostenfrei starten</a>
+    <a href="#experten">Experten</a>
+    <a href="#blog">TAO-Blog</a>
+    <a href="#tiefer">BAFA-Förder-Check</a>
+  </div>
+</nav>
+
+<main id="inhalt">
+  <section class="hero" id="oben">
+    <div class="wrap">
+      <span class="label">TAO 365 · Dein Entwicklungsraum bei OIKANIA · ab 1. Januar 2027</span>
+      <h1>Wachstum beginnt <em>in dir.</em></h1>
+      <p class="lead">Dein Leben. Dein Weg. Drei Menschen begleiten dich auf deiner persönlichen und unternehmerischen Entwicklungsreise. Du startest mit einer <strong>kostenfreien Registrierung bei OIKANIA</strong>.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#tagesimpulse">Mehr über TAO 365</a>
+      </div>
+      <p class="hero-punkte"><span>Jederzeit einsteigen</span><span>Kostenfreie Registrierung</span><span>Im eigenen Tempo</span></p>
+      <div class="tore" aria-label="Drei Eintrittstore">
+        <article class="tor">
+          <span class="sym" aria-hidden="true">☀</span>
+          <span class="wer">Nadja</span>
+          <h2>Täglicher Impuls</h2>
+          <p>Jeden Tag zwei kostenfreie Impulse, einer persönlich und einer unternehmerisch. Für alle, die bei OIKANIA registriert sind.</p>
+          <span class="rhythmus">Täglich · kostenfrei</span>
+          <a class="btn btn-gold btn-small" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="tor">
+          <span class="sym" aria-hidden="true">✧</span>
+          <span class="wer">Rica-Jannice</span>
+          <h2>Wöchentliche Live-Vertiefung</h2>
+          <p>ANKommen: gemeinsam in das Wochenthema eintauchen, Erfahrungen austauschen und bewusst erleben.</p>
+          <span class="rhythmus">Wöchentlich live</span>
+          <a class="btn btn-ghost btn-small" href="#termine">Mehr erfahren</a>
+        </article>
+        <article class="tor">
+          <span class="sym" aria-hidden="true">♡</span>
+          <span class="wer">Daniel</span>
+          <h2>Herzöffnungs&shy;session</h2>
+          <p>Sonntags gemeinsam das Herz öffnen. Die erste Teilnahme ist kostenfrei, jede weitere Session buchst du zum halben regulären Preis.</p>
+          <span class="rhythmus">Sonntags · 1× kostenfrei, danach 50 %</span>
+          <a class="btn btn-ghost btn-small" href="#termine">Mehr erfahren</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tagesimpulse" aria-labelledby="impuls-titel">
+    <div class="wrap split">
+      <div class="split-copy">
+        <span class="label">Tagesimpulse mit Nadja</span>
+        <h2 id="impuls-titel">Ein Impuls. <em>Zwei Perspektiven.</em></h2>
+        <p class="lead">Nadja gestaltet auf Grundlage des Urwissens der Ankademie jeden Tag zwei eigenständige Impulse. Die zwölf Themen der Rauhnächte geben die Richtung vor.</p>
+        <div class="perspektiven">
+          <div class="perspektive"><b>ICH persönlich</b><span>Was bewegt mich in meinem Leben?</span></div>
+          <div class="perspektive"><b>ICH als Unternehmer</b><span>Wie gestalte ich mein Wirken bewusst?</span></div>
+        </div>
+        <p class="lead">Die vollständigen Impulse bekommst du kostenfrei, sobald du bei OIKANIA registriert bist. Dort findest du auch die weiteren Angebote von TAO 365.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Zum kostenfreien Einstieg <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <figure class="bildkarte">
+        <img src="assets/tao-impulse.webp" alt="Kerze, offenes Tagebuch und eine Tasse auf einem Holztisch" width="850" height="567" loading="lazy">
+        <figcaption>
+          <span class="label">Januar</span>
+          <h3>Familie, Wurzeln &amp; Ahnen</h3>
+          <p>Was trägt mich? Welche Erfahrungen und Menschen haben mich geprägt?</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section themen-band" aria-labelledby="themen-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Inspiration für 365 Tage</span>
+        <h2 id="themen-titel">Die 12 Themen <em>der Rauhnächte</em></h2>
+        <p class="lead">Jeder Monat hat sein eigenes Thema. Die täglichen Impulse greifen es auf, persönlich und unternehmerisch.</p>
+      </div>
+      <ol class="themen">
+        <li><b>Januar</b><span>Familie · Wurzeln · Ahnen</span></li>
+        <li><b>Februar</b><span>Innere Kraft · Höheres Selbst · Innere Führung</span></li>
+        <li><b>März</b><span>Herzöffnung · Wunder · Mitgefühl</span></li>
+        <li><b>April</b><span>Gewohnheiten · Verhaltensmuster · Veränderung</span></li>
+        <li><b>Mai</b><span>Freundschaften · Beziehungen · Gemeinschaft</span></li>
+        <li><b>Juni</b><span>Reinigung des Geistes · Klarheit</span></li>
+        <li><b>Juli</b><span>Offenheit · Neubeginn · Wachstum</span></li>
+        <li><b>August</b><span>Lebensfreude · Dankbarkeit · Fülle</span></li>
+        <li><b>September</b><span>Innere Mitte · Balance · Ausrichtung</span></li>
+        <li><b>Oktober</b><span>Vision · Intuition · Eingebung</span></li>
+        <li><b>November</b><span>Lebensmission · Sinn · Berufung</span></li>
+        <li><b>Dezember</b><span>Gnade · Vergebung · Rituale</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="termine" aria-labelledby="termine-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Gemeinsam erleben</span>
+        <h2 id="termine-titel">Live mit <em>Rica und Daniel</em></h2>
+        <p class="lead">Ein verlässlicher Rhythmus und Raum für echte Verbindung. Den Zugang bekommst du nach deiner kostenfreien Registrierung.</p>
+      </div>
+      <div class="termine">
+        <article class="termin">
+          <div class="tag"><b>MI</b><span>19:19</span></div>
+          <div>
+            <h3>ANKommen mit Rica</h3>
+            <p>Rica vertieft jede Woche live das aktuelle Thema. Gemeinsam tauchen wir in das Wochenthema ein, tauschen Erfahrungen aus und erleben es bewusst. Regulärer Termin laut Ankademie-Kalender: mittwochs um 19:19 Uhr (deutsche Zeit). Buchungs- und Zugangsinformationen folgen.</p>
+          </div>
+          <a class="btn btn-ghost btn-small" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren</a>
+        </article>
+        <article class="termin">
+          <div class="tag"><b>SO</b><span>03.01.</span></div>
+          <div>
+            <h3>Herzöffnungssession mit Daniel</h3>
+            <p>Daniel lädt sonntags zur Herzöffnungssession ein. Der erste Termin ist für Sonntag, den 3. Januar 2027 vorgesehen. Uhrzeit, regulärer Preis und Buchungszugang folgen.</p>
+            <span class="preis-hinweis">Erste Teilnahme kostenfrei · danach jede Session zum halben Preis</span>
+          </div>
+          <a class="btn btn-ghost btn-small" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section themen-band" id="mitglied" aria-labelledby="mitglied-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Dein erster Schritt ist kostenfrei</span>
+        <h2 id="mitglied-titel">Registriere dich <em>bei OIKANIA</em></h2>
+        <p class="lead">Mit deiner kostenfreien Registrierung bekommst du die Tagesimpulse und den Zugang zu den Angeboten von Nadja, Rica und Daniel. Wenn du mehr möchtest, buchst du Premium dazu.</p>
+      </div>
+      <div class="stufen">
+        <article class="stufe">
+          <h3>Community</h3>
+          <div class="preis">0 € <small>dauerhaft kostenlos</small></div>
+          <p class="fuer">Für alle, die mit TAO 365 starten möchten.</p>
+          <ul>
+            <li>Zwei tägliche Impulse mit Nadja</li>
+            <li>Zugang zur Live-Vertiefung mit Rica</li>
+            <li>Erste Herzöffnungssession mit Daniel kostenfrei</li>
+            <li>OIKANIA-Konto mit digitaler Visitenkarte</li>
+            <li>Infoabende, Events und Community</li>
+          </ul>
+          <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren <span aria-hidden="true">→</span></a>
+        </article>
+        <article class="stufe premium">
+          <span class="tag">Für Unternehmer</span>
+          <h3>Premium-Mitglied</h3>
+          <div class="preis">199 € <small>pro Jahr*</small></div>
+          <p class="fuer">Alles aus Community, dazu Sichtbarkeit und dein eigenes Backoffice.</p>
+          <ul>
+            <li>Alles aus Community</li>
+            <li>Deine Visitenkarte auf der Startseite und im Mitgliederverzeichnis</li>
+            <li>Dein eigenes Backoffice mit Kundenverwaltung (CRM)</li>
+            <li>5.000 KI-Token Guthaben pro Mitgliedsjahr inklusive</li>
+          </ul>
+          <a class="btn btn-ghost" href="premium.html">Premium buchen</a>
+        </article>
+      </div>
+      <p class="stufen-fine">* Endpreis. Mindestlaufzeit 12 Monate, danach verlängert sich die Mitgliedschaft automatisch. Alle Details zu beiden Stufen findest du unter <a href="mitgliedschaft.html">Mitgliedschaft</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" id="experten" aria-labelledby="experten-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">TAO-Expertennetzwerk</span>
+        <h2 id="experten-titel">Menschen, die <em>dich begleiten</em></h2>
+        <p class="lead">Drei eigenständige Menschen mit einer gemeinsamen Vision. Lerne sie, ihre Kompetenzen und ihre Angebote kennen.</p>
+      </div>
+      <!-- TAO-Experten aus der Verwaltung (Knopf „TAO“): Visitenkarten aus dem Mitgliederbereich, Klick öffnet das Profil.
+           Die Kacheln unten sind der Ersatz, falls die Datenbank nicht erreichbar ist. Rica steht als Platzhalter da,
+           bis sie ein OIKANIA-Konto hat und in der Verwaltung den Knopf „TAO“ bekommt. -->
+      <div class="tao-karten" id="tao-karten" hidden></div>
+      <div class="people">
+        <article class="person" data-vk-id="ab35b91a-1b5c-419f-b0fb-7c08fc2edc26"><span class="avatar" aria-hidden="true">NK<img src="https://www.nadja-kraemer.de/assets/nadja.png" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></span><div><h3>Nadja Krämer</h3><p class="role"><span class="marke">OIKANIA · Welt in neu</span>Persönliche und unternehmerische Entwicklung</p><p class="bio">Nadja verbindet persönliche Entwicklung mit unternehmerischem Wirken und gestaltet die täglichen Impulse.</p><div class="buttons"><a class="btn btn-gold" href="mitglieder.html?p=ab35b91a-1b5c-419f-b0fb-7c08fc2edc26">Profil ansehen</a><a class="btn btn-ghost" href="https://nadja-kraemer.de/" rel="noopener">Website</a></div></div></article>
+        <article class="person" data-platzhalter="rica"><span class="avatar" aria-hidden="true">RJ</span><div><h3>Rica-Jannice</h3><p class="role"><span class="marke">Ankademie · Urwissen</span>Ganzheitliche Entwicklung und innere Alchemie</p><p class="bio">Rica bringt die Philosophie der Ankademie in die gemeinsame Reise ein. In ihrer wöchentlichen Live-Vertiefung ANKommen entsteht Raum für gemeinsames Erleben.</p><div class="buttons"><a class="btn btn-ghost" href="#termine">Live-Vertiefung</a></div></div></article>
+        <article class="person" data-vk-id="b9ca2825-1147-4f67-adfd-f4f3cecfb404"><span class="avatar" aria-hidden="true">DK</span><div><h3>Daniel Kluge</h3><p class="role"><span class="marke">Lebe dich selbst</span>Herzöffnung und Verbindung</p><p class="bio">Daniel lädt sonntags zur Herzöffnungssession ein. Die erste Teilnahme ist kostenfrei.</p><div class="buttons"><a class="btn btn-gold" href="mitglieder.html?p=b9ca2825-1147-4f67-adfd-f4f3cecfb404">Profil ansehen</a></div></div></article>
+      </div>
+      <p class="experten-hinweis">Unser Expertennetzwerk wächst Schritt für Schritt. Weitere Experten nehmen wir nach gemeinsamer Abstimmung auf.</p>
+    </div>
+  </section>
+
+  <section class="section blog-band" id="blog" aria-labelledby="blog-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">TAO-Blog</span>
+        <h2 id="blog-titel">Impulse, Geschichten <em>und Wissen</em></h2>
+        <p class="lead">Gedanken, Impulse und Expertenwissen für deinen eigenen Weg, geschrieben von unseren TAO-Experten.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Kategorie wählen">
+        <button type="button" data-filter="alle" aria-pressed="true">Alle anzeigen</button>
+        <button type="button" data-filter="tao365" aria-pressed="false">TAO 365</button>
+        <button type="button" data-filter="impulse" aria-pressed="false">Tagesimpulse</button>
+        <button type="button" data-filter="wissen" aria-pressed="false">Expertenwissen</button>
+      </div>
+      <!-- Beiträge kommen aus Supabase (Tabelle tao_beitraege), die TAO-Experten schreiben sie direkt auf dieser Seite.
+           Die festen Beiträge unten sind der Ersatz, falls die Datenbank nicht erreichbar ist. -->
+      <div class="posts">
+        <article class="post" data-cat="tao365">
+          <div class="meta"><span><span class="cat">TAO 365</span> <span class="label">Willkommen</span></span><time datetime="2027-01-01">1. Januar 2027</time></div>
+          <h3>Willkommen bei TAO 365</h3>
+          <p>Ein neues Jahr. Ein neuer Raum für Entwicklung. Du darfst jederzeit beginnen.</p>
+          <details><summary>Beitrag lesen</summary><p>TAO 365 ist eine Einladung, dein Leben bewusst zu gestalten. Jeden Tag ein Impuls, jede Woche eine Live-Vertiefung mit Rica und sonntags die Herzöffnungssession mit Daniel.</p><p>Du kannst jederzeit einsteigen. Beginne mit einem kleinen Impuls und entdecke deinen eigenen Weg.</p></details>
+        </article>
+        <article class="post" data-cat="impulse">
+          <div class="meta"><span><span class="cat cat-impulse">Tagesimpulse</span> <span class="label">Januar · Nadja</span></span><time datetime="2027-01-01">1. Januar 2027</time></div>
+          <h3>Familie, Wurzeln und Ahnen</h3>
+          <p>Was trägt dich? Der Januar lädt dich ein, deine Wurzeln bewusst wahrzunehmen.</p>
+          <details><summary>Beitrag lesen</summary><p>Jeder Mensch hat eine Geschichte. Wurzeln können Familie, gewählte Bezugspersonen, Orte und Gemeinschaften sein. Nimm heute wahr, was dir im Alltag Halt gibt, ohne es zu bewerten.</p><p>Die vollständigen persönlichen und unternehmerischen Tagesimpulse bekommst du nach deiner kostenfreien Registrierung bei OIKANIA.</p></details>
+        </article>
+        <article class="post" data-cat="wissen">
+          <div class="meta"><span><span class="cat cat-wissen">Expertenwissen</span> <span class="label">Live-Vertiefung · Rica</span></span><time datetime="2027-01-01">1. Januar 2027</time></div>
+          <h3>ANKommen: Raum für Vertiefung</h3>
+          <p>Mit Rica die Themen der Woche gemeinsam vertiefen und bewusst erleben.</p>
+          <details><summary>Beitrag lesen</summary><p>Die wöchentliche Live-Vertiefung ANKommen mit Rica öffnet einen Raum für die Erfahrungen der Woche. Die Teilnahme erfolgt über den vorgesehenen Zugang nach der kostenfreien OIKANIA-Registrierung. Aktuelle Zugangsinformationen folgen nach Abstimmung.</p></details>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="tiefer" aria-labelledby="tiefer-titel">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="label">Für Unternehmer</span>
+        <h2 id="tiefer-titel">Wenn du <em>tiefer gehen</em> möchtest</h2>
+      </div>
+      <div class="foerder">
+        <span class="sym" aria-hidden="true">↗</span>
+        <div>
+          <h3>BAFA-Förder-Check</h3>
+          <p>Prüfe in wenigen Minuten, ob eine geförderte Beratung für dein Unternehmen infrage kommt. Der Check ist unverbindlich und keine Förderzusage.</p>
+        </div>
+        <a class="btn btn-gold" href="foerder-check.html">Zum Förder-Check <span aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section final">
+    <div class="wrap">
+      <h2>Dein erster Schritt <em>ist kostenfrei.</em></h2>
+      <p class="lead">Registriere dich kostenfrei bei OIKANIA. Entdecke die Tagesimpulse und die Angebote von Nadja, Rica und Daniel. Du entscheidest selbst, wie weit du gehen möchtest.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Jetzt kostenfrei registrieren <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="premium.html">Premium buchen</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
+
+<script src="assets/config.js"></script>
+<script src="assets/visitenkarte.js?v=20261113-1"></script>
+<script src="assets/tao-blog.js?v=20261230-1"></script>
+<script src="assets/konto.js?v=20261117-1"></script>
+<script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
+<script src="assets/werber.js?v=20261229-1"></script>
+<script src="assets/studio-hinweis.js?v=20261230-1"></script>
+</body>
+</html>
