@@ -313,9 +313,12 @@
   // ---------- Kontaktliste ----------
   async function kontakteLaden() {
     var r = await sb.from('kunden_kontakte').select('*').order('nachname', { ascending: true, nullsFirst: false }).limit(10000);
-    if (r.error) { kontakte = fehltTabelle(r.error) ? false : []; return []; }
-    kontakte = r.data || []; return kontakte;
+    if (r.error) { kontakte = fehltTabelle(r.error) ? false : []; melden(); return []; }
+    kontakte = r.data || []; melden(); return kontakte;
   }
+  // Freigeschaltete Kontakte erscheinen auch in der Liste „Partner verwalten“ (verwaltung-k7m2q9.html)
+  function melden() { document.dispatchEvent(new CustomEvent('oikania-kontakte')); }
+  window.kundenFreigeschaltet = function () { return (kontakte || []).filter(function (c) { return c.freigeschaltet; }); };
   async function loeschen(id) {
     var c = (kontakte || []).filter(function (x) { return x.id === id; })[0];
     if (!c || !confirm('Kontakt „' + ([c.vorname, c.nachname].filter(Boolean).join(' ') || c.firma || c.email) + '“ löschen?')) return;
@@ -341,7 +344,7 @@
     var r = await sb.rpc('admin_kunde_freischalten', { p_id: id, p_frei: frei });
     if (r.error) { document.getElementById('kuMeldung').textContent = 'Freischalten ging nicht: ' + r.error.message; return; }
     (kontakte || []).forEach(function (c) { if (c.id === id) c.freigeschaltet = frei; });
-    zeigen();
+    melden(); zeigen();
   }
   function marke(text, art) {
     var f = art === 'gut' ? 'background:#e3f1e6;border-color:rgba(46,125,70,.35);color:#235c34' : 'background:#fff1d6;border-color:rgba(190,120,20,.4);color:#7a4a05';
