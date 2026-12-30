@@ -36,3 +36,13 @@ html body .ok-sub a { flex: none; text-decoration: none; font-size: 14px; font-w
 html body .ok-sub a:hover { background: #f3f4f8; color: #171b34; }
 html body .ok-sub .ok-sub-tag { color: #b9822c; letter-spacing: .1em; text-transform: uppercase; font-size: 12px; padding-left: 0; }
 @media (prefers-color-scheme: dark) { html:not([data-theme="light"]) body .ok-sub { background: #171b33; border-color: #2a2f4d; } html:not([data-theme="light"]) body .ok-sub a { color: #a7abc6; } html:not([data-theme="light"]) body .ok-sub a:hover { background: #0f1226; color: #e6e8f2; } }
+/* Studio-Knopf als Blickfang (30.12.2026) */
+html body .oik-kopf .ok-studio { position: relative; display: inline-flex; align-items: center; gap: 7px; padding: 9px 16px !important; border-radius: 999px !important; color: #f7e7c6 !important; font-weight: 600; text-decoration: none !important; background: linear-gradient(#1a1f41, #1a1f41) padding-box, linear-gradient(120deg, #e9c27a, #7fd0c4, #b98cf0, #e9c27a) border-box !important; background-size: 100% 100%, 300% 300% !important; border: 1.5px solid transparent !important; box-shadow: 0 0 16px rgba(233,194,122,.28); animation: okStudioGlanz 6s linear infinite; }
+html body .oik-kopf .ok-studio::after { display: none !important; }
+html body .oik-kopf .ok-studio:hover { color: #fff !important; box-shadow: 0 0 22px rgba(233,194,122,.5); }
+html body .oik-kopf .ok-studio .ok-studio-stern { color: #e9c27a; font-size: 15px; line-height: 1; }
+html body .oik-kopf .ok-studio .ok-neu { position: absolute; top: -9px; right: -6px; padding: 0 6px; border-radius: 999px; background: #e9c27a; color: #1a1407; font-size: 10px; font-weight: 800; letter-spacing: .06em; line-height: 16px; }
+html body .oik-kopf .ok-panel .ok-studio { justify-content: center; margin-top: 6px; }
+html body .oik-kopf .ok-panel .ok-studio .ok-neu { top: -7px; right: 10px; }
+@keyframes okStudioGlanz { 0% { background-position: 0 0, 0% 50%; } 100% { background-position: 0 0, 300% 50%; } }
+@media (prefers-reduced-motion: reduce) { html body .oik-kopf .ok-studio { animation: none; } }
