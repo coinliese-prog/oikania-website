@@ -2,9 +2,11 @@
 -- Einmal im Supabase-SQL-Editor ausführen. Kann mehrfach ausgeführt werden.
 --  1. admin_partner_kontakte(): Telefon und weitere Kontaktwege der Mitglieder für den Export (nur Admins).
 --  2. Tabelle kunden_kontakte: importierte Kunden, die (noch) kein Konto haben. Nur Admins lesen/schreiben.
---  3. admin_kunden_import(jsonb): liest eine Liste ein. Dubletten (gleiche E-Mail ODER gleicher Vor- und Nachname,
---     auch gegenüber Mitgliederkonten und innerhalb der Datei) werden NICHT importiert.
---     Neue Kontakte sind zunächst nicht freigeschaltet (freigeschaltet = false).
+--  3. admin_kunden_import(jsonb, quelle, freischalten): liest eine Liste ein.
+--     Gleiche E-Mail (gegen Kontakte, Mitglieder, innerhalb der Datei) = Dublette, wird NICHT importiert.
+--     Gleicher Vor- und Nachname mit anderer/fehlender E-Mail = mögliche Dublette: wird nur importiert,
+--     wenn der Admin sie in der Vorschau freigegeben hat (Zeile mit "trotz_name": true).
+--     p_freischalten = true: alle neuen Kontakte sofort freigeschaltet, sonst warten sie auf Freischaltung von Hand.
 --  4. admin_kunde_freischalten(uuid, boolean): Kontakt von Hand freischalten oder zurücknehmen.
 -- Es werden keine Konten angelegt und keine E-Mails verschickt.
 
@@ -56,7 +58,8 @@ create policy "kunden nur admins" on public.kunden_kontakte
 -- 3) Import: p_zeilen = [{vorname, nachname, firma, email, telefon, strasse, plz, ort, land, notiz}, …]
 -- Rückgabe: Anzahl neu, Anzahl Dubletten (nicht importiert), Anzahl leerer Zeilen, Liste der Dubletten (Name/E-Mail + Grund).
 drop function if exists public.admin_kunden_import(jsonb, text);
-create function public.admin_kunden_import(p_zeilen jsonb, p_quelle text default null)
+drop function if exists public.admin_kunden_import(jsonb, text, boolean);
+create function public.admin_kunden_import(p_zeilen jsonb, p_quelle text default null, p_freischalten boolean default false)
 returns table (neu int, dubletten int, uebersprungen int, dubletten_liste jsonb)
 language plpgsql security definer set search_path = public, auth as $$
 declare z jsonb; v_neu int := 0; v_dup int := 0; v_skip int := 0; v_liste jsonb := '[]'::jsonb;
@@ -76,6 +79,7 @@ begin
     v_grund := null;
     if v_mail is not null and exists (select 1 from public.kunden_kontakte k where lower(k.email) = v_mail) then v_grund := 'E-Mail schon als Kontakt vorhanden';
     elsif v_mail is not null and exists (select 1 from auth.users u where lower(u.email) = v_mail) then v_grund := 'E-Mail gehört schon zu einem Mitglied';
+    elsif coalesce((z->>'trotz_name')::boolean, false) then v_grund := null;
     elsif v_vn is not null and v_nn is not null and exists (select 1 from public.kunden_kontakte k
           where lower(regexp_replace(trim(coalesce(k.vorname, '') || ' ' || coalesce(k.nachname, '')), '\s+', ' ', 'g')) = v_name) then v_grund := 'Vor- und Nachname schon als Kontakt vorhanden';
     elsif v_vn is not null and v_nn is not null and exists (select 1 from public.profiles p
@@ -88,16 +92,18 @@ begin
       end if;
       continue;
     end if;
-    insert into public.kunden_kontakte (vorname, nachname, firma, email, telefon, strasse, plz, ort, land, notiz, quelle, freigeschaltet)
+    insert into public.kunden_kontakte (vorname, nachname, firma, email, telefon, strasse, plz, ort, land, notiz, quelle,
+                                        freigeschaltet, freigeschaltet_am, freigeschaltet_von)
     values (v_vn, v_nn, nullif(trim(z->>'firma'), ''), v_mail,
             nullif(trim(z->>'telefon'), ''), nullif(trim(z->>'strasse'), ''), nullif(trim(z->>'plz'), ''),
-            nullif(trim(z->>'ort'), ''), nullif(trim(z->>'land'), ''), nullif(trim(z->>'notiz'), ''), p_quelle, false);
+            nullif(trim(z->>'ort'), ''), nullif(trim(z->>'land'), ''), nullif(trim(z->>'notiz'), ''), p_quelle,
+            coalesce(p_freischalten, false), case when p_freischalten then now() end, case when p_freischalten then auth.uid() end);
     v_neu := v_neu + 1;
   end loop;
   return query select v_neu, v_dup, v_skip, v_liste;
 end $$;
-revoke execute on function public.admin_kunden_import(jsonb, text) from public, anon;
-grant execute on function public.admin_kunden_import(jsonb, text) to authenticated;
+revoke execute on function public.admin_kunden_import(jsonb, text, boolean) from public, anon;
+grant execute on function public.admin_kunden_import(jsonb, text, boolean) to authenticated;
 
 -- 4) Von Hand freischalten
 create or replace function public.admin_kunde_freischalten(p_id uuid, p_frei boolean default true) returns void

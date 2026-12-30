@@ -1,8 +1,9 @@
 // Verwaltung: alle Kunden exportieren (Excel/CSV) und Kundenlisten importieren (Excel/CSV)
 // Export = alle Mitgliederkonten (admin_partner_liste, admin_stufen_liste, admin_partner_kontakte) + importierte Kontakte (kunden_kontakte).
 // Import = Tabelle kunden_kontakte über RPC admin_kunden_import (SQL 20261230_kunden-export-import.sql). Es entstehen keine Konten, keine Mails.
-// Dubletten (gleiche E-Mail oder gleicher Vor- und Nachname, auch gegenüber Mitgliedern und innerhalb der Datei) werden nicht importiert.
-// Neue Kontakte warten auf Freischaltung von Hand (admin_kunde_freischalten).
+// Gleiche E-Mail (gegen Mitglieder, Kontakte, innerhalb der Datei) = Dublette, wird nicht importiert.
+// Gleicher Vor- und Nachname mit anderer/fehlender E-Mail = mögliche Dublette: eigene Liste, der Admin entscheidet je Eintrag.
+// Beim Import wählbar: alle sofort freischalten oder von Hand freischalten (admin_kunde_freischalten).
 (function () {
   'use strict';
   var kontakte = null, vorschau = null, offen = false, nurOffene = false, letzteDubletten = [];
@@ -238,7 +239,7 @@
       if (kontakte === null) await kontakteLaden();
       var mails = {}, namen = {};
       (kontakte || []).forEach(function (c) { if (c.email) mails[String(c.email).toLowerCase()] = 1; var k = nameKey((c.vorname || '') + ' ' + (c.nachname || '')); if (c.vorname && c.nachname) namen[k] = 1; });
-      var zeilen = [], schonMitglied = 0, dubletten = [];
+      var zeilen = [], schonMitglied = 0, dubletten = [], moegliche = [];
       roh.slice(1).forEach(function (z) {
         function w(f) { return map[f] == null ? '' : String(z[map[f]] == null ? '' : z[map[f]]).trim(); }
         if (map.art != null && /^mitglied$/i.test(w('art'))) { schonMitglied++; return; }
@@ -250,34 +251,44 @@
         var nk = nameKey(o.vorname + ' ' + o.nachname), mitName = o.vorname && o.nachname, grund = '';
         if (o.email && mitglieder[o.email]) grund = 'E-Mail gehört schon zu einem Mitglied';
         else if (o.email && mails[o.email]) grund = 'E-Mail schon vorhanden';
-        else if (mitName && mitgliedNamen[nk]) grund = 'Name gehört schon zu einem Mitglied';
-        else if (mitName && namen[nk]) grund = 'Vor- und Nachname schon vorhanden';
         if (grund) { dubletten.push({ name: (o.vorname + ' ' + o.nachname).trim(), email: o.email, grund: grund }); return; }
-        if (o.email) mails[o.email] = 1; if (mitName) namen[nk] = 1;
+        if (o.email) mails[o.email] = 1;
+        if (mitName && (mitgliedNamen[nk] || namen[nk])) {
+          moegliche.push({ o: o, ja: false, grund: mitgliedNamen[nk] ? 'Name gehört schon zu einem Mitglied' : namen[nk] === 2 ? 'Name steht schon weiter oben in der Datei' : 'Name schon als Kontakt vorhanden' });
+          return;
+        }
+        if (mitName) namen[nk] = 2;
         zeilen.push(o);
       });
       var erkannt = Object.keys(map).filter(function (f) { return f !== 'art'; }).map(function (f) { return kopf[map[f]] + ' → ' + f; });
-      vorschau = { datei: datei.name, zeilen: zeilen, schonMitglied: schonMitglied, dubletten: dubletten, erkannt: erkannt };
+      vorschau = { datei: datei.name, zeilen: zeilen, schonMitglied: schonMitglied, dubletten: dubletten, moegliche: moegliche, freischalten: false, erkannt: erkannt };
       m.textContent = '';
     } catch (e) { m.textContent = e.message; }
     zeigen();
   }
 
+  function importListe() {
+    if (!vorschau) return [];
+    return vorschau.zeilen.concat(vorschau.moegliche.filter(function (x) { return x.ja; }).map(function (x) { return Object.assign({}, x.o, { trotz_name: true }); }));
+  }
   async function importieren() {
-    if (!vorschau || !vorschau.zeilen.length) return;
+    var liste = importListe();
+    if (!liste.length) return;
     var m = document.getElementById('kuMeldung'), summe = { neu: 0, dubletten: 0, uebersprungen: 0 }, dupListe = (vorschau.dubletten || []).slice();
     var quelle = 'Import ' + new Date().toLocaleDateString('de-DE') + ' · ' + vorschau.datei;
-    for (var i = 0; i < vorschau.zeilen.length; i += 500) {
-      m.textContent = 'Importiere … ' + Math.min(i + 500, vorschau.zeilen.length) + ' von ' + vorschau.zeilen.length;
-      var r = await sb.rpc('admin_kunden_import', { p_zeilen: vorschau.zeilen.slice(i, i + 500), p_quelle: quelle });
+    var frei = !!vorschau.freischalten, verworfen = vorschau.moegliche.filter(function (x) { return !x.ja; }).length;
+    for (var i = 0; i < liste.length; i += 500) {
+      m.textContent = 'Importiere … ' + Math.min(i + 500, liste.length) + ' von ' + liste.length;
+      var r = await sb.rpc('admin_kunden_import', { p_zeilen: liste.slice(i, i + 500), p_quelle: quelle, p_freischalten: frei });
       if (r.error) { m.textContent = fehltTabelle(r.error) ? 'Der Import braucht einmal das SQL 20261230_kunden-export-import.sql in Supabase.' : 'Import abgebrochen: ' + r.error.message; return; }
       var x = (r.data && r.data[0]) || {};
       summe.neu += x.neu || 0; summe.dubletten += x.dubletten || 0; summe.uebersprungen += x.uebersprungen || 0; dupListe = dupListe.concat(x.dubletten_liste || []);
     }
     var schon = vorschau.schonMitglied;
-    vorschau = null; kontakte = null; offen = true; nurOffene = true; letzteDubletten = dupListe;
+    vorschau = null; kontakte = null; offen = true; nurOffene = !frei; letzteDubletten = dupListe;
     await kontakteLaden(); zeigen();
-    document.getElementById('kuMeldung').textContent = 'Fertig: ' + summe.neu + ' neu importiert (warten auf Freischaltung), ' + dupListe.length + ' Dubletten nicht importiert' +
+    document.getElementById('kuMeldung').textContent = 'Fertig: ' + summe.neu + ' neu importiert' + (frei ? ' und freigeschaltet' : ' (warten auf Freischaltung)') + ', ' + dupListe.length + ' Dubletten nicht importiert' +
+      (verworfen ? ', ' + verworfen + ' mögliche Dubletten verworfen' : '') +
       (summe.uebersprungen ? ', ' + summe.uebersprungen + ' leere Zeilen übersprungen' : '') + (schon ? ', ' + schon + ' Mitglied-Zeilen aus einem Export übersprungen' : '') + '.';
   }
 
@@ -309,7 +320,7 @@
     var b = box(); if (!b) return;
     var meldung = document.getElementById('kuMeldung'), alt = meldung ? meldung.textContent : '';
     var h = '<div class="eyebrow">Kunden</div><h2>Kunden exportieren &amp; importieren</h2>' +
-      '<p>Exportiert alle Mitglieder und importierten Kontakte als Excel- oder CSV-Tabelle. Beim Import werden Dubletten (gleiche E-Mail oder gleicher Vor- und Nachname) erkannt und nicht übernommen. Neue Kontakte warten, bis ein Admin sie von Hand freischaltet. Es entstehen keine Konten und es gehen keine E-Mails raus.</p>' +
+      '<p>Exportiert alle Mitglieder und importierten Kontakte als Excel- oder CSV-Tabelle. Beim Import werden Kunden mit schon vorhandener E-Mail nicht übernommen. Gleiche Namen mit anderer E-Mail zeigt die Vorschau separat, du entscheidest je Eintrag. Ob neue Kontakte sofort oder von Hand freigeschaltet werden, wählst du beim Import. Es entstehen keine Konten und es gehen keine E-Mails raus.</p>' +
       '<div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0">' +
       '<button class="btn small primary" type="button" data-ku="xlsx">⬇ Als Excel exportieren</button>' +
       '<button class="btn small" type="button" data-ku="csv">⬇ Als CSV exportieren</button>' +
@@ -323,12 +334,19 @@
         (vorschau.dubletten.length ? '<br><b style="color:#9a3412">' + vorschau.dubletten.length + ' Dubletten erkannt, werden nicht importiert:</b><br><small>' +
           vorschau.dubletten.slice(0, 10).map(function (d) { return esc((d.name || '') + (d.email ? ' <' + d.email + '>' : '')) + ' (' + esc(d.grund) + ')'; }).join('<br>') +
           (vorschau.dubletten.length > 10 ? '<br>… und ' + (vorschau.dubletten.length - 10) + ' weitere' : '') + '</small>' : '') +
-        '<br><small>Neue Kontakte müssen danach einzeln freigeschaltet werden.</small>' +
+        (vorschau.moegliche.length ? '<div style="margin:10px 0;padding:10px 12px;border:1px solid rgba(190,120,20,.4);border-radius:12px;background:#fff7e6">' +
+          '<b>' + vorschau.moegliche.length + ' mögliche Dubletten: gleicher Vor- und Nachname, aber andere oder keine E-Mail.</b><br><small>Hake an, wen du trotzdem importieren willst. Nicht angehakte werden verworfen.</small> ' +
+          '<a href="#" data-ku="alleja">alle anhaken</a> · <a href="#" data-ku="alenein">keine</a>' +
+          '<div style="overflow:auto;max-height:260px;margin-top:6px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th></th><th align="left">Name</th><th align="left">E-Mail</th><th align="left">Firma</th><th align="left">Telefon</th><th align="left">Grund</th></tr>' +
+          vorschau.moegliche.map(function (x, i) { return '<tr style="border-top:1px solid var(--line)"><td><input type="checkbox" data-ku-ja="' + i + '"' + (x.ja ? ' checked' : '') + '></td><td>' + esc(x.o.vorname + ' ' + x.o.nachname) + '</td><td>' + esc(x.o.email || '–') + '</td><td>' + esc(x.o.firma) + '</td><td>' + esc(x.o.telefon) + '</td><td><small>' + esc(x.grund) + '</small></td></tr>'; }).join('') +
+          '</table></div></div>' : '') +
+        '<div style="margin:10px 0"><b>Nach dem Import:</b><br><label><input type="radio" name="kuFrei" data-ku="handfrei"' + (vorschau.freischalten ? '' : ' checked') + '> Von Hand freischalten (jeder Kontakt wartet, bis ein Admin ihn freigibt)</label><br>' +
+          '<label><input type="radio" name="kuFrei" data-ku="allefrei"' + (vorschau.freischalten ? ' checked' : '') + '> Alle sofort freischalten</label></div>' +
         '<br><small>Erkannte Spalten: ' + esc(vorschau.erkannt.join(', ')) + '</small>' +
         '<div style="overflow:auto;margin:10px 0"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">Vorname</th><th align="left">Nachname</th><th align="left">Firma</th><th align="left">E-Mail</th><th align="left">Telefon</th><th align="left">Ort</th></tr>' +
         vorschau.zeilen.slice(0, 5).map(function (o) { return '<tr><td>' + esc(o.vorname) + '</td><td>' + esc(o.nachname) + '</td><td>' + esc(o.firma) + '</td><td>' + esc(o.email) + '</td><td>' + esc(o.telefon) + '</td><td>' + esc(o.ort) + '</td></tr>'; }).join('') +
         '</table>' + (vorschau.zeilen.length > 5 ? '<small>… und ' + (vorschau.zeilen.length - 5) + ' weitere</small>' : '') + '</div>' +
-        '<button class="btn small primary" type="button" data-ku="los"' + (vorschau.zeilen.length ? '' : ' disabled') + '>Jetzt importieren</button> <button class="btn small" type="button" data-ku="abbrechen">Abbrechen</button></div>';
+        '<button class="btn small primary" type="button" data-ku="los"' + (importListe().length ? '' : ' disabled') + '>' + importListe().length + ' Kunden importieren</button> <button class="btn small" type="button" data-ku="abbrechen">Abbrechen</button></div>';
     }
     if (kontakte === false) h += '<p class="help">Für Import und Kontaktliste muss einmal das SQL 20261230_kunden-export-import.sql in Supabase ausgeführt werden. Der Export funktioniert schon.</p>';
     else if (kontakte) {
@@ -359,9 +377,13 @@
   window.kundenStart = async function () {
     var b = box(); if (!b || typeof sb === 'undefined' || !sb) return;
     b.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-ku],[data-ku-weg],[data-ku-frei]'); if (!k) return;
+      var k = e.target.closest('[data-ku],[data-ku-weg],[data-ku-frei],[data-ku-ja]'); if (!k) return;
       if (k.hasAttribute('data-ku-frei')) { freischalten(k.getAttribute('data-id'), k.getAttribute('data-ku-frei') === '1'); return; }
       if (k.getAttribute('data-ku') === 'nuroffen') { nurOffene = k.checked; zeigen(); return; }
+      if (k.hasAttribute('data-ku-ja')) { vorschau.moegliche[+k.getAttribute('data-ku-ja')].ja = k.checked; zeigen(); return; }
+      var w = k.getAttribute('data-ku');
+      if (w === 'allefrei' || w === 'handfrei') { vorschau.freischalten = w === 'allefrei'; zeigen(); return; }
+      if (w === 'alleja' || w === 'alenein') { e.preventDefault(); vorschau.moegliche.forEach(function (x) { x.ja = w === 'alleja'; }); zeigen(); return; }
       if (k.tagName === 'A') e.preventDefault();
       var a = k.getAttribute('data-ku');
       if (k.hasAttribute('data-ku-weg')) loeschen(k.getAttribute('data-ku-weg'));
