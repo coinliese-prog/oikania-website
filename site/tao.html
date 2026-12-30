@@ -198,6 +198,7 @@ header { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; back
 @media (max-width: 420px) { .people { grid-template-columns: 1fr; } .person { grid-template-columns: 1fr; } }
 .sub-head { margin: 56px 0 22px; display: grid; gap: 10px; }
 .sub-head h3 { font-size: clamp(28px, 3vw, 36px); }
+.sub-head h3 em { color: var(--brass); }
 
 /* Schluss */
 .final { background: var(--stage); color: var(--on-stage); text-align: center; }
@@ -374,9 +375,9 @@ section[id] { scroll-margin-top: 140px; }
     <a class="tag" href="#oben">TAO 365</a>
     <a href="#tagesimpulse">Tagesimpulse</a>
     <a href="#termine">Live-Termine</a>
+    <a href="#tiefer">BAFA-Förder-Check</a>
     <a href="#experten">Experten</a>
     <a href="#blog">TAO-Blog</a>
-    <a href="#tiefer">BAFA-Förder-Check</a>
   </div>
 </nav>
 
@@ -530,6 +531,18 @@ section[id] { scroll-margin-top: 140px; }
           <a class="btn btn-ghost btn-small" href="login.html?registrieren&amp;stufe=community">Kostenfrei registrieren</a>
         </article>
       </div>
+      <div class="sub-head" id="tiefer">
+        <span class="label">Für Unternehmer</span>
+        <h3>Wenn du <em>tiefer gehen</em> möchtest</h3>
+      </div>
+      <div class="foerder">
+        <span class="sym" aria-hidden="true">↗</span>
+        <div>
+          <h3>BAFA-Förder-Check</h3>
+          <p>Prüfe in wenigen Minuten, ob eine geförderte Beratung für dein Unternehmen infrage kommt. Der Check ist unverbindlich und keine Förderzusage.</p>
+        </div>
+        <a class="btn btn-gold" href="foerder-check.html">Zum Förder-Check <span aria-hidden="true">→</span></a>
+      </div>
     </div>
   </section>
 
@@ -587,23 +600,6 @@ section[id] { scroll-margin-top: 140px; }
           <p>Mit Rica die Themen der Woche gemeinsam vertiefen und bewusst erleben.</p>
           <details><summary>Beitrag lesen</summary><p>Die wöchentliche Live-Vertiefung ANKommen mit Rica öffnet einen Raum für die Erfahrungen der Woche. Die Teilnahme erfolgt über den vorgesehenen Zugang nach der kostenfreien OIKANIA-Registrierung. Aktuelle Zugangsinformationen folgen nach Abstimmung.</p></details>
         </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" id="tiefer" aria-labelledby="tiefer-titel">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Für Unternehmer</span>
-        <h2 id="tiefer-titel">Wenn du <em>tiefer gehen</em> möchtest</h2>
-      </div>
-      <div class="foerder">
-        <span class="sym" aria-hidden="true">↗</span>
-        <div>
-          <h3>BAFA-Förder-Check</h3>
-          <p>Prüfe in wenigen Minuten, ob eine geförderte Beratung für dein Unternehmen infrage kommt. Der Check ist unverbindlich und keine Förderzusage.</p>
-        </div>
-        <a class="btn btn-gold" href="foerder-check.html">Zum Förder-Check <span aria-hidden="true">→</span></a>
       </div>
     </div>
   </section>
