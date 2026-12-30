@@ -18,6 +18,19 @@ RedirectMatch 403 ^/daten(/|$)
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # ---------- VORSCHALTUNG: Wartung oder Countdown (30.12.2026) ----------
+  # Ausgeschaltet = beide Schalt-Zeilen mit # davor. Zum Einschalten bei GENAU EINER Zeile das # entfernen.
+  # Betroffen sind nur die Seiten (/ und *.html). Bilder, Skripte, PHP-Formulare, Impressum,
+  # Datenschutz, AGB und Widerruf bleiben erreichbar. Team-Vorschau: siehe vorschalt.php.
+  RewriteCond %{REQUEST_URI} ^/$ [OR]
+  RewriteCond %{REQUEST_URI} \.html$
+  RewriteCond %{REQUEST_URI} !^/(wartung|countdown|impressum|datenschutz|agb|widerruf)\.html$
+  RewriteCond %{REQUEST_URI} !^/(tv|assets)/
+  # Schalter Wartung:
+  #RewriteRule ^ /vorschalt.php?modus=wartung [L]
+  # Schalter Countdown (endet am 31.12.2026 um 23:59 Uhr von selbst):
+  #RewriteRule ^ /vorschalt.php?modus=countdown [L]
 </IfModule>
 
 # Nicht in Suchmaschinen, nicht zwischenspeichern

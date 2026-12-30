@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>OIKANIA – Bald geht es los</title>
+<link rel="icon" type="image/png" href="/assets/favicon-2026.png">
+<meta name="theme-color" content="#1a1f41">
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<link rel="stylesheet" href="/assets/vorschalt.css?v=1">
+<!--OIK_SERVERZEIT-->
+</head>
+<body>
+<canvas class="funken" aria-hidden="true"></canvas>
+<main>
+  <img class="logo" src="/assets/oikania-logo-2026.png" alt="OIKANIA">
+  <p class="kicker">Das neue OIKANIA</p>
+  <h1>Bald geht es <em>los</em>.</h1>
+  <p class="lead">Gemeinsam Zukunft gestalten: Unsere neue Seite öffnet in wenigen Augenblicken ihre Türen. Sei von Anfang an dabei.</p>
+  <div class="uhr" id="uhr" role="timer" aria-live="off">
+    <div class="feld"><span class="zahl" id="t">--</span><span class="einheit">Tage</span></div>
+    <div class="feld"><span class="zahl" id="s">--</span><span class="einheit">Stunden</span></div>
+    <div class="feld"><span class="zahl" id="m">--</span><span class="einheit">Minuten</span></div>
+    <div class="feld"><span class="zahl" id="k">--</span><span class="einheit">Sekunden</span></div>
+  </div>
+  <p class="ziel" id="ziel">Start: 31. Dezember 2026 um 23:59 Uhr</p>
+</main>
+<footer><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
+<script src="/assets/vorschalt.js?v=1"></script>
+<script>
+(function(){
+  // Zielzeit: 31.12.2026, 23:59:00 deutscher Zeit (MEZ = UTC+1)
+  var ZIEL = Date.UTC(2026, 11, 31, 22, 59, 0);
+  // Abweichung der Geräteuhr ausgleichen, wenn der Server seine Zeit mitliefert
+  var versatz = (typeof window.OIK_SERVER_MS === 'number') ? window.OIK_SERVER_MS - Date.now() : 0;
+  var el = {t:document.getElementById('t'), s:document.getElementById('s'), m:document.getElementById('m'), k:document.getElementById('k')};
+  var fertig = false;
+  function zwei(n){ return n < 10 ? '0' + n : '' + n; }
+  function tick(){
+    var rest = Math.max(0, Math.floor((ZIEL - (Date.now() + versatz)) / 1000));
+    el.t.textContent = Math.floor(rest / 86400);
+    el.s.textContent = zwei(Math.floor(rest % 86400 / 3600));
+    el.m.textContent = zwei(Math.floor(rest % 3600 / 60));
+    el.k.textContent = zwei(rest % 60);
+    if (rest === 0 && !fertig) {
+      fertig = true;
+      document.getElementById('uhr').classList.add('null');
+      document.getElementById('ziel').textContent = 'Willkommen! Die Seite öffnet sich …';
+      // Merker für den Server, falls dessen Uhr ein paar Sekunden nachgeht
+      document.cookie = 'oik_countdown_vorbei=1; path=/; max-age=31536000; SameSite=Lax; Secure';
+      // Nur auf der echten Vorschaltung neu laden, nicht in der Vorschau unter /countdown.html
+      if (typeof window.OIK_SERVER_MS === 'number') setTimeout(function(){ location.reload(); }, 1500);
+      return;
+    }
+    setTimeout(tick, 1000 - ((Date.now() + versatz) % 1000) + 5);
+  }
+  tick();
+})();
+</script>
+</body>
+</html>
