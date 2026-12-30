@@ -12,12 +12,20 @@ date_default_timezone_set('Europe/Berlin');
 const OIK_VORSCHAU = 'cfbbe23f42936da7';
 const OIK_ZIEL_STANDARD = '2027-01-01 00:00';
 
+function oik_zeit_ok($t) { return is_string($t) && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $t) && strtotime($t . ':00') !== false; }
 function oik_zustand() {
   $z = @json_decode((string)@file_get_contents(__DIR__ . '/daten/vorschaltung.json'), true);
   if (!is_array($z)) $z = [];
   $modus = in_array($z['modus'] ?? '', ['wartung', 'countdown'], true) ? $z['modus'] : 'aus';
-  $ziel = (is_string($z['ziel'] ?? null) && preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $z['ziel'])) ? $z['ziel'] : OIK_ZIEL_STANDARD;
-  return ['modus' => $modus, 'ziel' => $ziel, 'gesetzt_von' => $z['gesetzt_von'] ?? '', 'gesetzt_am' => $z['gesetzt_am'] ?? ''];
+  $ab = oik_zeit_ok($z['ab'] ?? null) ? $z['ab'] : '';
+  $ziel = oik_zeit_ok($z['ziel'] ?? null) ? $z['ziel'] : ($modus === 'wartung' ? '' : OIK_ZIEL_STANDARD);
+  // Phase jetzt: aus | geplant (Beginn noch nicht erreicht) | aktiv | beendet (Ende erreicht)
+  $jetzt = time();
+  if ($modus === 'aus') $phase = 'aus';
+  elseif ($ab !== '' && $jetzt < strtotime($ab . ':00')) $phase = 'geplant';
+  elseif ($ziel !== '' && $jetzt >= strtotime($ziel . ':00')) $phase = 'beendet';
+  else $phase = 'aktiv';
+  return ['modus' => $modus, 'ab' => $ab, 'ziel' => $ziel, 'phase' => $phase, 'gesetzt_von' => $z['gesetzt_von'] ?? '', 'gesetzt_am' => $z['gesetzt_am'] ?? ''];
 }
 function oik_vorschau_cookie($an) {
   setcookie('oik_vorschau', $an ? OIK_VORSCHAU : '', ['expires' => $an ? time() + 7 * 86400 : 1, 'path' => '/', 'secure' => true, 'httponly' => true, 'samesite' => 'Lax']);
@@ -48,16 +56,22 @@ function oik_original($datei, $gueltig) {
 
 $z = oik_zustand();
 $vorschau = isset($_COOKIE['oik_vorschau']) && hash_equals(OIK_VORSCHAU, (string)$_COOKIE['oik_vorschau']);
-if ($z['modus'] === 'aus' || $vorschau) oik_original($datei, $gueltig);
+if ($z['modus'] === 'aus' || $z['phase'] === 'geplant' || $vorschau) oik_original($datei, $gueltig);
 
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
 if ($z['modus'] === 'wartung') {
+  if ($z['phase'] === 'beendet') oik_original($datei, $gueltig);
   http_response_code(503);
-  header('Retry-After: 3600');
+  header('Retry-After: ' . ($z['ziel'] !== '' ? max(60, strtotime($z['ziel'] . ':00') - time()) : 3600));
   header('Content-Type: text/html; charset=utf-8');
-  readfile(__DIR__ . '/wartung.html');
+  $zurueck = '';
+  if ($z['ziel'] !== '') {
+    $t = strtotime($z['ziel'] . ':00');
+    $zurueck = 'Voraussichtlich wieder da: ' . (date('Y-m-d', $t) === date('Y-m-d') ? 'heute' : date('d.m.Y', $t)) . ' um ' . date('H:i', $t) . ' Uhr';
+  }
+  echo str_replace('<!--OIK_ZURUECK-->', htmlspecialchars($zurueck), (string)file_get_contents(__DIR__ . '/wartung.html'));
   exit;
 }
 

@@ -201,7 +201,7 @@ async function start(){
 }
 function geruest(){
   inhalt.innerHTML='<div class="adm-kopf"><div><div class="eyebrow">OIKANIA Verwaltung</div><h1>Partner verwalten</h1><p>Partner ausblenden, wieder einblenden oder endgültig löschen.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn small" href="'+(rolle==='superadmin'?'handbuch-superadmin-r9t3.html':'handbuch-admin-p4w8.html')+'">\ud83d\udcd6 Handbuch</a><span class="adm-rolle">'+(rolle==='superadmin'?'Super-Admin':'Admin')+'</span></div></div>'+
-  '<section class="adm-karte" id="admVs" style="margin:0 0 24px"><div class="eyebrow">Website</div><h2>Wartung &amp; Countdown</h2><p>Schaltet eine Seite vor die ganze Website. Login, Mein Profil, Verwaltung, Impressum und Datenschutz bleiben immer erreichbar. Als Admin siehst du nach dem Schalten weiter die echte Seite (7 Tage lang auf diesem Gerät).</p><div class="adm-vs-knoepfe" role="group" aria-label="Vorschaltung"><button type="button" data-vs="aus">Aus (Website normal)</button><button type="button" data-vs="wartung">\ud83d\udee0 Wartung</button><button type="button" data-vs="countdown">\u23f3 Countdown</button></div><div class="adm-vs-ziel"><label for="admVsZiel">Countdown läuft bis</label><input id="admVsZiel" type="datetime-local" value="2027-01-01T00:00" step="60"><span>Uhr (deutsche Zeit). Danach öffnet sich die Website von selbst.</span></div><div class="adm-vs-status" id="admVsStatus">Wird geladen …</div><div class="adm-topf-jetzt">So sehen die Seiten aus: <a href="countdown.html" target="_blank" rel="noopener">Countdown</a> · <a href="wartung.html" target="_blank" rel="noopener">Wartung</a></div></section>'+
+  '<section class="adm-karte" id="admVs" style="margin:0 0 24px"><div class="eyebrow">Website</div><h2>Wartung &amp; Countdown</h2><p>Schaltet eine Seite vor die ganze Website, sofort oder zu einer geplanten Zeit. Login, Mein Profil, Verwaltung, Impressum und Datenschutz bleiben immer erreichbar. Als Admin siehst du weiter die echte Seite (7 Tage lang auf diesem Gerät).</p><div class="adm-vs-status" id="admVsStatus">Wird geladen …</div><div class="adm-vs-knoepfe" role="radiogroup" aria-label="Modus"><button type="button" role="radio" data-vs="aus">Aus (Website normal)</button><button type="button" role="radio" data-vs="wartung">\ud83d\udee0 Wartung</button><button type="button" role="radio" data-vs="countdown">\u23f3 Countdown</button></div><div class="adm-vs-ziel" id="admVsZeiten"><label for="admVsAb">Beginn</label><input id="admVsAb" type="datetime-local" step="60"><button type="button" class="btn small" id="admVsSofort">sofort</button><label for="admVsZiel" style="margin-left:8px">Ende</label><input id="admVsZiel" type="datetime-local" step="60"></div><div class="adm-topf-jetzt" id="admVsHilfe"></div><div style="margin-top:12px"><button class="btn primary" type="button" id="admVsSpeichern">Speichern</button></div><div class="adm-topf-jetzt">So sehen die Seiten aus: <a href="countdown.html" target="_blank" rel="noopener">Countdown</a> (<a href="countdown.html?test=15" target="_blank" rel="noopener">Testlauf mit Feuerwerk</a>) · <a href="wartung.html" target="_blank" rel="noopener">Wartung</a></div></section>'+
   '<section class="adm-karte" id="admTopf" style="margin:0 0 24px"><div class="eyebrow">KIDS &amp; CARE</div><h2>Spendenstand „Bisheriges Guthaben“</h2><p>Was hier steht, zeigt die Seite kids.html über dem Spenden-Knopf. Betrag und Anzahl aus PayPal übertragen und speichern.</p><div class="adm-topf"><label>Betrag im Topf (€)<input id="admTopfSumme" inputmode="decimal" placeholder="z. B. 1.250,00"></label><label>Anzahl Spenden<input id="admTopfAnzahl" type="number" min="0" step="1" placeholder="z. B. 42"></label><button class="btn primary" id="admTopfBtn" type="button">Speichern</button></div><div class="adm-topf-jetzt" id="admTopfJetzt">Wird geladen …</div></section>'+
   '<section class="adm-karte" id="admUmfrage" style="margin:0 0 24px" hidden></section>'+
   '<div class="adm-zahlen" id="admZahlen"></div>'+
@@ -303,31 +303,48 @@ async function vsAnfrage(daten){
   if(!r.ok)throw new Error((j&&j.fehler)||('Fehler '+r.status));
   return j;
 }
+var vsModus='aus';
+function vsDatum(t){if(!t)return '';var p=t.split(' ');return p[0].split('-').reverse().join('.')+' um '+p[1]+' Uhr'}
+function vsWahl(m){
+  vsModus=m;
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){var an=b.getAttribute('data-vs')===m;b.classList.toggle('an',an);b.setAttribute('aria-checked',an)});
+  document.getElementById('admVsZeiten').style.display=m==='aus'?'none':'';
+  var ende=document.getElementById('admVsZiel');
+  if(m==='countdown'&&!ende.value)ende.value='2027-01-01T00:00';
+  document.getElementById('admVsHilfe').textContent=m==='wartung'?'Beginn leer = sofort. Ende leer = bis jemand wieder auf „Aus“ stellt. Mit Ende öffnet sich die Website von selbst wieder.'
+    :m==='countdown'?'Beginn leer = sofort. Ende = Startzeit der Website: Der Countdown zählt bis dahin herunter, danach öffnet sich die Website von selbst.'
+    :'Die Website ist für alle normal sichtbar.';
+}
 function vsZeigen(z){
-  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.classList.toggle('an',b.getAttribute('data-vs')===z.modus)});
-  if(z.ziel)document.getElementById('admVsZiel').value=z.ziel.replace(' ','T');
-  var box=document.getElementById('admVsStatus'), wer=z.gesetzt_von?' · geschaltet von '+esc(z.gesetzt_von)+' am '+esc(z.gesetzt_am.split(' ')[0].split('-').reverse().join('.'))+' um '+esc(z.gesetzt_am.split(' ')[1]||'')+' Uhr':'';
-  var zt=z.ziel?esc(z.ziel.split(' ')[0].split('-').reverse().join('.'))+' um '+esc(z.ziel.split(' ')[1])+' Uhr':'';
-  box.className='adm-vs-status'+(z.modus!=='aus'&&!z.abgelaufen?' warn':'');
-  box.innerHTML=z.modus==='wartung'?'<b>Wartung ist AN.</b> Besucher sehen die Wartungsseite.'+wer
-    :z.modus==='countdown'?(z.abgelaufen?'Countdown ist abgelaufen (Ziel '+zt+'). Die Website ist für alle offen.'+wer:'<b>Countdown ist AN.</b> Besucher sehen den Countdown bis '+zt+'.'+wer)
-    :'Aus: Die Website ist für alle normal sichtbar.'+wer;
+  vsWahl(z.modus);
+  document.getElementById('admVsAb').value=z.ab?z.ab.replace(' ','T'):'';
+  document.getElementById('admVsZiel').value=z.ziel?z.ziel.replace(' ','T'):(z.modus==='countdown'?'2027-01-01T00:00':'');
+  var box=document.getElementById('admVsStatus'), wer=z.gesetzt_von?' <span style="opacity:.7">· gespeichert von '+esc(z.gesetzt_von)+' am '+esc(vsDatum(z.gesetzt_am))+'</span>':'';
+  var name=z.modus==='wartung'?'Wartung':'Countdown', bis=z.ziel?(z.modus==='wartung'?' bis '+esc(vsDatum(z.ziel)):' bis zum Start am '+esc(vsDatum(z.ziel))):(z.modus==='wartung'?' bis jemand auf „Aus“ stellt':'');
+  box.className='adm-vs-status'+(z.phase==='aktiv'||z.phase==='geplant'?' warn':'');
+  box.innerHTML=z.phase==='aus'?'<b>Aus.</b> Die Website ist für alle normal sichtbar.'+wer
+    :z.phase==='geplant'?'<b>'+name+' geplant</b> ab '+esc(vsDatum(z.ab))+bis+'. Bis dahin ist die Website normal sichtbar.'+wer
+    :z.phase==='aktiv'?'<b>'+name+' ist AN</b>'+bis+'. Besucher sehen die '+(z.modus==='wartung'?'Wartungsseite':'Countdown-Seite')+'.'+wer
+    :name+' ist beendet ('+esc(vsDatum(z.ziel))+'). Die Website ist für alle offen.'+wer;
 }
 async function vsStart(){
-  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.onclick=function(){vsSetzen(b.getAttribute('data-vs'))}});
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.onclick=function(){vsWahl(b.getAttribute('data-vs'))}});
+  document.getElementById('admVsSofort').onclick=function(){document.getElementById('admVsAb').value=''};
+  document.getElementById('admVsSpeichern').onclick=vsSpeichern;
   try{vsZeigen(await vsAnfrage({aktion:'lesen'}))}catch(e){document.getElementById('admVsStatus').textContent='Stand konnte nicht geladen werden: '+e.message}
 }
-async function vsSetzen(modus){
-  var ziel=(document.getElementById('admVsZiel').value||'').replace('T',' ').slice(0,16);
-  if(modus==='countdown'&&!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(ziel)){meldung('Bitte Datum und Uhrzeit für den Countdown eintragen.');return}
-  var frage=modus==='wartung'?'Wartung einschalten?\n\nAlle Besucher sehen ab sofort die Wartungsseite, bis jemand wieder auf „Aus“ stellt.'
-    :modus==='countdown'?'Countdown einschalten?\n\nAlle Besucher sehen ab sofort den Countdown bis '+ziel.split(' ')[0].split('-').reverse().join('.')+' um '+ziel.split(' ')[1]+' Uhr. Danach öffnet sich die Website von selbst.'
-    :'Vorschaltung ausschalten? Die Website ist dann sofort wieder für alle sichtbar.';
+async function vsSpeichern(){
+  var m=vsModus, f=function(id){return (document.getElementById(id).value||'').replace('T',' ').slice(0,16)};
+  var ab=m==='aus'?'':f('admVsAb'), ziel=m==='aus'?'':f('admVsZiel');
+  if(m==='countdown'&&!ziel){meldung('Bitte beim Countdown das Ende eintragen (Startzeit der Website).');return}
+  var name=m==='wartung'?'Wartung':'Countdown';
+  var frage=m==='aus'?'Vorschaltung ausschalten? Die Website ist dann sofort wieder für alle sichtbar.'
+    :name+(ab?' ab '+vsDatum(ab):' ab sofort')+(ziel?' bis '+vsDatum(ziel):' ohne Ende')+' speichern?\n\nIn dieser Zeit sehen alle Besucher die '+(m==='wartung'?'Wartungsseite':'Countdown-Seite')+'.';
   if(!confirm(frage))return;
-  var kn=document.querySelectorAll('#admVs [data-vs]'); kn.forEach(function(b){b.disabled=true});
-  try{var z=await vsAnfrage({aktion:'setzen',modus:modus,ziel:ziel}); vsZeigen(z); meldung(modus==='aus'?'Website ist wieder normal sichtbar.':modus==='wartung'?'Wartung ist eingeschaltet.':'Countdown ist eingeschaltet.')}
+  var b=document.getElementById('admVsSpeichern'); b.disabled=true;
+  try{var z=await vsAnfrage({aktion:'setzen',modus:m,ab:ab,ziel:ziel}); vsZeigen(z); meldung('Gespeichert.')}
   catch(e){meldung('Nicht möglich: '+e.message)}
-  kn.forEach(function(b){b.disabled=false});
+  b.disabled=false;
 }
 async function topfLaden(){
   var box=document.getElementById('admTopfJetzt'), r=await sb.rpc('spendenstand_oeffentlich');

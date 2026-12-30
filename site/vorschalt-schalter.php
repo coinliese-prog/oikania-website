@@ -46,18 +46,20 @@ oik_vorschau_cookie(true);
 if (($ein['aktion'] ?? '') === 'setzen') {
   $modus = (string)($ein['modus'] ?? '');
   if (!in_array($modus, ['aus', 'wartung', 'countdown'], true)) antwort(400, ['fehler' => 'Unbekannter Modus']);
-  $ziel = (string)($ein['ziel'] ?? OIK_ZIEL_STANDARD);
-  if (!preg_match('/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/', $ziel) || strtotime($ziel . ':00') === false) antwort(400, ['fehler' => 'Ungültiges Datum']);
-  if ($modus === 'countdown' && strtotime($ziel . ':00') <= time()) antwort(400, ['fehler' => 'Der Zeitpunkt liegt in der Vergangenheit.']);
+  $ab = trim((string)($ein['ab'] ?? '')); $ziel = trim((string)($ein['ziel'] ?? ''));
+  if ($ab !== '' && !oik_zeit_ok($ab)) antwort(400, ['fehler' => 'Ungültiger Beginn']);
+  if ($ziel !== '' && !oik_zeit_ok($ziel)) antwort(400, ['fehler' => 'Ungültiges Ende']);
+  if ($modus === 'countdown' && $ziel === '') antwort(400, ['fehler' => 'Für den Countdown bitte das Ende (Startzeit der Website) eintragen.']);
+  if ($modus !== 'aus' && $ziel !== '' && strtotime($ziel . ':00') <= time()) antwort(400, ['fehler' => 'Das Ende liegt in der Vergangenheit.']);
+  if ($modus !== 'aus' && $ab !== '' && $ziel !== '' && strtotime($ab . ':00') >= strtotime($ziel . ':00')) antwort(400, ['fehler' => 'Der Beginn muss vor dem Ende liegen.']);
+  if ($modus === 'aus') { $ab = ''; }
   $ordner = __DIR__ . '/daten';
   if (!is_dir($ordner)) @mkdir($ordner, 0755, true);
   if (!is_file($ordner . '/.htaccess')) @file_put_contents($ordner . '/.htaccess', "Require all denied\n");
-  $neu = ['modus' => $modus, 'ziel' => $ziel, 'gesetzt_von' => (string)($nutzer['email'] ?? $nutzer['id']), 'gesetzt_am' => date('Y-m-d H:i')];
+  $neu = ['modus' => $modus, 'ab' => $ab, 'ziel' => $ziel, 'gesetzt_von' => (string)($nutzer['email'] ?? $nutzer['id']), 'gesetzt_am' => date('Y-m-d H:i')];
   $tmp = $ordner . '/vorschaltung.json.tmp';
   if (@file_put_contents($tmp, json_encode($neu, JSON_UNESCAPED_UNICODE)) === false || !@rename($tmp, $ordner . '/vorschaltung.json')) antwort(500, ['fehler' => 'Konnte nicht speichern (Schreibrechte im Ordner daten/).']);
-  @file_put_contents($ordner . '/vorschaltung-protokoll.csv', implode(';', [$neu['gesetzt_am'], $neu['gesetzt_von'], $modus, $ziel]) . "\n", FILE_APPEND);
+  @file_put_contents($ordner . '/vorschaltung-protokoll.csv', implode(';', [$neu['gesetzt_am'], $neu['gesetzt_von'], $modus, $ab, $ziel]) . "\n", FILE_APPEND);
 }
 
-$z = oik_zustand();
-$z['abgelaufen'] = $z['modus'] === 'countdown' && time() >= strtotime($z['ziel'] . ':00');
-antwort(200, $z);
+antwort(200, oik_zustand());
