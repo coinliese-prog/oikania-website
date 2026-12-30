@@ -221,6 +221,46 @@ section[id] { scroll-margin-top: 140px; }
 .menu-panel .soon{margin-left:0}
 
 /* ---------- TAO 365 ---------- */
+/* Monats-Karussell (12 Themen der Rauhnächte) */
+.monate { margin: 0; border-radius: 24px; overflow: hidden; background: var(--stage); color: var(--on-stage); display: grid; }
+.ms-folie[hidden] { display: none; }
+.ms-folie { animation: msein .45s ease; }
+@keyframes msein { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ms-folie { animation: none; } }
+.ms-bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background:
+  radial-gradient(120% 90% at 78% 18%, color-mix(in srgb, var(--b) 85%, #fff 15%) 0%, transparent 55%),
+  radial-gradient(90% 80% at 10% 100%, color-mix(in srgb, var(--a) 70%, #000 30%) 0%, transparent 70%),
+  linear-gradient(150deg, var(--a), color-mix(in srgb, var(--a) 55%, var(--b) 45%)); }
+.ms-bild::before { content: ""; position: absolute; inset: 0; background: repeating-radial-gradient(circle at 78% 18%, rgba(255,255,255,.07) 0 2px, transparent 2px 26px); }
+.ms-bild::after { content: ""; position: absolute; inset: auto 0 0; height: 45%; background: linear-gradient(180deg, transparent, rgba(10,12,30,.55)); }
+.ms-zahl { position: absolute; top: 18px; left: 22px; z-index: 2; font: 600 13px var(--body); letter-spacing: .16em; color: rgba(255,255,255,.8); }
+.ms-monat { position: absolute; left: 22px; bottom: 14px; z-index: 2; font-family: var(--display); font-style: italic; font-size: clamp(44px, 5vw, 64px); line-height: 1; color: #fff; text-shadow: 0 4px 24px rgba(0,0,0,.25); }
+.ms-motiv { position: absolute; right: 8%; top: 12%; width: 46%; aspect-ratio: 1; z-index: 1; background: rgba(255,255,255,.92); opacity: .9;
+  -webkit-mask: var(--m) center / contain no-repeat; mask: var(--m) center / contain no-repeat; filter: drop-shadow(0 0 30px rgba(255,255,255,.4)); }
+.ms-text { padding: 22px 24px 8px; display: grid; gap: 6px; min-height: 150px; align-content: start; }
+.ms-text .label { font-size: 12px; }
+.ms-text h3 { font-size: 26px; }
+.ms-text p { color: var(--on-stage-muted); font-size: 16px; }
+.ms-steuerung { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 18px 4px; }
+.ms-pfeil { width: 42px; height: 42px; border-radius: 50%; border: 1.5px solid rgba(255,255,255,.3); background: transparent; color: #fff; font-size: 26px; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0 0 3px; }
+.ms-pfeil:hover { background: rgba(255,255,255,.1); border-color: var(--brass); }
+.ms-punkte { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.ms-punkte button { width: 9px; height: 9px; padding: 0; border-radius: 50%; border: 0; background: rgba(255,255,255,.3); cursor: pointer; }
+.ms-punkte button[aria-current="true"] { background: var(--brass); width: 22px; border-radius: 999px; }
+.ms-hinweis { padding: 6px 24px 20px; font-size: 13px; color: var(--on-stage-muted); text-align: center; }
+.ms-folie[data-motiv="wurzeln"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M50%208v44%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2720%27%20r%3D%2714%27/%3E%3Cpath%20d%3D%27M50%2052c0%2014-14%2018-24%2034M50%2052c0%2014%2014%2018%2024%2034M50%2052v40M50%2062c-8%206-20%206-30%2014M50%2062c8%206%2020%206%2030%2014%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="stern"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M50%2010l9%2027h29l-23%2017%209%2028-24-17-24%2017%209-28-23-17h29z%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2752%27%20r%3D%276%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="herz"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M50%2084C20%2064%2010%2048%2010%2034a20%2020%200%200%201%2040-6%2020%2020%200%200%201%2040%206c0%2014-10%2030-40%2050z%27/%3E%3Cpath%20d%3D%27M50%2066C36%2056%2032%2049%2032%2043a9%209%200%200%201%2018-3%209%209%200%200%201%2018%203c0%206-4%2013-18%2023z%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="spirale"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M50%2050a4%204%200%200%201%208%200%2010%2010%200%200%201-20%200%2016%2016%200%200%201%2032%200%2022%2022%200%200%201-44%200%2028%2028%200%200%201%2056%200%2034%2034%200%200%201-68%200%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="kreise"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2736%27%20cy%3D%2740%27%20r%3D%2720%27/%3E%3Ccircle%20cx%3D%2764%27%20cy%3D%2740%27%20r%3D%2720%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2764%27%20r%3D%2720%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="welle"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2036c10-8%2020-8%2028%200s18%208%2028%200%2020-8%2028%200M8%2054c10-8%2020-8%2028%200s18%208%2028%200%2020-8%2028%200M8%2072c10-8%2020-8%2028%200s18%208%2028%200%2020-8%2028%200%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2718%27%20r%3D%276%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="spross"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M50%2092V44%27/%3E%3Cpath%20d%3D%27M50%2060C30%2060%2020%2046%2020%2030c18%200%2030%2012%2030%2030zM50%2050c0-18%2012-30%2030-30%200%2018-12%2030-30%2030z%27/%3E%3Cpath%20d%3D%27M30%2092h40%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="sonne"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2718%27/%3E%3Cpath%20d%3D%27M50%2010v12M50%2078v12M10%2050h12M78%2050h12M22%2022l8%208M70%2070l8%208M22%2078l8-8M70%2030l8-8%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="waage"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2738%27/%3E%3Cpath%20d%3D%27M50%2012a19%2019%200%200%201%200%2038%2019%2019%200%200%200%200%2038%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2731%27%20r%3D%275%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2769%27%20r%3D%275%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="auge"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2050c12-20%2026-30%2042-30s30%2010%2042%2030c-12%2020-26%2030-42%2030S20%2070%208%2050z%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%2713%27/%3E%3Ccircle%20cx%3D%2750%27%20cy%3D%2750%27%20r%3D%274%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="berg"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2084l28-44%2014%2020%2012-18%2030%2042z%27/%3E%3Cpath%20d%3D%27M62%2042V14l16%207-16%207%27/%3E%3C/svg%3E"); }
+.ms-folie[data-motiv="kerze"] .ms-motiv { --m: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%273%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M38%2092V46h24v46M30%2092h40%27/%3E%3Cpath%20d%3D%27M50%2046v-8%27/%3E%3Cpath%20d%3D%27M50%2038c-7-6-6-16%200-24%206%208%207%2018%200%2024z%27/%3E%3C/svg%3E"); }
+
 .hero .wrap > .lead, .hero h1 { max-width: 640px; }
 .hero-punkte { display: flex; flex-wrap: wrap; gap: 8px 18px; font-size: 14px; color: var(--on-stage-muted); }
 .hero-punkte span::before { content: "✦"; color: var(--brass); margin-right: 7px; }
@@ -395,38 +435,64 @@ section[id] { scroll-margin-top: 140px; }
           <a class="btn btn-gold" href="login.html?registrieren&amp;stufe=community">Zum kostenfreien Einstieg <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <figure class="bildkarte">
-        <img src="assets/tao-impulse.webp" alt="Kerze, offenes Tagebuch und eine Tasse auf einem Holztisch" width="850" height="567" loading="lazy">
-        <figcaption>
-          <span class="label">Januar</span>
-          <h3>Familie, Wurzeln &amp; Ahnen</h3>
-          <p>Was trägt mich? Welche Erfahrungen und Menschen haben mich geprägt?</p>
-        </figcaption>
+      <figure class="monate" aria-roledescription="Karussell" aria-label="Die 12 Monatsthemen der Rauhnächte">
+        <div class="ms-folien" aria-live="polite">
+          <div class="ms-folie" data-motiv="wurzeln" style="--a:#6b3b2a;--b:#c98a4b" role="group" aria-roledescription="Folie" aria-label="Januar">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">01</span><span class="ms-motiv"></span><span class="ms-monat">Januar</span></div>
+            <div class="ms-text"><span class="label">Januar</span><h3>Familie · Wurzeln · Ahnen</h3><p>Was trägt mich? Welche Erfahrungen und Menschen haben mich geprägt?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="stern" style="--a:#2b2c5e;--b:#7b6fc4" hidden role="group" aria-roledescription="Folie" aria-label="Februar">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">02</span><span class="ms-motiv"></span><span class="ms-monat">Februar</span></div>
+            <div class="ms-text"><span class="label">Februar</span><h3>Innere Kraft · Höheres Selbst · Innere Führung</h3><p>Was sagt mir meine innere Stimme, wenn ich still werde?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="herz" style="--a:#5b2340;--b:#d9788f" hidden role="group" aria-roledescription="Folie" aria-label="März">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">03</span><span class="ms-motiv"></span><span class="ms-monat">März</span></div>
+            <div class="ms-text"><span class="label">März</span><h3>Herzöffnung · Wunder · Mitgefühl</h3><p>Wo darf mein Herz heute ein Stück weiter aufgehen?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="spirale" style="--a:#2f4a2c;--b:#8fbf6a" hidden role="group" aria-roledescription="Folie" aria-label="April">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">04</span><span class="ms-motiv"></span><span class="ms-monat">April</span></div>
+            <div class="ms-text"><span class="label">April</span><h3>Gewohnheiten · Verhaltensmuster · Veränderung</h3><p>Welche Gewohnheit dient mir nicht mehr, und was darf neu entstehen?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="kreise" style="--a:#1f4a4a;--b:#5fb3a8" hidden role="group" aria-roledescription="Folie" aria-label="Mai">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">05</span><span class="ms-motiv"></span><span class="ms-monat">Mai</span></div>
+            <div class="ms-text"><span class="label">Mai</span><h3>Freundschaften · Beziehungen · Gemeinschaft</h3><p>Welche Menschen schenken mir Kraft, und wem schenke ich sie?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="welle" style="--a:#1d3d5c;--b:#6fb0d8" hidden role="group" aria-roledescription="Folie" aria-label="Juni">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">06</span><span class="ms-motiv"></span><span class="ms-monat">Juni</span></div>
+            <div class="ms-text"><span class="label">Juni</span><h3>Reinigung des Geistes · Klarheit</h3><p>Was darf ich loslassen, damit mein Kopf wieder frei wird?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="spross" style="--a:#3d5a1f;--b:#c6d36a" hidden role="group" aria-roledescription="Folie" aria-label="Juli">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">07</span><span class="ms-motiv"></span><span class="ms-monat">Juli</span></div>
+            <div class="ms-text"><span class="label">Juli</span><h3>Offenheit · Neubeginn · Wachstum</h3><p>Wofür bin ich bereit, mich neu zu öffnen?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="sonne" style="--a:#6b3d10;--b:#f0b44c" hidden role="group" aria-roledescription="Folie" aria-label="August">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">08</span><span class="ms-motiv"></span><span class="ms-monat">August</span></div>
+            <div class="ms-text"><span class="label">August</span><h3>Lebensfreude · Dankbarkeit · Fülle</h3><p>Wofür bin ich heute von Herzen dankbar?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="waage" style="--a:#3b3a2a;--b:#c2a873" hidden role="group" aria-roledescription="Folie" aria-label="September">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">09</span><span class="ms-motiv"></span><span class="ms-monat">September</span></div>
+            <div class="ms-text"><span class="label">September</span><h3>Innere Mitte · Balance · Ausrichtung</h3><p>Was bringt mich zurück in meine Mitte?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="auge" style="--a:#2a2250;--b:#9a7ad6" hidden role="group" aria-roledescription="Folie" aria-label="Oktober">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">10</span><span class="ms-motiv"></span><span class="ms-monat">Oktober</span></div>
+            <div class="ms-text"><span class="label">Oktober</span><h3>Vision · Intuition · Eingebung</h3><p>Welches Bild von meiner Zukunft taucht immer wieder auf?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="berg" style="--a:#2c1f3d;--b:#b07fc0" hidden role="group" aria-roledescription="Folie" aria-label="November">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">11</span><span class="ms-motiv"></span><span class="ms-monat">November</span></div>
+            <div class="ms-text"><span class="label">November</span><h3>Lebensmission · Sinn · Berufung</h3><p>Wofür bin ich hier, und was will durch mich in die Welt?</p></div>
+          </div>
+          <div class="ms-folie" data-motiv="kerze" style="--a:#14233d;--b:#d8c08a" hidden role="group" aria-roledescription="Folie" aria-label="Dezember">
+            <div class="ms-bild" aria-hidden="true"><span class="ms-zahl">12</span><span class="ms-motiv"></span><span class="ms-monat">Dezember</span></div>
+            <div class="ms-text"><span class="label">Dezember</span><h3>Gnade · Vergebung · Rituale</h3><p>Was darf ich mir und anderen vergeben, bevor das Jahr endet?</p></div>
+          </div>
+        </div>
+        <div class="ms-steuerung">
+          <button type="button" class="ms-pfeil" data-ms="-1" aria-label="Vorheriger Monat">‹</button>
+          <div class="ms-punkte" role="group" aria-label="Monat wählen"><button type="button" data-ms-zu="0" aria-label="Januar" aria-current="true"></button><button type="button" data-ms-zu="1" aria-label="Februar"></button><button type="button" data-ms-zu="2" aria-label="März"></button><button type="button" data-ms-zu="3" aria-label="April"></button><button type="button" data-ms-zu="4" aria-label="Mai"></button><button type="button" data-ms-zu="5" aria-label="Juni"></button><button type="button" data-ms-zu="6" aria-label="Juli"></button><button type="button" data-ms-zu="7" aria-label="August"></button><button type="button" data-ms-zu="8" aria-label="September"></button><button type="button" data-ms-zu="9" aria-label="Oktober"></button><button type="button" data-ms-zu="10" aria-label="November"></button><button type="button" data-ms-zu="11" aria-label="Dezember"></button></div>
+          <button type="button" class="ms-pfeil" data-ms="1" aria-label="Nächster Monat">›</button>
+        </div>
+        <figcaption class="ms-hinweis">Die 12 Themen der Rauhnächte · ein Thema pro Monat</figcaption>
       </figure>
-    </div>
-  </section>
-
-  <section class="section themen-band" aria-labelledby="themen-titel">
-    <div class="wrap">
-      <div class="section-head">
-        <span class="label">Inspiration für 365 Tage</span>
-        <h2 id="themen-titel">Die 12 Themen <em>der Rauhnächte</em></h2>
-        <p class="lead">Jeder Monat hat sein eigenes Thema. Die täglichen Impulse greifen es auf, persönlich und unternehmerisch.</p>
-      </div>
-      <ol class="themen">
-        <li><b>Januar</b><span>Familie · Wurzeln · Ahnen</span></li>
-        <li><b>Februar</b><span>Innere Kraft · Höheres Selbst · Innere Führung</span></li>
-        <li><b>März</b><span>Herzöffnung · Wunder · Mitgefühl</span></li>
-        <li><b>April</b><span>Gewohnheiten · Verhaltensmuster · Veränderung</span></li>
-        <li><b>Mai</b><span>Freundschaften · Beziehungen · Gemeinschaft</span></li>
-        <li><b>Juni</b><span>Reinigung des Geistes · Klarheit</span></li>
-        <li><b>Juli</b><span>Offenheit · Neubeginn · Wachstum</span></li>
-        <li><b>August</b><span>Lebensfreude · Dankbarkeit · Fülle</span></li>
-        <li><b>September</b><span>Innere Mitte · Balance · Ausrichtung</span></li>
-        <li><b>Oktober</b><span>Vision · Intuition · Eingebung</span></li>
-        <li><b>November</b><span>Lebensmission · Sinn · Berufung</span></li>
-        <li><b>Dezember</b><span>Gnade · Vergebung · Rituale</span></li>
-      </ol>
     </div>
   </section>
 
@@ -556,6 +622,28 @@ section[id] { scroll-margin-top: 140px; }
 
 <footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
 
+<script>
+// Monats-Karussell: Pfeile, Punkte, Wischen, Pfeiltasten. Startet beim aktuellen Monat.
+(function () {
+  var box = document.querySelector('.monate'); if (!box) return;
+  var folien = box.querySelectorAll('.ms-folie'), punkte = box.querySelectorAll('[data-ms-zu]'), i = 0;
+  function zeigen(n) {
+    i = (n + folien.length) % folien.length;
+    Array.prototype.forEach.call(folien, function (f, k) { f.hidden = k !== i; });
+    Array.prototype.forEach.call(punkte, function (p, k) { if (k === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
+  }
+  box.addEventListener('click', function (e) {
+    var p = e.target.closest('[data-ms]'), z = e.target.closest('[data-ms-zu]');
+    if (p) zeigen(i + Number(p.getAttribute('data-ms')));
+    if (z) zeigen(Number(z.getAttribute('data-ms-zu')));
+  });
+  box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') zeigen(i - 1); if (e.key === 'ArrowRight') zeigen(i + 1); });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) zeigen(i + (d < 0 ? 1 : -1)); x0 = null; });
+  var jetzt = new Date(); zeigen(jetzt.getFullYear() < 2027 ? 0 : jetzt.getMonth());
+})();
+</script>
 <script src="assets/config.js"></script>
 <script src="assets/visitenkarte.js?v=20261113-1"></script>
 <script src="assets/tao-blog.js?v=20261230-1"></script>
