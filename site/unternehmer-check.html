@@ -346,6 +346,11 @@ summary{cursor:pointer;color:var(--muted)}
 .fcard.locked .blur{filter:blur(6px);user-select:none;pointer-events:none}
 .fcard .lockmsg{display:flex;gap:8px;align-items:center;font-size:13.5px;color:var(--brass-hi);font-weight:600}
 .fcard .lockmsg svg{width:16px;height:16px}
+.gets{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.gets li{display:flex;gap:10px;align-items:flex-start;padding:14px 16px;border-radius:14px;background:rgba(10,14,40,.3);border:1px solid rgba(255,255,255,.1);font-size:14.5px;color:var(--muted)}
+.gets li b{color:var(--on)}
+.gets svg{width:20px;height:20px;flex:none;color:var(--brass-hi);margin-top:1px}
+@media (max-width:760px){.gets{grid-template-columns:1fr}}
 .mailform{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .mailform .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 @media (max-width:640px){.mailform{grid-template-columns:1fr}}
@@ -686,7 +691,9 @@ function renderResult(){
     box.innerHTML = `<div style="display:flex;flex-direction:column;gap:24px">${head}${cards}
       <section class="panel next fade" id="res-mail">
         <span class="label">Deine vollständige Auswertung · kostenlos</span><h2>Wohin dürfen wir deine <em>kostenlose Auswertung</em> schicken?</h2>
-        <p class="lead">Du bekommst alle Schwerpunkte mit möglichen Entwicklungsansätzen, deine nächsten Schritte und den direkten Weg zum Förder-Check. 100 % kostenlos und unverbindlich, sofort per E-Mail.</p>
+        <p class="lead">Für jeden deiner Schwerpunkte bekommst du per E-Mail:</p>
+        <ul class="gets"><li>${icon("alert",2)}<span><b>Was es dich kosten kann,</b> wenn das Thema liegen bleibt</span></li><li>${icon("bolt",2)}<span><b>Deinen ersten Schritt,</b> den du sofort umsetzen kannst</span></li><li>${icon("target",2)}<span><b>Den passenden Lösungsweg</b> und ob er gefördert werden kann</span></li></ul>
+        <p class="small-note" style="margin-top:-6px">100 % kostenlos und unverbindlich, sofort in deinem Postfach.</p>
         <form class="mailform" id="mailform" novalidate>
           <div class="field"><label for="mf-name">Dein Name</label><input type="text" id="mf-name" name="name" autocomplete="name" maxlength="120" required value="${esc(f.name)}"></div>
           <div class="field"><label for="mf-email">Deine beste E-Mail-Adresse</label><input type="email" id="mf-email" name="email" autocomplete="email" maxlength="200" required value="${esc(f.email)}"></div>

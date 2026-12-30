@@ -10,7 +10,7 @@
 $ABSENDER      = 'zoom@oikania.com';   // Postfach der Domain bei IONOS (versendet bereits die Infoabend-Mails)
 $ABSENDER_NAME = 'OIKANIA';
 $EMPFAENGER    = 'info@oikania.com';
-$GESPRAECH     = 'info@oikania.com';   // Knopf „Kostenloses Gespräch vereinbaren“ (mailto)
+$GESPRAECH     = 'info@oikania.com';   // Knopf „Kostenloses Strategiegespräch vereinbaren“ (mailto)
 $MAX_JE_STUNDE = 6;                    // Anfragen je IP-Adresse und Stunde
 // ----------------------------------------------------------------------------
 
@@ -38,16 +38,16 @@ if ($name === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) antwort(400, ['f
 
 // ---- Inhalte (gleich wie in unternehmer-check.html) -------------------------
 $THEMEN = [
-  'personal'  => ['Personal & Fachkräfte', 'Geeignete Mitarbeitende gewinnen, einarbeiten und halten.', 'Personalstrategie, Recruiting-Prozesse, Mitarbeiterbindung und Weiterbildung.', 'personal'],
-  'buero'     => ['Bürokratie & Verwaltung', 'Dokumentation, Rechnungen, Nachweise und administrative Abläufe.', 'Prozessanalyse, klare Zuständigkeiten und einfachere Verwaltung.', 'digital'],
-  'finanzen'  => ['Liquidität & Finanzen', 'Zahlungseingänge, laufende Kosten und finanzielle Planung.', 'Liquiditätsplanung, Kennzahlen, Forderungsmanagement und Kostenstruktur.', 'finanzen'],
-  'zeit'      => ['Zeit & Organisation', 'Zu viele Aufgaben, Engpässe und Abhängigkeit von der Geschäftsführung.', 'Prioritäten, Delegation, Ablauf- und Ressourcenplanung.', 'digital'],
-  'preise'    => ['Kalkulation & Preise', 'Unsichere Margen, steigende Kosten und schwer kalkulierbare Angebote.', 'Deckungsbeitragsanalyse, Preismodell und Nachkalkulation.', 'finanzen'],
-  'digital'   => ['Digitalisierung & KI', 'Doppelte Dateneingaben, manuelle Prozesse und fehlende Systemübersicht.', 'Digitalisierungsstrategie, Prozessautomatisierung und KI-Einsatzkonzept.', 'digital'],
-  'kunden'    => ['Marketing & Kundengewinnung', 'Schwankende Nachfrage, geringe Sichtbarkeit oder fehlende Vertriebsstruktur.', 'Positionierung, Kundenreise, Empfehlungs- und Vertriebsstrategie.', 'strategie'],
-  'energie'   => ['Energie- & Betriebskosten', 'Hohe oder schwer planbare Energie- und laufende Betriebsausgaben.', 'Kostenanalyse, Verbrauchstransparenz und strategische Optimierungsoptionen.', 'finanzen'],
-  'foerder'   => ['Fördermittel & Finanzierung', 'Unübersichtliche Programme und Unsicherheit über Voraussetzungen.', 'Förderorientierung, Vorprüfung und Planung der nächsten Antragsschritte.', 'offen'],
-  'strategie' => ['Strategie & Zukunft', 'Fehlende Wachstumsplanung, Nachfolge oder klare Zukunftsrichtung.', 'Geschäftsmodell-, Wachstums- und Zukunftsstrategie.', 'strategie'],
+  'personal'  => ['Personal & Fachkräfte', 'Geeignete Mitarbeitende gewinnen, einarbeiten und halten.', 'Personalstrategie, Recruiting-Prozesse, Mitarbeiterbindung und Weiterbildung.', 'personal', 'Jede offene Stelle bremst Aufträge, belastet dein Team und kostet Umsatz, Woche für Woche.', 'Schreib auf, welche Aufgaben heute liegen bleiben und welche Rolle sie lösen würde. Das ist die Grundlage für jede gezielte Suche.'],
+  'buero'     => ['Bürokratie & Verwaltung', 'Dokumentation, Rechnungen, Nachweise und administrative Abläufe.', 'Prozessanalyse, klare Zuständigkeiten und einfachere Verwaltung.', 'digital', 'Verwaltung frisst die Zeit, die dir für Kunden und Wachstum fehlt. Fehler in Nachweisen können zusätzlich teuer werden.', 'Notiere eine Woche lang, welche Verwaltungsaufgaben du selbst erledigst und wie lange sie dauern.'],
+  'finanzen'  => ['Liquidität & Finanzen', 'Zahlungseingänge, laufende Kosten und finanzielle Planung.', 'Liquiditätsplanung, Kennzahlen, Forderungsmanagement und Kostenstruktur.', 'finanzen', 'Ohne klaren Blick auf die Liquidität entscheidest du aus dem Bauch, und Engpässe kommen oft überraschend.', 'Erstelle eine einfache Übersicht deiner Ein- und Ausgaben für die nächsten 13 Wochen.'],
+  'zeit'      => ['Zeit & Organisation', 'Zu viele Aufgaben, Engpässe und Abhängigkeit von der Geschäftsführung.', 'Prioritäten, Delegation, Ablauf- und Ressourcenplanung.', 'digital', 'Wenn alles über deinen Tisch läuft, wird dein Kalender zum Engpass des ganzen Unternehmens.', 'Markiere drei Aufgaben, die heute nur du machst, die aber nicht nur du machen müsstest.'],
+  'preise'    => ['Kalkulation & Preise', 'Unsichere Margen, steigende Kosten und schwer kalkulierbare Angebote.', 'Deckungsbeitragsanalyse, Preismodell und Nachkalkulation.', 'finanzen', 'Unklare Margen bedeuten: Du arbeitest womöglich viel und verdienst an einzelnen Aufträgen kaum etwas.', 'Rechne deine letzten drei Aufträge nach: geplante Stunden und Kosten gegen die tatsächlichen.'],
+  'digital'   => ['Digitalisierung & KI', 'Doppelte Dateneingaben, manuelle Prozesse und fehlende Systemübersicht.', 'Digitalisierungsstrategie, Prozessautomatisierung und KI-Einsatzkonzept.', 'digital', 'Doppelte Eingaben und Insellösungen kosten jeden Tag Zeit und machen Fehler wahrscheinlicher.', 'Liste die Programme und Listen auf, in die ihr dieselben Daten mehrfach eintragt.'],
+  'kunden'    => ['Marketing & Kundengewinnung', 'Schwankende Nachfrage, geringe Sichtbarkeit oder fehlende Vertriebsstruktur.', 'Positionierung, Kundenreise, Empfehlungs- und Vertriebsstrategie.', 'strategie', 'Ohne planbaren Kundenzufluss schwankt dein Umsatz, und gute Kapazitäten bleiben ungenutzt.', 'Frag deine fünf besten Kunden, warum sie bei dir kaufen. Ihre Antworten sind deine stärkste Botschaft.'],
+  'energie'   => ['Energie- & Betriebskosten', 'Hohe oder schwer planbare Energie- und laufende Betriebsausgaben.', 'Kostenanalyse, Verbrauchstransparenz und strategische Optimierungsoptionen.', 'finanzen', 'Steigende und schwer planbare Betriebskosten fressen deine Marge, oft ohne dass es sofort auffällt.', 'Leg die Energie- und Fixkostenabrechnungen der letzten 12 Monate nebeneinander und markiere die größten Posten.'],
+  'foerder'   => ['Fördermittel & Finanzierung', 'Unübersichtliche Programme und Unsicherheit über Voraussetzungen.', 'Förderorientierung, Vorprüfung und Planung der nächsten Antragsschritte.', 'offen', 'Wer die passenden Programme nicht kennt, lässt womöglich Zuschüsse liegen, die seinem Unternehmen zustehen könnten.', 'Mach den Förder-Check, deine Angaben sind dort schon eingetragen. Das dauert nur wenige Minuten.'],
+  'strategie' => ['Strategie & Zukunft', 'Fehlende Wachstumsplanung, Nachfolge oder klare Zukunftsrichtung.', 'Geschäftsmodell-, Wachstums- und Zukunftsstrategie.', 'strategie', 'Ohne klare Richtung reagierst du nur noch, statt dein Unternehmen aktiv zu gestalten.', 'Beantworte für dich: Wo soll dein Unternehmen in drei Jahren stehen, und was hält dich heute davon ab?'],
 ];
 $FRAGEN = [
   'sector' => ['bau' => 'Handwerk & Bau', 'dienst' => 'Dienstleistung & freie Berufe', 'handel' => 'Handel & E-Commerce', 'gastro' => 'Gastronomie & Tourismus',
@@ -122,52 +122,73 @@ $th = array_values(array_unique(array_map(function ($x) use ($THEMEN) { return $
 if (count($th) > 1) $th = array_values(array_diff($th, ['offen']));
 if (!$th) $th = ['offen'];
 $fcUrl = "$basis/foerder-check.html?" . http_build_query(['thema' => implode(',', $th), 'staff' => $STAFF[$wahl['size']], 'von' => 'unternehmer-check']);
-$gespraechUrl = "mailto:$GESPRAECH?subject=" . rawurlencode('Kostenloses Gespräch zum Unternehmer-Check') . '&body=' . rawurlencode("Hallo OIKANIA-Team,\n\nich habe den Unternehmer-Check gemacht und hätte gern ein kostenloses Gespräch.\n\nSo erreicht ihr mich gut: \n\nViele Grüße\n$name");
+$gespraechUrl = "mailto:$GESPRAECH?subject=" . rawurlencode('Kostenloses Strategiegespräch zum Unternehmer-Check') . '&body=' . rawurlencode("Hallo OIKANIA-Team,\n\nich habe den Unternehmer-Check gemacht und hätte gern ein kostenloses Gespräch.\n\nSo erreicht ihr mich gut: \n\nViele Grüße\n$name");
 
 // ---- 1. Auswertung an den Kunden -------------------------------------------------
 $anrede = preg_split('/\s+/', $name)[0];
 $groesse = $wahl['size'] === 'solo' ? $FRAGEN['size']['solo'] : $FRAGEN['size'][$wahl['size']] . ' Mitarbeitende';
-$html = '<p>Hallo ' . $h($anrede) . ',</p><p>danke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine kostenlose Auswertung.</p>'
-  . '<h2 style="font-size:24px;line-height:1.25;margin:22px 0 6px;color:#1a1f41">' . $h($headline) . '</h2>'
-  . '<p style="margin:0 0 14px;color:#4f5470">' . $h($FRAGEN['sector'][$wahl['sector']]) . ' · ' . $h($groesse) . '<br>'
-  . 'Dein Ziel: <b>' . $h($FRAGEN['goal'][$wahl['goal']]) . '</b> · Zeitpunkt: <b>' . $h($FRAGEN['timing'][$wahl['timing']]) . '</b></p>';
-$text = "Hallo $anrede,\n\ndanke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine kostenlose Auswertung.\n\n$headline\n"
-  . $FRAGEN['sector'][$wahl['sector']] . ' · ' . $groesse . "\nDein Ziel: " . $FRAGEN['goal'][$wahl['goal']] . "\nZeitpunkt: " . $FRAGEN['timing'][$wahl['timing']] . "\n\n";
+$ziel = $FRAGEN['goal'][$wahl['goal']];
+$TIMING_TEXT = [
+  'bald' => 'Du möchtest möglichst bald etwas verändern. Gut so: Je früher du deine wichtigsten Baustellen angehst, desto schneller spürst du Entlastung im Alltag und im Ergebnis.',
+  'q'    => 'Du willst in den nächsten drei Monaten etwas verändern. Wenn du jetzt die Weichen stellst, sind in diesem Zeitraum schon spürbare Ergebnisse drin, zumal Förderanträge Vorlauf brauchen.',
+  'jahr' => 'Du möchtest im nächsten Jahr etwas verändern. Nutze die Zeit bis dahin: Wer früh plant, kann Fördermittel rechtzeitig beantragen und startet ohne Hektik.',
+  'info' => 'Du möchtest dich erst einmal informieren. Diese Auswertung ist dein Startpunkt, und ein kurzes Gespräch zeigt dir, welche Schritte sich für dich wirklich lohnen.',
+];
+$anzahlText = $liste ? (count($liste) === 1 ? '1 Schwerpunkt' : count($liste) . ' Schwerpunkte') . ($dringend ? ", davon $dringend dringend" : '') : 'kein akuter Handlungsbedarf';
+$html = '<p>Hallo ' . $h($anrede) . ',</p><p>danke, dass du dir die Zeit für den OIKANIA Unternehmer-Check genommen hast. Hier ist deine persönliche, kostenlose Auswertung.</p>'
+  . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:20px 0;background:#1a1f41;border-radius:14px"><tr><td style="padding:24px 24px 22px;color:#eef0f8">'
+  . '<div style="font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#e2b45e;font-weight:bold">Dein Ergebnis</div>'
+  . '<div style="font-size:26px;line-height:1.25;font-weight:bold;margin:6px 0 10px;color:#ffffff">' . $h($headline) . '</div>'
+  . '<div style="font-size:15px;color:#bcc0da">' . $h($FRAGEN['sector'][$wahl['sector']]) . ' · ' . $h($groesse) . '<br>Dein Ziel: <b style="color:#ffffff">' . $h($ziel) . '</b><br>Ergebnis: <b style="color:#e2b45e">' . $h($anzahlText) . '</b></div>'
+  . '</td></tr></table>'
+  . '<p>' . $h($TIMING_TEXT[$wahl['timing']]) . '</p>';
+$text = "Hallo $anrede,\n\ndanke, dass du dir die Zeit für den OIKANIA Unternehmer-Check genommen hast. Hier ist deine persönliche, kostenlose Auswertung.\n\n"
+  . "DEIN ERGEBNIS: $headline\n" . $FRAGEN['sector'][$wahl['sector']] . " · $groesse\nDein Ziel: $ziel\nErgebnis: $anzahlText\n\n" . $TIMING_TEXT[$wahl['timing']] . "\n\n";
 if ($top) {
-  $html .= '<p style="margin:18px 0 8px"><b>Deine wichtigsten Schwerpunkte</b></p>';
+  $html .= '<p style="margin:24px 0 10px;font-size:18px"><b>Deine wichtigsten Schwerpunkte</b></p>';
   $text .= "DEINE WICHTIGSTEN SCHWERPUNKTE\n";
   foreach ($top as $n => $x) {
-    $t = $THEMEN[$x['id']]; $prio = $x['v'] === 3 ? 'Hohe Priorität' : 'Mittlere Priorität';
-    $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 12px;border:1px solid #d9dcea;border-radius:12px"><tr><td style="padding:16px 18px">'
-      . '<div style="font-size:12px;color:#b9822c;font-weight:bold;letter-spacing:1px;text-transform:uppercase">' . ($n + 1) . ' · ' . $prio . '</div>'
-      . '<div style="font-size:19px;font-weight:bold;color:#1a1f41;margin:4px 0">' . $h($t[0]) . '</div>'
-      . '<div style="font-size:15px;color:#4f5470">' . $h($t[1]) . '</div>'
-      . '<div style="font-size:15px;margin-top:10px;padding-top:10px;border-top:1px solid #eceef6"><b>Möglicher Entwicklungsansatz:</b> ' . $h($t[2]) . '</div>'
+    $t = $THEMEN[$x['id']]; $hoch = $x['v'] === 3;
+    $farbe = $hoch ? '#c0392b' : '#b9822c'; $prio = $hoch ? 'Hohe Priorität' : 'Mittlere Priorität';
+    $html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:0 0 14px;border:1px solid #d9dcea;border-left:5px solid ' . $farbe . ';border-radius:12px"><tr><td style="padding:18px 20px">'
+      . '<div style="font-size:12px;color:' . $farbe . ';font-weight:bold;letter-spacing:1px;text-transform:uppercase">Schwerpunkt ' . ($n + 1) . ' · ' . $prio . '</div>'
+      . '<div style="font-size:20px;font-weight:bold;color:#1a1f41;margin:4px 0 6px">' . $h($t[0]) . '</div>'
+      . '<div style="font-size:15px;color:#4f5470;margin-bottom:12px">' . $h($t[1]) . '</div>'
+      . '<div style="font-size:15px;margin:0 0 10px"><b style="color:#c0392b">Was es dich kosten kann:</b> ' . $h($t[4]) . '</div>'
+      . '<div style="font-size:15px;margin:0 0 10px"><b style="color:#2f8e94">Dein erster Schritt, heute machbar:</b> ' . $h($t[5]) . '</div>'
+      . '<div style="font-size:15px;padding-top:10px;border-top:1px solid #eceef6"><b style="color:#1a1f41">Mit Begleitung lösen:</b> ' . $h($t[2]) . '</div>'
       . '</td></tr></table>';
-    $text .= ($n + 1) . ". {$t[0]} ($prio)\n   {$t[1]}\n   Möglicher Entwicklungsansatz: {$t[2]}\n";
+    $text .= ($n + 1) . ". {$t[0]} ($prio)\n   {$t[1]}\n   Was es dich kosten kann: {$t[4]}\n   Dein erster Schritt: {$t[5]}\n   Mit Begleitung lösen: {$t[2]}\n\n";
   }
   if ($rest) {
     $namen = array_map(function ($x) use ($THEMEN) { return $THEMEN[$x['id']][0]; }, $rest);
-    $html .= '<p style="color:#4f5470">Außerdem auf deiner Liste: <b>' . $h(implode(', ', $namen)) . '</b></p>';
-    $text .= "\nAußerdem auf deiner Liste: " . implode(', ', $namen) . "\n";
+    $html .= '<p style="color:#4f5470">Außerdem auf deiner Liste: <b>' . $h(implode(', ', $namen)) . '</b>. Auch diese Themen schauen wir uns im Gespräch gern mit dir an.</p>';
+    $text .= "Außerdem auf deiner Liste: " . implode(', ', $namen) . "\n\n";
   }
 } else {
   $html .= '<p>Du hast aktuell bei keinem der zehn Themen Handlungsbedarf markiert. Schön! Ein regelmäßiger Blick lohnt sich trotzdem, zum Beispiel einmal im Jahr.</p>';
-  $text .= "Du hast aktuell bei keinem der zehn Themen Handlungsbedarf markiert. Ein regelmäßiger Blick lohnt sich trotzdem, zum Beispiel einmal im Jahr.\n";
+  $text .= "Du hast aktuell bei keinem der zehn Themen Handlungsbedarf markiert. Ein regelmäßiger Blick lohnt sich trotzdem, zum Beispiel einmal im Jahr.\n\n";
 }
-$html .= '<p style="margin:22px 0 8px"><b>Deine nächsten Schritte</b></p><ol style="padding-left:20px;margin:0 0 16px;color:#171b34">'
-  . '<li><b>Schwerpunkte konkretisieren:</b> Was kosten dich die wichtigsten Themen heute an Zeit und Geld?</li>'
-  . '<li><b>Förderung prüfen:</b> Ob die Begleitung deiner Unternehmensentwicklung gefördert werden kann, zeigt der Förder-Check.</li>'
-  . '<li><b>Umsetzung planen:</b> Passende Partner und Lösungen vergleichst du danach in Ruhe.</li></ol>';
-$text .= "\nDEINE NÄCHSTEN SCHRITTE\n1. Schwerpunkte konkretisieren: Was kosten dich die wichtigsten Themen heute an Zeit und Geld?\n2. Förderung prüfen: Ob die Begleitung deiner Unternehmensentwicklung gefördert werden kann, zeigt der Förder-Check.\n3. Umsetzung planen: Passende Partner und Lösungen vergleichst du danach in Ruhe.\n\n";
-$html .= '<p style="background:#f3f4f8;border-radius:12px;padding:16px 18px;margin:18px 0"><b>Lass uns sprechen.</b> In einem kostenlosen Gespräch schauen wir gemeinsam auf deine Schwerpunkte und die sinnvollsten nächsten Schritte. Unverbindlich.<br><br>'
-  . $knopf($gespraechUrl, 'Kostenloses Gespräch vereinbaren')
-  . ($foerderMoeglich ? $knopf($fcUrl, 'Fördermöglichkeiten prüfen', true) : '') . '</p>'
+$hebel = $top ? 'welcher deiner Schwerpunkte den größten Hebel für dein Ziel „' . $ziel . '“ hat' : 'wo in deinem Unternehmen noch ungenutztes Potenzial steckt';
+$html .= '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:24px 0 8px;background:#fbf5e9;border:1px solid #ecd9b0;border-radius:14px"><tr><td style="padding:22px 22px 18px">'
+  . '<div style="font-size:20px;font-weight:bold;color:#1a1f41;margin-bottom:8px">Jetzt die Schwachstellen beseitigen, bevor sie mehr kosten</div>'
+  . '<p style="margin:0 0 10px">Erkennen ist der erste Schritt. Den Unterschied macht die Umsetzung. In einem <b>kostenlosen Strategiegespräch</b> klären wir gemeinsam mit dir:</p>'
+  . '<ul style="margin:0 0 14px;padding-left:20px">'
+  . '<li>' . $h($hebel) . ',</li>'
+  . '<li>welche Lösungen und Partner aus dem OIKANIA-Netzwerk zu deinem Unternehmen passen,</li>'
+  . ($foerderMoeglich ? '<li>ob und wie die Begleitung deiner Unternehmensentwicklung gefördert werden kann.</li>' : '<li>wie du die nächsten Schritte konkret und ohne Umwege planst.</li>')
+  . '</ul>'
+  . $knopf($gespraechUrl, 'Kostenloses Strategiegespräch vereinbaren')
+  . ($foerderMoeglich ? $knopf($fcUrl, 'Fördermöglichkeiten prüfen', true) : '')
+  . '<div style="font-size:13px;color:#4f5470;margin-top:8px">Kostenlos und unverbindlich. Du kannst auch einfach auf diese E-Mail antworten.</div>'
+  . '</td></tr></table>'
   . ($foerderMoeglich ? '<p style="font-size:14px;color:#4f5470">Im Förder-Check sind deine Themen und die Größe deines Unternehmens schon eingetragen. Für Themen wie diese gibt es oft Zuschüsse über BAFA oder INQA.</p>'
                       : '<p style="font-size:14px;color:#4f5470">Förderprogramme wie BAFA und INQA richten sich an kleine und mittlere Unternehmen. Im OIKANIA-Netzwerk gibt es trotzdem Partner für deine Themen.</p>')
-  . '<p>Du kannst einfach auf diese E-Mail antworten.<br>Herzliche Grüße<br>Dein OIKANIA-Team</p>';
-$text .= "KOSTENLOSES GESPRÄCH: Antworte einfach auf diese E-Mail oder schreib an $GESPRAECH.\n"
-  . ($foerderMoeglich ? "FÖRDERMÖGLICHKEITEN PRÜFEN: $fcUrl\n" : '') . "\nHerzliche Grüße\nDein OIKANIA-Team\n";
+  . '<p>Herzliche Grüße<br>Dein OIKANIA-Team</p>'
+  . '<p style="font-size:14px;color:#4f5470"><b>P.S.</b> Jeder Monat, in dem ein dringendes Thema liegen bleibt, kostet Zeit, Nerven und Geld. Antworte einfach mit deinem Terminwunsch, dann melden wir uns persönlich bei dir.</p>';
+$text .= "JETZT DIE SCHWACHSTELLEN BESEITIGEN, BEVOR SIE MEHR KOSTEN\nIn einem kostenlosen Strategiegespräch klären wir mit dir, $hebel, welche Lösungen und Partner passen"
+  . ($foerderMoeglich ? " und ob die Begleitung gefördert werden kann" : '') . ".\nAntworte einfach auf diese E-Mail mit deinem Terminwunsch oder schreib an $GESPRAECH.\n"
+  . ($foerderMoeglich ? "FÖRDERMÖGLICHKEITEN PRÜFEN: $fcUrl\n" : '') . "\nHerzliche Grüße\nDein OIKANIA-Team\n\nP.S. Jeder Monat, in dem ein dringendes Thema liegen bleibt, kostet Zeit, Nerven und Geld.\n";
 
 $ok = mailSenden($email, 'Deine kostenlose Auswertung: OIKANIA Unternehmer-Check', $rahmen($html), $text, $ABSENDER, $ABSENDER_NAME, $EMPFAENGER);
 if (!$ok) antwort(500, ['fehler' => 'Die E-Mail konnte gerade nicht verschickt werden.']);
