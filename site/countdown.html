@@ -31,7 +31,14 @@
 <script>
 (function(){
   // Zielzeit: 31.12.2026, 23:59:00 deutscher Zeit (MEZ = UTC+1)
-  var ZIEL = Date.UTC(2026, 11, 31, 22, 59, 0);
+  var ZIEL = (typeof window.OIK_ZIEL_MS === 'number') ? window.OIK_ZIEL_MS : Date.UTC(2026, 11, 31, 22, 59, 0);
+  // Startzeit in deutscher Zeit anzeigen
+  try {
+    var d = new Date(ZIEL);
+    document.getElementById('ziel').textContent = 'Start: ' +
+      d.toLocaleDateString('de-DE', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Berlin'}) + ' um ' +
+      d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin'}) + ' Uhr';
+  } catch (e) {}
   // Abweichung der Geräteuhr ausgleichen, wenn der Server seine Zeit mitliefert
   var versatz = (typeof window.OIK_SERVER_MS === 'number') ? window.OIK_SERVER_MS - Date.now() : 0;
   var el = {t:document.getElementById('t'), s:document.getElementById('s'), m:document.getElementById('m'), k:document.getElementById('k')};

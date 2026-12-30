@@ -155,6 +155,14 @@ html body footer a { color: var(--on-stage) !important; }
 .adm-topf input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:180px;background:#fff;color:inherit}
 .adm-topf-jetzt{margin-top:12px;font-size:14px;color:var(--muted)}
 .adm-topf-jetzt b{color:var(--ink,#171b34)}
+.adm-vs-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.adm-vs-knoepfe button{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink,#171b34);cursor:pointer}
+.adm-vs-knoepfe button.an{background:var(--stage,#1a1f41);border-color:var(--stage,#1a1f41);color:#fff}
+.adm-vs-ziel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.adm-vs-ziel label{display:inline;margin:0;font-size:14px;font-weight:600}
+.adm-vs-ziel input{width:auto!important;max-width:100%;margin:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+.adm-vs-status{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--bg-soft,#ecedf5);font-size:14px}
+.adm-vs-status.warn{background:#fff1c2;color:#6b4d00}
 .adm-rechte{display:flex;gap:10px;flex-wrap:wrap}
 .adm-rechte input{flex:1 1 260px;min-width:0}
 .adm-hinweis{padding:40px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:#fff;color:var(--muted)}
@@ -193,6 +201,7 @@ async function start(){
 }
 function geruest(){
   inhalt.innerHTML='<div class="adm-kopf"><div><div class="eyebrow">OIKANIA Verwaltung</div><h1>Partner verwalten</h1><p>Partner ausblenden, wieder einblenden oder endgültig löschen.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn small" href="'+(rolle==='superadmin'?'handbuch-superadmin-r9t3.html':'handbuch-admin-p4w8.html')+'">\ud83d\udcd6 Handbuch</a><span class="adm-rolle">'+(rolle==='superadmin'?'Super-Admin':'Admin')+'</span></div></div>'+
+  '<section class="adm-karte" id="admVs" style="margin:0 0 24px"><div class="eyebrow">Website</div><h2>Wartung &amp; Countdown</h2><p>Schaltet eine Seite vor die ganze Website. Login, Mein Profil, Verwaltung, Impressum und Datenschutz bleiben immer erreichbar. Als Admin siehst du nach dem Schalten weiter die echte Seite (7 Tage lang auf diesem Gerät).</p><div class="adm-vs-knoepfe" role="group" aria-label="Vorschaltung"><button type="button" data-vs="aus">Aus (Website normal)</button><button type="button" data-vs="wartung">\ud83d\udee0 Wartung</button><button type="button" data-vs="countdown">\u23f3 Countdown</button></div><div class="adm-vs-ziel"><label for="admVsZiel">Countdown läuft bis</label><input id="admVsZiel" type="datetime-local" value="2026-12-31T23:59" step="60"><span>Uhr (deutsche Zeit). Danach öffnet sich die Website von selbst.</span></div><div class="adm-vs-status" id="admVsStatus">Wird geladen …</div><div class="adm-topf-jetzt">So sehen die Seiten aus: <a href="countdown.html" target="_blank" rel="noopener">Countdown</a> · <a href="wartung.html" target="_blank" rel="noopener">Wartung</a></div></section>'+
   '<section class="adm-karte" id="admTopf" style="margin:0 0 24px"><div class="eyebrow">KIDS &amp; CARE</div><h2>Spendenstand „Bisheriges Guthaben“</h2><p>Was hier steht, zeigt die Seite kids.html über dem Spenden-Knopf. Betrag und Anzahl aus PayPal übertragen und speichern.</p><div class="adm-topf"><label>Betrag im Topf (€)<input id="admTopfSumme" inputmode="decimal" placeholder="z. B. 1.250,00"></label><label>Anzahl Spenden<input id="admTopfAnzahl" type="number" min="0" step="1" placeholder="z. B. 42"></label><button class="btn primary" id="admTopfBtn" type="button">Speichern</button></div><div class="adm-topf-jetzt" id="admTopfJetzt">Wird geladen …</div></section>'+
   '<section class="adm-karte" id="admUmfrage" style="margin:0 0 24px" hidden></section>'+
   '<div class="adm-zahlen" id="admZahlen"></div>'+
@@ -202,7 +211,7 @@ function geruest(){
   document.getElementById('admSuche').oninput=zeigen;
   document.getElementById('admFilter').onchange=zeigen;
   var nb=document.getElementById('admNeuBtn'); if(nb)nb.onclick=adminVergeben;
-  document.getElementById('admTopfBtn').onclick=topfSpeichern; topfLaden(); if(window.umfrageLaden)umfrageLaden();
+  document.getElementById('admTopfBtn').onclick=topfSpeichern; topfLaden(); vsStart(); if(window.umfrageLaden)umfrageLaden();
 }
 async function laden(){
   var r=await sb.rpc('admin_partner_liste');
@@ -284,6 +293,42 @@ async function aktion(was,id,knopf){
   await laden();
 }
 function euro(v){return Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+// Wartung & Countdown (30.12.2026): Schalter liegt in vorschalt-schalter.php, prüft Admin-Rolle bei Supabase
+async function vsAnfrage(daten){
+  var se=await sb.auth.getSession(), t=se&&se.data&&se.data.session&&se.data.session.access_token;
+  if(!t)throw new Error('Bitte neu einloggen.');
+  daten.token=t;
+  var r=await fetch('vorschalt-schalter.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(daten),credentials:'same-origin'});
+  var j=null; try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&j.fehler)||('Fehler '+r.status));
+  return j;
+}
+function vsZeigen(z){
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.classList.toggle('an',b.getAttribute('data-vs')===z.modus)});
+  if(z.ziel)document.getElementById('admVsZiel').value=z.ziel.replace(' ','T');
+  var box=document.getElementById('admVsStatus'), wer=z.gesetzt_von?' · geschaltet von '+esc(z.gesetzt_von)+' am '+esc(z.gesetzt_am.split(' ')[0].split('-').reverse().join('.'))+' um '+esc(z.gesetzt_am.split(' ')[1]||'')+' Uhr':'';
+  var zt=z.ziel?esc(z.ziel.split(' ')[0].split('-').reverse().join('.'))+' um '+esc(z.ziel.split(' ')[1])+' Uhr':'';
+  box.className='adm-vs-status'+(z.modus!=='aus'&&!z.abgelaufen?' warn':'');
+  box.innerHTML=z.modus==='wartung'?'<b>Wartung ist AN.</b> Besucher sehen die Wartungsseite.'+wer
+    :z.modus==='countdown'?(z.abgelaufen?'Countdown ist abgelaufen (Ziel '+zt+'). Die Website ist für alle offen.'+wer:'<b>Countdown ist AN.</b> Besucher sehen den Countdown bis '+zt+'.'+wer)
+    :'Aus: Die Website ist für alle normal sichtbar.'+wer;
+}
+async function vsStart(){
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.onclick=function(){vsSetzen(b.getAttribute('data-vs'))}});
+  try{vsZeigen(await vsAnfrage({aktion:'lesen'}))}catch(e){document.getElementById('admVsStatus').textContent='Stand konnte nicht geladen werden: '+e.message}
+}
+async function vsSetzen(modus){
+  var ziel=(document.getElementById('admVsZiel').value||'').replace('T',' ').slice(0,16);
+  if(modus==='countdown'&&!/^\d{4}-\d{2}-\d{2} \d{2}:\d{2}$/.test(ziel)){meldung('Bitte Datum und Uhrzeit für den Countdown eintragen.');return}
+  var frage=modus==='wartung'?'Wartung einschalten?\n\nAlle Besucher sehen ab sofort die Wartungsseite, bis jemand wieder auf „Aus“ stellt.'
+    :modus==='countdown'?'Countdown einschalten?\n\nAlle Besucher sehen ab sofort den Countdown bis '+ziel.split(' ')[0].split('-').reverse().join('.')+' um '+ziel.split(' ')[1]+' Uhr. Danach öffnet sich die Website von selbst.'
+    :'Vorschaltung ausschalten? Die Website ist dann sofort wieder für alle sichtbar.';
+  if(!confirm(frage))return;
+  var kn=document.querySelectorAll('#admVs [data-vs]'); kn.forEach(function(b){b.disabled=true});
+  try{var z=await vsAnfrage({aktion:'setzen',modus:modus,ziel:ziel}); vsZeigen(z); meldung(modus==='aus'?'Website ist wieder normal sichtbar.':modus==='wartung'?'Wartung ist eingeschaltet.':'Countdown ist eingeschaltet.')}
+  catch(e){meldung('Nicht möglich: '+e.message)}
+  kn.forEach(function(b){b.disabled=false});
+}
 async function topfLaden(){
   var box=document.getElementById('admTopfJetzt'), r=await sb.rpc('spendenstand_oeffentlich');
   if(r.error||!r.data){box.innerHTML=/spendenstand/i.test((r.error&&r.error.message)||'')?'Noch nicht eingerichtet: Bitte einmal das SQL <b>20261118_spendenstand.sql</b> in Supabase ausführen.':'Stand konnte nicht geladen werden.';return}
