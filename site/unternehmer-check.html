@@ -520,7 +520,7 @@ function shell(){
       <p class="lead">Zu viel Bürokratie? Hohe Kosten? Fehlende Mitarbeiter? Zu wenig Zeit? Finde in wenigen Minuten heraus, wo dein Unternehmen Potenzial hat und welche nächsten Schritte wirklich sinnvoll sind.</p>
       <div class="hero-cta">
         <a class="btn big" href="#check" id="start">Unternehmer-Check starten ${icon("arrow",2)}</a>
-        <p class="note">Kostenlos, ohne Anmeldung. Deine ausführliche Auswertung bekommst du per E-Mail.</p>
+        <p class="note">Kostenlos, ohne Anmeldung. Deine ausführliche Auswertung bekommst du kostenlos per E-Mail.</p>
       </div>
     </div>
     <ol class="steps">
@@ -617,7 +617,7 @@ const foerderLikely = () => S.sel.size!=="s250";
 function renderSide(){
   const r = ranked(), top = r.slice(0,3), done = REQUIRED.length - missing().length;
   const list = top.length ? `<li><span class="n">1</span><span>${esc(top[0].name)}</span><span class="lvl l${S.scores[top[0].id]}">${LV[S.scores[top[0].id]]}</span></li>`
-      + (r.length>1 ? `<li class="locked">${icon("lock",2)}<span>${r.length-1} ${r.length===2?"weiterer Schwerpunkt":"weitere Schwerpunkte"} in deiner Auswertung per E-Mail</span></li>` : "")
+      + (r.length>1 ? `<li class="locked">${icon("lock",2)}<span>${r.length-1} ${r.length===2?"weiterer Schwerpunkt":"weitere Schwerpunkte"} in deiner kostenlosen Auswertung per E-Mail</span></li>` : "")
     : `<li class="empty">Markiere bei „Wo drückt der Schuh?“, was dich beschäftigt. Hier erscheint dann dein wichtigster Schwerpunkt.</li>`;
   const hint = r.length && foerderLikely() ? `<div class="hint">${icon("check",2.4)}<span>Für Themen wie ${esc(top[0].name)} gibt es oft Förderung. Das prüfst du im Anschluss mit einem Klick.</span></div>` : "";
   document.getElementById("side").innerHTML = `
@@ -669,7 +669,7 @@ function renderResult(){
   if (S.sent){
     box.innerHTML = `<div style="display:flex;flex-direction:column;gap:24px">${head}
       <section class="panel done fade" id="res-sent" tabindex="-1"><span class="big-ico">${icon("mail",2)}</span>
-        <h2 style="font-size:clamp(32px,4vw,44px)">Deine Auswertung ist <em>unterwegs.</em></h2>
+        <h2 style="font-size:clamp(32px,4vw,44px)">Deine kostenlose Auswertung ist <em>unterwegs.</em></h2>
         <p class="lead" style="color:var(--muted);max-width:60ch">Wir haben sie an <b>${esc(S.sent)}</b> geschickt, mit allen Schwerpunkten, möglichen Entwicklungsansätzen und deinen nächsten Schritten. Falls sie in ein paar Minuten nicht da ist, schau bitte auch im Spam-Ordner nach.</p>
         ${actions}</section>
       ${fc}</div>`;
@@ -677,16 +677,16 @@ function renderResult(){
     const cards = top.length ? `<section class="focus-cards fade">${top.map((t,i)=> i===0
       ? `<article class="fcard" style="--hue:${HUES[TOPICS.indexOf(t)%4]}"><span class="wm" aria-hidden="true">${icon(t.ic,1.2)}</span>
           <div class="prog-h"><span class="rank">1</span><span class="lvl l${S.scores[t.id]}">${S.scores[t.id]===3?"Hohe Priorität":"Mittlere Priorität"}</span></div>
-          <h3>${esc(t.name)}</h3><p>${esc(t.problem)}</p><div class="ansatz"><b>Möglicher Entwicklungsansatz</b><span class="lockmsg">${icon("lock",2)} In deiner Auswertung per E-Mail</span></div></article>`
+          <h3>${esc(t.name)}</h3><p>${esc(t.problem)}</p><div class="ansatz"><b>Möglicher Entwicklungsansatz</b><span class="lockmsg">${icon("lock",2)} In deiner kostenlosen Auswertung</span></div></article>`
       : `<article class="fcard locked" aria-label="Schwerpunkt ${i+1}, steht in deiner Auswertung"><div class="prog-h"><span class="rank">${i+1}</span></div>
           <div class="blur" aria-hidden="true"><h3>Schwerpunkt ${i+1}</h3><p>Dieser Schwerpunkt steht ausführlich in deiner Auswertung.</p></div>
-          <div class="ansatz"><span class="lockmsg">${icon("lock",2)} In deiner Auswertung per E-Mail</span></div></article>`).join("")}</section>
+          <div class="ansatz"><span class="lockmsg">${icon("lock",2)} In deiner kostenlosen Auswertung</span></div></article>`).join("")}</section>
       ${r.length>3?`<p class="also fade">Dazu ${r.length-3===1?"ein weiteres Thema":(r.length-3)+" weitere Themen"} von deiner Liste.</p>`:""}` : "";
     const f = S.form;
     box.innerHTML = `<div style="display:flex;flex-direction:column;gap:24px">${head}${cards}
       <section class="panel next fade" id="res-mail">
-        <span class="label">Deine vollständige Auswertung</span><h2>Wohin dürfen wir deine <em>Auswertung</em> schicken?</h2>
-        <p class="lead">Du bekommst alle Schwerpunkte mit möglichen Entwicklungsansätzen, deine nächsten Schritte und den direkten Weg zum Förder-Check. Kostenlos und sofort per E-Mail.</p>
+        <span class="label">Deine vollständige Auswertung · kostenlos</span><h2>Wohin dürfen wir deine <em>kostenlose Auswertung</em> schicken?</h2>
+        <p class="lead">Du bekommst alle Schwerpunkte mit möglichen Entwicklungsansätzen, deine nächsten Schritte und den direkten Weg zum Förder-Check. 100 % kostenlos und unverbindlich, sofort per E-Mail.</p>
         <form class="mailform" id="mailform" novalidate>
           <div class="field"><label for="mf-name">Dein Name</label><input type="text" id="mf-name" name="name" autocomplete="name" maxlength="120" required value="${esc(f.name)}"></div>
           <div class="field"><label for="mf-email">Deine beste E-Mail-Adresse</label><input type="email" id="mf-email" name="email" autocomplete="email" maxlength="200" required value="${esc(f.email)}"></div>
@@ -694,7 +694,7 @@ function renderResult(){
           <div class="field"><label for="mf-firma">Firma <span style="font-weight:400;color:var(--dim)">(freiwillig)</span></label><input type="text" id="mf-firma" name="firma" autocomplete="organization" maxlength="160" value="${esc(f.firma)}"></div>
           <div class="hp" aria-hidden="true"><label for="mf-website">Website</label><input type="text" id="mf-website" name="website" tabindex="-1" autocomplete="off"></div>
           <label class="consent field full"><input type="checkbox" id="mf-werbung" name="werbung" ${f.werbung?"checked":""}><span>Freiwillig: Ja, OIKANIA darf mich per E-Mail oder Telefon zu passenden Angeboten, Fördermöglichkeiten und Veranstaltungen kontaktieren. Diese Einwilligung kann ich jederzeit per E-Mail an info@oikania.com widerrufen.</span></label>
-          <div class="form-actions"><button class="btn big" type="submit" id="mf-send" ${S.sending?"disabled":""}>${S.sending?"Wird gesendet …":"Auswertung per E-Mail erhalten"} ${S.sending?"":icon("arrow",2)}</button>
+          <div class="form-actions"><button class="btn big" type="submit" id="mf-send" ${S.sending?"disabled":""}>${S.sending?"Wird gesendet …":"Kostenlose Auswertung per E-Mail erhalten"} ${S.sending?"":icon("arrow",2)}</button>
             <span class="err" id="mf-err" role="alert">${esc(S.err)}</span></div>
           <p class="small-note" style="grid-column:1/-1">Wir schicken dir die Auswertung an diese Adresse und informieren das OIKANIA-Team über deine Anfrage (Name, Kontakt und deine Angaben aus dem Check). Mehr dazu in der <a href="${esc(CONFIG.privacyUrl)}#unternehmer-check" style="color:inherit">Datenschutzerklärung</a>.</p>
         </form>

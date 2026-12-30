@@ -127,11 +127,11 @@ $gespraechUrl = "mailto:$GESPRAECH?subject=" . rawurlencode('Kostenloses Gesprä
 // ---- 1. Auswertung an den Kunden -------------------------------------------------
 $anrede = preg_split('/\s+/', $name)[0];
 $groesse = $wahl['size'] === 'solo' ? $FRAGEN['size']['solo'] : $FRAGEN['size'][$wahl['size']] . ' Mitarbeitende';
-$html = '<p>Hallo ' . $h($anrede) . ',</p><p>danke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine Auswertung.</p>'
+$html = '<p>Hallo ' . $h($anrede) . ',</p><p>danke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine kostenlose Auswertung.</p>'
   . '<h2 style="font-size:24px;line-height:1.25;margin:22px 0 6px;color:#1a1f41">' . $h($headline) . '</h2>'
   . '<p style="margin:0 0 14px;color:#4f5470">' . $h($FRAGEN['sector'][$wahl['sector']]) . ' · ' . $h($groesse) . '<br>'
   . 'Dein Ziel: <b>' . $h($FRAGEN['goal'][$wahl['goal']]) . '</b> · Zeitpunkt: <b>' . $h($FRAGEN['timing'][$wahl['timing']]) . '</b></p>';
-$text = "Hallo $anrede,\n\ndanke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine Auswertung.\n\n$headline\n"
+$text = "Hallo $anrede,\n\ndanke, dass du den OIKANIA Unternehmer-Check gemacht hast. Hier ist deine kostenlose Auswertung.\n\n$headline\n"
   . $FRAGEN['sector'][$wahl['sector']] . ' · ' . $groesse . "\nDein Ziel: " . $FRAGEN['goal'][$wahl['goal']] . "\nZeitpunkt: " . $FRAGEN['timing'][$wahl['timing']] . "\n\n";
 if ($top) {
   $html .= '<p style="margin:18px 0 8px"><b>Deine wichtigsten Schwerpunkte</b></p>';
@@ -169,7 +169,7 @@ $html .= '<p style="background:#f3f4f8;border-radius:12px;padding:16px 18px;marg
 $text .= "KOSTENLOSES GESPRÄCH: Antworte einfach auf diese E-Mail oder schreib an $GESPRAECH.\n"
   . ($foerderMoeglich ? "FÖRDERMÖGLICHKEITEN PRÜFEN: $fcUrl\n" : '') . "\nHerzliche Grüße\nDein OIKANIA-Team\n";
 
-$ok = mailSenden($email, 'Deine Auswertung: OIKANIA Unternehmer-Check', $rahmen($html), $text, $ABSENDER, $ABSENDER_NAME, $EMPFAENGER);
+$ok = mailSenden($email, 'Deine kostenlose Auswertung: OIKANIA Unternehmer-Check', $rahmen($html), $text, $ABSENDER, $ABSENDER_NAME, $EMPFAENGER);
 if (!$ok) antwort(500, ['fehler' => 'Die E-Mail konnte gerade nicht verschickt werden.']);
 @touch($sperre);
 
