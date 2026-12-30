@@ -32,11 +32,12 @@
     eintrag.title = 'Partner-Verwaltung (' + titel + ')';
     eintrag.textContent = '\u2699 Verwaltung';
     eintrag.style.cssText = 'color:#b9822c;font-weight:700';
-    seitenMenue.appendChild(eintrag);
     var buch = document.createElement('a');
     buch.href = rolle === 'superadmin' ? 'handbuch-superadmin-r9t3.html' : 'handbuch-admin-p4w8.html';
     buch.textContent = '\ud83d\udcd6 Handbuch';
     buch.style.cssText = 'color:#b9822c;font-weight:700';
-    seitenMenue.appendChild(buch);
+    // Ganz oben im Seitenmenü (Heiko, 30.12.2026)
+    seitenMenue.insertBefore(buch, seitenMenue.firstChild);
+    seitenMenue.insertBefore(eintrag, buch);
   }).catch(function () {});
 })();
