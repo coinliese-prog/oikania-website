@@ -19,6 +19,13 @@ RedirectMatch 403 ^/daten(/|$)
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 
+  # Empfehlungs-Cookie (30.12.2026, gehört auch auf oikania.com): Kommt jemand über ?ref=<Konto-ID>,
+  # merkt der Server das Mitglied 400 Tage als Cookie oik_ref (Höchstwert der Browser; vom Server gesetzt,
+  # damit Safari ihn nicht auf 7 Tage kürzt). Der erste Empfehler gilt: ein vorhandener Cookie bleibt.
+  RewriteCond %{HTTP_COOKIE} !(^|;\s*)oik_ref=
+  RewriteCond %{QUERY_STRING} (^|&)ref=([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(&|$)
+  RewriteRule ^ - [CO=oik_ref:%2:%{HTTP_HOST}:576000:/:secure:false]
+
   # ---------- VORSCHALTUNG: Wartung oder Countdown (30.12.2026) ----------
   # Ausgeschaltet = beide Schalt-Zeilen mit # davor. Zum Einschalten bei GENAU EINER Zeile das # entfernen.
   # Betroffen sind nur die Seiten (/ und *.html). Bilder, Skripte, PHP-Formulare, Impressum,

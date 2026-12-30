@@ -11,7 +11,8 @@
 
   function werber() {
     try { var r = new URLSearchParams(location.search).get('ref'); if (r && UUID.test(r)) return r.toLowerCase(); } catch (e) {}
-    try { var d = JSON.parse(localStorage.getItem('oik_ref') || 'null'); if (d && UUID.test(d.id) && Date.now() - d.t < 60 * 864e5) return d.id; } catch (e) {}
+    try { var m = document.cookie.match(/(?:^|;\s*)oik_ref=([0-9a-fA-F-]{36})(?:;|$)/); if (m && UUID.test(m[1])) return m[1].toLowerCase(); } catch (e) {} // Cookie 400 Tage (30.12.)
+    try { var d = JSON.parse(localStorage.getItem('oik_ref') || 'null'); if (d && UUID.test(d.id) && Date.now() - d.t < 400 * 864e5) return String(d.id).toLowerCase(); } catch (e) {}
     return null;
   }
   var anmeldung = null; // Promise { link, name }

@@ -20,11 +20,19 @@
     var r = await window.sb.rpc('landingpage_oeffentlich', { p_programm: pid, p_slug: slug });
     var d = !r.error && Array.isArray(r.data) ? r.data[0] : null;
     if (!d || !/^https?:\/\//i.test(d.reflink || '')) return fehler();
-    try { // Empfehler merken (wie werber.js), damit spätere Anfragen auf OIKANIA ihm zugeordnet werden
+    // Empfehler merken (wie werber.js, erster Empfehler gilt): Local Storage + Cookie oik_ref für 400 Tage.
+    // Der Cookie kommt vom Server (ref-merken.php), bevor die Seite zum Partner weiterleitet.
+    var uid = String(d.user_id || '').toLowerCase(), UU = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+    try {
+      var ck = (document.cookie.match(/(?:^|;\s*)oik_ref=([0-9a-fA-F-]{36})(?:;|$)/) || [])[1];
       var alt = JSON.parse(localStorage.getItem('oik_ref') || 'null');
-      if (!alt || Date.now() - alt.t > 60 * 864e5) localStorage.setItem('oik_ref', JSON.stringify({ id: String(d.user_id).toLowerCase(), t: Date.now() }));
-      alt = JSON.parse(localStorage.getItem('oik_ref'));
-      if (alt.id === String(d.user_id).toLowerCase()) localStorage.setItem('oik_ref_name', JSON.stringify({ id: alt.id, name: String(d.anzeigename || '').slice(0, 120) }));
+      var gemerkt = (ck && UU.test(ck.toLowerCase()) && ck.toLowerCase()) || (alt && UU.test(alt.id) && Date.now() - alt.t < 400 * 864e5 && String(alt.id).toLowerCase()) || '';
+      if (!gemerkt && UU.test(uid)) { localStorage.setItem('oik_ref', JSON.stringify({ id: uid, t: Date.now() })); gemerkt = uid; }
+      if (gemerkt === uid) localStorage.setItem('oik_ref_name', JSON.stringify({ id: uid, name: String(d.anzeigename || '').slice(0, 120) }));
+      if (gemerkt && !ck) await Promise.race([
+        fetch('/ref-merken.php?id=' + encodeURIComponent(gemerkt), { credentials: 'same-origin', cache: 'no-store' }).catch(function () {}),
+        new Promise(function (r) { setTimeout(r, 1500); })
+      ]);
     } catch (e) {}
     if (p.lpZiel) return weiterleiten(d);
     var ziel = p.lpZielBauen && p.lpZielBauen(d);
