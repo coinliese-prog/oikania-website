@@ -1,19 +1,12 @@
 # ============================================================
 # NUR FÜR DEN TESTSERVER – diese Datei NIEMALS auf oikania.com hochladen!
 # ============================================================
-# Passwortschutz für die ganze Testseite
-AuthType Basic
-AuthName "OIKANIA Testserver"
-# Pfad ggf. anpassen: pfad.php im Browser aufrufen, angezeigten Pfad + /.htpasswd eintragen
-AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd
-# Ohne Passwort offen (Heiko, 29.12.2026): Umfrage, Registrierung/Login samt Bestätigungs-Ziel, Rechtstexte und assets/
-SetEnvIf Request_URI "^/(umfrage|login|mein-profil|premium|reset-password|datenschutz|impressum|agb|widerruf|kuendigung)\.html$" oik_offen
-SetEnvIf Request_URI "^/kuendigung-senden\.php$" oik_offen
-SetEnvIf Request_URI "^/assets/" oik_offen
-<RequireAny>
-  Require env oik_offen
-  Require valid-user
-</RequireAny>
+# Passwortschutz am 30.12.2026 auf Heikos Wunsch entfernt: oikania.info ist öffentlich erreichbar.
+# Zum Wiederherstellen: AuthType Basic / AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd / Require valid-user
+
+# Keine Ordnerlisten; gespeicherte Formulardaten (daten/) nie ausliefern
+Options -Indexes
+RedirectMatch 403 ^/daten(/|$)
 
 # Zugangsdatei niemals ausliefern
 <Files ".ht*">
