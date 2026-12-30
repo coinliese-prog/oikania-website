@@ -42,7 +42,7 @@
         '', datum(p.registriert), datum(p.zuletzt_eingeloggt), 'Konto', ''];
     });
     var kk = await kontakteLaden();
-    (kk || []).forEach(function (c) {
+    (kk || []).filter(function (c) { return !c.konto_id; }).forEach(function (c) {
       var name = [c.vorname, c.nachname].filter(Boolean).join(' ');
       zeilen.push(['Kontakt', name, c.vorname || '', c.nachname || '', c.firma || '', c.email || '', c.telefon || '', c.strasse || '', c.plz || '', c.ort || '', c.land || '',
         '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', c.notiz || '', datum(c.erstellt_am), '', c.quelle || 'Import', c.freigeschaltet ? 'ja' : 'nein (wartet)']);
@@ -318,7 +318,7 @@
   }
   // Freigeschaltete Kontakte erscheinen auch in der Liste „Partner verwalten“ (verwaltung-k7m2q9.html)
   function melden() { document.dispatchEvent(new CustomEvent('oikania-kontakte')); }
-  window.kundenFreigeschaltet = function () { return (kontakte || []).filter(function (c) { return c.freigeschaltet; }); };
+  window.kundenFreigeschaltet = function () { return (kontakte || []).filter(function (c) { return c.freigeschaltet && !c.konto_id; }); };
   async function loeschen(id) {
     var c = (kontakte || []).filter(function (x) { return x.id === id; })[0];
     if (!c || !confirm('Kontakt „' + ([c.vorname, c.nachname].filter(Boolean).join(' ') || c.firma || c.email) + '“ löschen?')) return;
@@ -339,6 +339,30 @@
     letzteDubletten = [];
     await kontakteLaden(); zeigen();
     document.getElementById('kuMeldung').textContent = liste.length + ' Kontakte gelöscht. Du kannst jetzt eine neue Liste importieren.';
+  }
+  // ---------- Einladen (Edge Function kunden-einladen) ----------
+  function einladbar(c) { return c.freigeschaltet && !c.konto_id && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email || ''); }
+  async function einladen(ids) {
+    var m = document.getElementById('kuMeldung'), stufe = (document.getElementById('kuStufe') || {}).value || 'premium';
+    if (!ids.length) { m.textContent = 'Keine einladbaren Kontakte (freigeschaltet, mit E-Mail, noch nicht eingeladen).'; return; }
+    if (!confirm(ids.length + ' Kontakt' + (ids.length === 1 ? '' : 'e') + ' jetzt einladen?\n\nJeder bekommt eine Mail mit einem Link zum Passwort-Festlegen und ein Konto mit der Stufe „' + (stufe === 'premium' ? 'Premium' : 'Community') + '“.')) return;
+    var C = window.OIKANIA_CONFIG || {}, se = await sb.auth.getSession(), t = se && se.data && se.data.session && se.data.session.access_token;
+    var ok = 0, fehler = [];
+    for (var i = 0; i < ids.length; i += 25) {
+      m.textContent = 'Einladungen werden verschickt … ' + Math.min(i + 25, ids.length) + ' von ' + ids.length;
+      try {
+        var r = await fetch(C.SUPABASE_URL + '/functions/v1/kunden-einladen', { method: 'POST',
+          headers: { 'content-type': 'application/json', apikey: C.SUPABASE_ANON_KEY, Authorization: 'Bearer ' + t },
+          body: JSON.stringify({ ids: ids.slice(i, i + 25), stufe: stufe }) });
+        var d = await r.json().catch(function () { return {}; });
+        if (!r.ok) { m.textContent = r.status === 404 ? 'Die Einladungs-Funktion ist in Supabase noch nicht eingerichtet (kunden-einladen).' : 'Einladen ging nicht: ' + (d.fehler || r.status); break; }
+        (d.ergebnis || []).forEach(function (x) { if (x.ok) ok++; else fehler.push(x); });
+      } catch (e) { m.textContent = 'Die Einladungs-Funktion ist nicht erreichbar. Ist kunden-einladen in Supabase hochgeladen?'; break; }
+    }
+    await kontakteLaden(); zeigen();
+    if (ok || fehler.length) document.getElementById('kuMeldung').textContent = ok + ' eingeladen.' + (fehler.length ? ' Nicht eingeladen: ' + fehler.map(function (x) {
+      var c = (kontakte || []).filter(function (k) { return k.id === x.id; })[0]; return (c ? [c.vorname, c.nachname].filter(Boolean).join(' ') || c.email : '?') + ' (' + x.hinweis + ')'; }).join(', ') : '');
+    if (ok) document.dispatchEvent(new CustomEvent('oikania-konten-neu'));
   }
   async function freischalten(id, frei) {
     var r = await sb.rpc('admin_kunde_freischalten', { p_id: id, p_frei: frei });
@@ -401,14 +425,21 @@
           Object.keys(gruppen).map(function (q) { return '<option value="' + esc(q) + '">' + esc(q || 'ohne Angabe') + ' (' + gruppen[q] + ')</option>'; }).join('') +
           '<option value="__alle__">Alle importierten Kontakte (' + kontakte.length + ')</option></select>' +
           '<button class="btn small" type="button" data-ku="importweg">Löschen</button></div>';
+        var nEinl = kontakte.filter(einladbar).length, nEingel = kontakte.filter(function (c) { return c.konto_id; }).length;
+        h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#f6f8ff">' +
+          '<b>Zu Konten einladen:</b> <span>Stufe</span><select id="kuStufe" style="padding:7px 10px;border:1px solid var(--line);border-radius:10px;font:inherit"><option value="premium">★ Premium</option><option value="community">Community</option></select>' +
+          '<button class="btn small primary" type="button" data-ku="alleeinladen"' + (nEinl ? '' : ' disabled') + '>Alle ' + nEinl + ' freigeschalteten einladen</button>' +
+          (nEingel ? '<small>' + nEingel + ' schon eingeladen (stehen jetzt unter den Konten)</small>' : '') +
+          '<small style="flex-basis:100%">Jeder bekommt eine Mail mit Link zum Passwort-Festlegen. Name, Firma, Telefon und Ort werden ins Profil übernommen, das Profil ist zunächst nicht öffentlich.</small></div>';
       }
       if (letzteDubletten.length) h += '<details style="margin:6px 0 10px"><summary>' + letzteDubletten.length + ' Dubletten beim letzten Import nicht übernommen</summary><small>' +
         letzteDubletten.map(function (d) { return esc((d.name || '') + (d.email ? ' <' + d.email + '>' : '')) + ' (' + esc(d.grund) + ')'; }).join('<br>') + '</small></details>';
       var sicht = kontakte.filter(function (c) { return !nurOffene || !c.freigeschaltet; });
       if (offen && kontakte.length) h += '<div style="overflow:auto;max-height:480px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">Status</th><th align="left">Name</th><th align="left">Firma</th><th align="left">E-Mail</th><th align="left">Telefon</th><th align="left">Ort</th><th align="left">Quelle</th><th></th></tr>' +
         (sicht.length ? sicht.map(function (c) {
-          return '<tr style="border-top:1px solid var(--line)' + (c.freigeschaltet ? '' : ';background:#fffaf0') + '"><td>' + (c.freigeschaltet ? marke('✓ Freigeschaltet', 'gut') : marke('⏳ Wartet')) + '</td><td>' + esc([c.vorname, c.nachname].filter(Boolean).join(' ')) + '</td><td>' + esc(c.firma) + '</td><td>' + (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '') + '</td><td>' + esc(c.telefon) + '</td><td>' + esc([c.plz, c.ort].filter(Boolean).join(' ')) + '</td><td><small>' + esc(c.quelle) + '</small></td><td style="white-space:nowrap">' +
-            (c.freigeschaltet ? '<button class="btn small" type="button" data-ku-frei="0" data-id="' + esc(c.id) + '">Zurücknehmen</button> ' : '<button class="btn small primary" type="button" data-ku-frei="1" data-id="' + esc(c.id) + '">Freischalten</button> ') +
+          return '<tr style="border-top:1px solid var(--line)' + (c.freigeschaltet ? '' : ';background:#fffaf0') + '"><td>' + (c.konto_id ? marke('✉ Eingeladen ' + datum(c.eingeladen_am), 'gut') : c.freigeschaltet ? marke('✓ Freigeschaltet', 'gut') : marke('⏳ Wartet')) + '</td><td>' + esc([c.vorname, c.nachname].filter(Boolean).join(' ')) + '</td><td>' + esc(c.firma) + '</td><td>' + (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '') + '</td><td>' + esc(c.telefon) + '</td><td>' + esc([c.plz, c.ort].filter(Boolean).join(' ')) + '</td><td><small>' + esc(c.quelle) + '</small></td><td style="white-space:nowrap">' +
+            (einladbar(c) ? '<button class="btn small primary" type="button" data-ku-einladen="' + esc(c.id) + '">Einladen</button> ' : '') +
+            (c.konto_id ? '' : c.freigeschaltet ? '<button class="btn small" type="button" data-ku-frei="0" data-id="' + esc(c.id) + '">Zurücknehmen</button> ' : '<button class="btn small primary" type="button" data-ku-frei="1" data-id="' + esc(c.id) + '">Freischalten</button> ') +
             '<button class="btn small" type="button" data-ku-weg="' + esc(c.id) + '">Löschen</button></td></tr>';
         }).join('') : '<tr><td colspan="8"><small>Alle Kontakte sind freigeschaltet.</small></td></tr>') + '</table></div>';
     }
@@ -424,8 +455,12 @@
 
   window.kundenStart = async function () {
     var b = box(); if (!b || typeof sb === 'undefined' || !sb) return;
+    if (b.dataset.kuStart) { await kontakteLaden(); zeigen(); return; }
+    b.dataset.kuStart = '1';
     b.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-ku],[data-ku-weg],[data-ku-frei],[data-ku-ja]'); if (!k) return;
+      var k = e.target.closest('[data-ku],[data-ku-weg],[data-ku-frei],[data-ku-ja],[data-ku-einladen]'); if (!k) return;
+      if (k.hasAttribute('data-ku-einladen')) { einladen([k.getAttribute('data-ku-einladen')]); return; }
+      if (k.getAttribute('data-ku') === 'alleeinladen') { einladen((kontakte || []).filter(einladbar).map(function (c) { return c.id; })); return; }
       if (k.hasAttribute('data-ku-frei')) { freischalten(k.getAttribute('data-id'), k.getAttribute('data-ku-frei') === '1'); return; }
       if (k.getAttribute('data-ku') === 'nuroffen') { nurOffene = k.checked; zeigen(); return; }
       if (k.hasAttribute('data-ku-ja')) { vorschau.eintraege[+k.getAttribute('data-ku-ja')].aktion = k.checked ? 'import' : 'skip'; zeigen(); return; }

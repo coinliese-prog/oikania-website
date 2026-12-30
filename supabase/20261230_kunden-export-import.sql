@@ -48,6 +48,9 @@ create table if not exists public.kunden_kontakte (
 alter table public.kunden_kontakte add column if not exists freigeschaltet boolean not null default false;
 alter table public.kunden_kontakte add column if not exists freigeschaltet_am timestamptz;
 alter table public.kunden_kontakte add column if not exists freigeschaltet_von uuid;
+-- Einladung zum Konto (Edge Function kunden-einladen)
+alter table public.kunden_kontakte add column if not exists konto_id uuid;
+alter table public.kunden_kontakte add column if not exists eingeladen_am timestamptz;
 create index if not exists kunden_kontakte_email on public.kunden_kontakte (lower(email));
 alter table public.kunden_kontakte enable row level security;
 revoke all on public.kunden_kontakte from anon;
