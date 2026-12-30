@@ -3,9 +3,9 @@
 --  1. admin_partner_kontakte(): Telefon und weitere Kontaktwege der Mitglieder für den Export (nur Admins).
 --  2. Tabelle kunden_kontakte: importierte Kunden, die (noch) kein Konto haben. Nur Admins lesen/schreiben.
 --  3. admin_kunden_import(jsonb, quelle, freischalten): liest eine Liste ein.
---     Gleiche E-Mail (gegen Kontakte, Mitglieder, innerhalb der Datei) = Dublette, wird NICHT importiert.
---     Gleicher Vor- und Nachname mit anderer/fehlender E-Mail = mögliche Dublette: wird nur importiert,
---     wenn der Admin sie in der Vorschau freigegeben hat (Zeile mit "trotz_name": true).
+--     Die Vorschau zeigt Dubletten (gleicher Name und/oder gleiche E-Mail) an; der Admin wählt je Zeile.
+--     Zeilen mit "erzwingen": true werden immer importiert (bewusst trotz Dublette ausgewählt).
+--     Alle anderen Zeilen prüft der Server noch einmal: gleiche E-Mail oder gleicher Vor-+Nachname = nicht importiert.
 --     p_freischalten = true: alle neuen Kontakte sofort freigeschaltet, sonst warten sie auf Freischaltung von Hand.
 --  4. admin_kunde_freischalten(uuid, boolean): Kontakt von Hand freischalten oder zurücknehmen.
 -- Es werden keine Konten angelegt und keine E-Mails verschickt.
@@ -77,7 +77,8 @@ begin
       v_skip := v_skip + 1; continue;
     end if;
     v_grund := null;
-    if v_mail is not null and exists (select 1 from public.kunden_kontakte k where lower(k.email) = v_mail) then v_grund := 'E-Mail schon als Kontakt vorhanden';
+    if coalesce((z->>'erzwingen')::boolean, false) then v_grund := null; -- vom Admin trotz Dublette ausgewählt
+    elsif v_mail is not null and exists (select 1 from public.kunden_kontakte k where lower(k.email) = v_mail) then v_grund := 'E-Mail schon als Kontakt vorhanden';
     elsif v_mail is not null and exists (select 1 from auth.users u where lower(u.email) = v_mail) then v_grund := 'E-Mail gehört schon zu einem Mitglied';
     elsif coalesce((z->>'trotz_name')::boolean, false) then v_grund := null;
     elsif v_vn is not null and v_nn is not null and exists (select 1 from public.kunden_kontakte k
