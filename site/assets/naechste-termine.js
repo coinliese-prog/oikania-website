@@ -11,10 +11,11 @@
 
   // Thema im Kreis → Zukunftsfelder (Auswahl in „Meine Veranstaltungen“) und Stichwörter im Titel
   var THEMEN = {
-    menschen:   { felder: ['Community'], wort: /vorstellung|kennenlern|community|netzwerk|kooperation/i },
+    // Heiko 30.12.: Menschen & Kooperation → OIKANIA Infoabend (Mo 19 Uhr), Lebensfreude → Lebensfreude+ (Mo 20 Uhr)
+    menschen:   { felder: [], wort: /^\s*oikania\s+info|vorstellung|kennenlern|kooperation/i },
     ki:         { felder: [], wort: /\bKI\b|künstliche|structura|backoffice|automatis|media studio|\bCRM\b/i },
     energie:    { felder: ['Energie'], wort: /voltag|strom|energie|speicher/i },
-    freude:     { felder: ['Leben & Wohnen'], wort: /lebensfreude|meditation|herz|achtsam|gesundheit|entwicklung/i },
+    freude:     { felder: [], wort: /lebensfreude/i },
     geld:       { felder: ['Geld'], wort: /novaro|cashback|geldkreislauf|zahlungs/i },
     sichtbar:   { felder: ['Marketing'], wort: /weinabend|sichtbar|empfehl/i },
     foerderung: { felder: [], wort: /förder|foerder|bafa|inqa/i },
