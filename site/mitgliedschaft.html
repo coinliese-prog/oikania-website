@@ -643,6 +643,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 </dialog>
 
 <script src="assets/config.js"></script>
+<script src="assets/naechste-termine.js?v=20261230-1"></script>
 <script src="assets/visitenkarte.js?v=20261113-1"></script>
 <script>
 // Mitgliederzahl im Hero: zählt öffentliche Profile live aus Supabase, erst ab 20 sichtbar
@@ -826,12 +827,25 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   });
   function sinFn(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / REIHE.length; return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) }; }
   function ext(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
+  var aktWelt = 'menschen';
+  // Kasten unter dem Knopf: nächster Termin zum Thema aus dem Eventkalender (assets/naechste-termine.js)
+  function escT(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function liveKasten(id, w) {
+    var T = window.OIKANIA_TERMINE, alle = '<a href="veranstaltungen.html">Alle Veranstaltungen</a>';
+    if (!T || !T.hatThema(id)) return '';
+    if (!T.geladen()) return w.live ? '<div class="live"><b>Nächster Termin:</b> wird geladen …</div>' : '';
+    var t = T.naechster(id);
+    if (t) return '<div class="live"><b>Nächster Termin: ' + escT(t.wann) + '</b><br>' + escT(t.titel) + '<br>' +
+      (t.url ? '<a href="' + escT(t.url) + '" target="_blank" rel="noopener">' + (t.zoom ? 'Zum Zoom-Raum →' : 'Mehr erfahren →') + '</a> · ' : '') + alle + '</div>';
+    return w.live ? '<div class="live"><b>Neue Termine folgen in Kürze.</b><br>' + alle + '</div>' : '';
+  }
+  document.addEventListener('oikania-termine', function () { if (aktWelt) welt(aktWelt); });
   function welt(id) {
-    var w = W[id];
+    var w = W[id]; aktWelt = id;
     document.querySelectorAll('.e27-knoten').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
     detail.innerHTML = '<p class="tag">' + w.tag + '</p><h3>' + w.name + '</h3><p>' + w.text + '</p><p>Im Ökosystem mit: <b>' + w.partner + '</b></p>' +
       '<a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a>' +
-      (w.live ? '<div class="live"><b>' + w.live[0] + ' · live erleben:</b> ' + w.live[1] + '<br><a href="' + Z + '" target="_blank" rel="noopener">Zum Zoom-Raum →</a> · <a href="veranstaltungen.html">Alle Veranstaltungen</a></div>' : '');
+      liveKasten(id, w);
   }
   function ziel(id) {
     var w = W[id];
