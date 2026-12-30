@@ -8,6 +8,7 @@
 --     Alle anderen Zeilen prüft der Server noch einmal: gleiche E-Mail oder gleicher Vor-+Nachname = nicht importiert.
 --     p_freischalten = true: alle neuen Kontakte sofort freigeschaltet, sonst warten sie auf Freischaltung von Hand.
 --  4. admin_kunde_freischalten(uuid, boolean): Kontakt von Hand freischalten oder zurücknehmen.
+--  5. admin_kunden_email_aktualisieren(jsonb): nur die E-Mail bestehender Kontakte ersetzen (alte E-Mail kommt in die Notiz).
 -- Es werden keine Konten angelegt und keine E-Mails verschickt.
 
 -- 1) Kontaktwege der Mitglieder
@@ -118,3 +119,28 @@ begin
 end $$;
 revoke execute on function public.admin_kunde_freischalten(uuid, boolean) from public, anon;
 grant execute on function public.admin_kunde_freischalten(uuid, boolean) to authenticated;
+
+-- 5) Nur die E-Mail bestehender Kontakte ersetzen (Import: gleicher Name, neuere E-Mail in der Datei)
+--    p_liste = [{id, email}, …]. Übersprungen wird, wenn die neue E-Mail schon bei einem anderen Kontakt steht.
+create or replace function public.admin_kunden_email_aktualisieren(p_liste jsonb) returns int
+language plpgsql security definer set search_path = public as $$
+declare z jsonb; v_mail text; v_n int := 0; v_alt text;
+begin
+  if not public.ist_admin() then raise exception 'Kein Zugriff'; end if;
+  if jsonb_typeof(p_liste) <> 'array' then raise exception 'Liste erwartet'; end if;
+  for z in select * from jsonb_array_elements(p_liste) loop
+    v_mail := nullif(lower(trim(coalesce(z->>'email', ''))), '');
+    if v_mail is null then continue; end if;
+    if exists (select 1 from public.kunden_kontakte k where lower(k.email) = v_mail and k.id <> (z->>'id')::uuid) then continue; end if;
+    select k.email into v_alt from public.kunden_kontakte k where k.id = (z->>'id')::uuid;
+    if not found then continue; end if;
+    update public.kunden_kontakte k set email = v_mail, geaendert_am = now(),
+      notiz = nullif(trim(both ' ·' from coalesce(k.notiz, '') || case when v_alt is not null and lower(v_alt) <> v_mail
+                then ' · frühere E-Mail: ' || v_alt || ' (ersetzt ' || to_char(now(), 'DD.MM.YYYY') || ')' else '' end), '')
+    where k.id = (z->>'id')::uuid;
+    v_n := v_n + 1;
+  end loop;
+  return v_n;
+end $$;
+revoke execute on function public.admin_kunden_email_aktualisieren(jsonb) from public, anon;
+grant execute on function public.admin_kunden_email_aktualisieren(jsonb) to authenticated;

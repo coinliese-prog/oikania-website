@@ -238,7 +238,7 @@
       (r.data || []).forEach(function (p) { if (p.email) mitglieder[String(p.email).toLowerCase()] = 1; if (p.full_name) mitgliedNamen[nameKey(p.full_name)] = 1; });
       if (kontakte === null) await kontakteLaden();
       var mails = {}, namen = {};
-      (kontakte || []).forEach(function (c) { if (c.email) mails[String(c.email).toLowerCase()] = 1; var k = nameKey((c.vorname || '') + ' ' + (c.nachname || '')); if (c.vorname && c.nachname) namen[k] = 1; });
+      (kontakte || []).forEach(function (c) { if (c.email) mails[String(c.email).toLowerCase()] = 1; var k = nameKey((c.vorname || '') + ' ' + (c.nachname || '')); if (c.vorname && c.nachname) (namen[k] = namen[k] || []).push(c); });
       var eintraege = [], schonMitglied = 0, dateiMails = {}, dateiNamen = {};
       roh.slice(1).forEach(function (z) {
         function w(f) { return map[f] == null ? '' : String(z[map[f]] == null ? '' : z[map[f]]).trim(); }
@@ -259,7 +259,11 @@
         }
         if (!g.length && (mailD || nameD)) g.push((mailD && nameD ? 'Name und E-Mail' : mailD ? 'E-Mail' : 'Name') + ' steht schon weiter oben in der Datei');
         if (o.email) dateiMails[o.email] = 1; if (mitName) dateiNamen[nk] = 1;
-        eintraege.push({ o: o, neu: !g.length, grund: g.join(' · '), ja: !g.length });
+        // gleicher Name wie genau ein bestehender Kontakt, aber neue E-Mail (noch nirgends vorhanden) → E-Mail dort ersetzen
+        var ziel = null;
+        if (nameK && !nameM && o.email && !mailK && !mailM && !mailD && namen[nk].length === 1 && String(namen[nk][0].email || '').toLowerCase() !== o.email) ziel = namen[nk][0];
+        eintraege.push({ o: o, neu: !g.length, grund: ziel ? 'Name schon als Kontakt vorhanden, dort mit ' + (ziel.email || 'keiner E-Mail') : g.join(' · '),
+          ziel: ziel, aktion: !g.length ? 'import' : ziel ? 'mail' : 'skip' });
       });
       var erkannt = Object.keys(map).filter(function (f) { return f !== 'art'; }).map(function (f) { return kopf[map[f]] + ' → ' + f; });
       vorschau = { datei: datei.name, eintraege: eintraege, schonMitglied: schonMitglied, freischalten: false, erkannt: erkannt, nurDubletten: false };
@@ -270,15 +274,25 @@
 
   function importListe() {
     if (!vorschau) return [];
-    return vorschau.eintraege.filter(function (x) { return x.ja; }).map(function (x) { return x.neu ? x.o : Object.assign({}, x.o, { erzwingen: true }); });
+    return vorschau.eintraege.filter(function (x) { return x.aktion === 'import'; }).map(function (x) { return x.neu ? x.o : Object.assign({}, x.o, { erzwingen: true }); });
+  }
+  function mailListe() {
+    if (!vorschau) return [];
+    return vorschau.eintraege.filter(function (x) { return x.aktion === 'mail' && x.ziel; }).map(function (x) { return { id: x.ziel.id, email: x.o.email }; });
   }
   async function importieren() {
-    var liste = importListe();
-    if (!liste.length) return;
+    var liste = importListe(), mailUpd = mailListe(), ersetzt = 0;
+    if (!liste.length && !mailUpd.length) return;
     var m = document.getElementById('kuMeldung'), summe = { neu: 0, uebersprungen: 0 }, dupListe = [];
     var quelle = 'Import ' + new Date().toLocaleDateString('de-DE') + ' · ' + vorschau.datei;
-    var frei = !!vorschau.freischalten, nichtGewaehlt = vorschau.eintraege.filter(function (x) { return !x.ja; }).length;
-    var dupGewaehlt = vorschau.eintraege.filter(function (x) { return x.ja && !x.neu; }).length;
+    var frei = !!vorschau.freischalten, nichtGewaehlt = vorschau.eintraege.filter(function (x) { return x.aktion === 'skip'; }).length;
+    var dupGewaehlt = vorschau.eintraege.filter(function (x) { return x.aktion === 'import' && !x.neu; }).length;
+    if (mailUpd.length) {
+      m.textContent = 'E-Mail-Adressen werden aktualisiert …';
+      var ru = await sb.rpc('admin_kunden_email_aktualisieren', { p_liste: mailUpd });
+      if (ru.error) { m.textContent = fehltTabelle(ru.error) || /email_aktualisieren/.test(ru.error.message || '') ? 'Dafür bitte die neueste Fassung des SQL 20261230_kunden-export-import.sql ausführen.' : 'E-Mail-Aktualisierung abgebrochen: ' + ru.error.message; return; }
+      ersetzt = ru.data || 0;
+    }
     for (var i = 0; i < liste.length; i += 500) {
       m.textContent = 'Importiere … ' + Math.min(i + 500, liste.length) + ' von ' + liste.length;
       var r = await sb.rpc('admin_kunden_import', { p_zeilen: liste.slice(i, i + 500), p_quelle: quelle, p_freischalten: frei });
@@ -290,6 +304,7 @@
     vorschau = null; kontakte = null; offen = true; nurOffene = !frei; letzteDubletten = dupListe;
     await kontakteLaden(); zeigen();
     document.getElementById('kuMeldung').textContent = 'Fertig: ' + summe.neu + ' importiert' + (frei ? ' und freigeschaltet' : ' (warten auf Freischaltung)') +
+      (mailUpd.length ? ', bei ' + ersetzt + ' bestehenden Kontakten nur die E-Mail ersetzt' : '') +
       (dupGewaehlt ? ', davon ' + dupGewaehlt + ' bewusst trotz Dublette' : '') + (nichtGewaehlt ? ', ' + nichtGewaehlt + ' nicht ausgewählt' : '') +
       (dupListe.length ? ', ' + dupListe.length + ' vom Server als Dublette abgelehnt' : '') +
       (summe.uebersprungen ? ', ' + summe.uebersprungen + ' leere Zeilen übersprungen' : '') + (schon ? ', ' + schon + ' Mitglied-Zeilen aus einem Export übersprungen' : '') + '.';
@@ -344,29 +359,32 @@
       '<a class="btn small" href="#" data-ku="vorlage">Vorlage herunterladen</a></div>' +
       '<p id="kuMeldung" class="help" style="margin:6px 0 0;font-weight:600"></p>';
     if (vorschau) {
-      var E = vorschau.eintraege, nNeu = E.filter(function (x) { return x.neu; }).length, nDup = E.length - nNeu, nJa = E.filter(function (x) { return x.ja; }).length;
+      var E = vorschau.eintraege, nNeu = E.filter(function (x) { return x.neu; }).length, nDup = E.length - nNeu, nJa = E.filter(function (x) { return x.aktion === 'import'; }).length, nMail = E.filter(function (x) { return x.aktion === 'mail'; }).length, nZiel = E.filter(function (x) { return x.ziel; }).length;
       var sicht = E.map(function (x, i) { return [x, i]; }).filter(function (p) { return !vorschau.nurDubletten || !p[0].neu; });
       h += '<div style="margin:14px 0;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:#fffdf6">' +
         '<b>' + E.length + ' Kunden in „' + esc(vorschau.datei) + '“: ' + nNeu + ' neu' + (nDup ? ', <span style="color:#9a3412">' + nDup + ' schon vorhanden (Dublette)</span>' : '') + '</b>' +
         (vorschau.schonMitglied ? '<br><small>' + vorschau.schonMitglied + ' Mitglied-Zeilen (aus einem Export) werden übersprungen.</small>' : '') +
-        '<br><small>Neue Kunden sind schon angehakt, Dubletten nicht. Du kannst jede Zeile einzeln an- oder abhaken, auch Dubletten.</small>' +
+        '<br><small>Neue Kunden sind schon angehakt, Dubletten nicht. Du kannst jede Zeile einzeln an- oder abhaken, auch Dubletten.' + (nZiel ? ' Bei ' + nZiel + ' Dubletten mit gleichem Namen und neuer E-Mail ist „Nur E-Mail ersetzen“ vorgewählt: Der bestehende Kontakt bekommt die neue E-Mail, sonst ändert sich nichts.' : '') + '</small>' +
         '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0">' +
           '<button class="btn small" type="button" data-ku="wahl-alle">Alle auswählen</button>' +
           '<button class="btn small" type="button" data-ku="wahl-neu">Nur neue</button>' +
           '<button class="btn small" type="button" data-ku="wahl-keine">Keine</button>' +
+          (nZiel ? '<button class="btn small" type="button" data-ku="wahl-mail">Überall nur E-Mail ersetzen</button>' : '') +
           (nDup ? '<label style="margin-left:6px"><input type="checkbox" data-ku="nurdup"' + (vorschau.nurDubletten ? ' checked' : '') + '> nur Dubletten zeigen</label>' : '') +
         '</div>' +
         '<div style="overflow:auto;max-height:420px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th></th><th align="left">Status</th><th align="left">Vorname</th><th align="left">Nachname</th><th align="left">E-Mail</th><th align="left">Firma</th><th align="left">Telefon</th><th align="left">Ort</th></tr>' +
         sicht.map(function (p) {
           var x = p[0], o = x.o;
-          return '<tr style="border-top:1px solid var(--line)' + (x.neu ? '' : ';background:#fff7e6') + '"><td><input type="checkbox" data-ku-ja="' + p[1] + '"' + (x.ja ? ' checked' : '') + '></td>' +
+          var wahl = x.ziel ? '<select data-ku-aktion="' + p[1] + '" style="font:inherit;font-size:12px;max-width:150px"><option value="mail"' + (x.aktion === 'mail' ? ' selected' : '') + '>Nur E-Mail ersetzen</option><option value="import"' + (x.aktion === 'import' ? ' selected' : '') + '>Neu anlegen</option><option value="skip"' + (x.aktion === 'skip' ? ' selected' : '') + '>Überspringen</option></select>'
+            : '<input type="checkbox" data-ku-ja="' + p[1] + '"' + (x.aktion === 'import' ? ' checked' : '') + '>';
+          return '<tr style="border-top:1px solid var(--line)' + (x.neu ? '' : ';background:#fff7e6') + '"><td>' + wahl + '</td>' +
             '<td>' + (x.neu ? marke('Neu', 'gut') : marke('Dublette') + '<br><small>' + esc(x.grund) + '</small>') + '</td>' +
             '<td>' + esc(o.vorname) + '</td><td>' + esc(o.nachname) + '</td><td>' + esc(o.email || '–') + '</td><td>' + esc(o.firma) + '</td><td>' + esc(o.telefon) + '</td><td>' + esc([o.plz, o.ort].filter(Boolean).join(' ')) + '</td></tr>';
         }).join('') + '</table></div>' +
         '<div style="margin:12px 0"><b>Nach dem Import:</b><br><label><input type="radio" name="kuFrei" data-ku="handfrei"' + (vorschau.freischalten ? '' : ' checked') + '> Von Hand freischalten (jeder Kontakt wartet, bis ein Admin ihn freigibt)</label><br>' +
           '<label><input type="radio" name="kuFrei" data-ku="allefrei"' + (vorschau.freischalten ? ' checked' : '') + '> Alle sofort freischalten</label></div>' +
         '<small>Erkannte Spalten: ' + esc(vorschau.erkannt.join(', ')) + '</small><br><br>' +
-        '<button class="btn small primary" type="button" data-ku="los"' + (nJa ? '' : ' disabled') + '>' + nJa + ' ausgewählte Kunden importieren</button> <button class="btn small" type="button" data-ku="abbrechen">Abbrechen</button></div>';
+        '<button class="btn small primary" type="button" data-ku="los"' + (nJa || nMail ? '' : ' disabled') + '>' + nJa + ' Kunden importieren' + (nMail ? ' · ' + nMail + '× E-Mail ersetzen' : '') + '</button> <button class="btn small" type="button" data-ku="abbrechen">Abbrechen</button></div>';
     }
     if (kontakte === false) h += '<p class="help">Für Import und Kontaktliste muss einmal das SQL 20261230_kunden-export-import.sql in Supabase ausgeführt werden. Der Export funktioniert schon.</p>';
     else if (kontakte) {
@@ -407,10 +425,16 @@
       var k = e.target.closest('[data-ku],[data-ku-weg],[data-ku-frei],[data-ku-ja]'); if (!k) return;
       if (k.hasAttribute('data-ku-frei')) { freischalten(k.getAttribute('data-id'), k.getAttribute('data-ku-frei') === '1'); return; }
       if (k.getAttribute('data-ku') === 'nuroffen') { nurOffene = k.checked; zeigen(); return; }
-      if (k.hasAttribute('data-ku-ja')) { vorschau.eintraege[+k.getAttribute('data-ku-ja')].ja = k.checked; zeigen(); return; }
+      if (k.hasAttribute('data-ku-ja')) { vorschau.eintraege[+k.getAttribute('data-ku-ja')].aktion = k.checked ? 'import' : 'skip'; zeigen(); return; }
       var w = k.getAttribute('data-ku');
       if (w === 'allefrei' || w === 'handfrei') { vorschau.freischalten = w === 'allefrei'; zeigen(); return; }
-      if (w === 'wahl-alle' || w === 'wahl-neu' || w === 'wahl-keine') { vorschau.eintraege.forEach(function (x) { x.ja = w === 'wahl-alle' || (w === 'wahl-neu' && x.neu); }); zeigen(); return; }
+      if (w === 'wahl-alle' || w === 'wahl-neu' || w === 'wahl-keine' || w === 'wahl-mail') {
+        vorschau.eintraege.forEach(function (x) {
+          if (w === 'wahl-mail') { if (x.ziel) x.aktion = 'mail'; return; }
+          x.aktion = w === 'wahl-keine' ? 'skip' : x.neu ? 'import' : w === 'wahl-neu' ? 'skip' : x.ziel ? 'mail' : 'import';
+        });
+        zeigen(); return;
+      }
       if (w === 'nurdup') { vorschau.nurDubletten = k.checked; zeigen(); return; }
       if (k.tagName === 'A') e.preventDefault();
       var a = k.getAttribute('data-ku');
@@ -421,6 +445,10 @@
       else if (a === 'abbrechen') { vorschau = null; zeigen(); }
       else if (a === 'liste') { offen = !offen; zeigen(); }
       else if (a === 'importweg') importLoeschen(document.getElementById('kuImporte').value);
+    });
+    b.addEventListener('change', function (e) {
+      var sel = e.target.closest('[data-ku-aktion]'); if (!sel || !vorschau) return;
+      vorschau.eintraege[+sel.getAttribute('data-ku-aktion')].aktion = sel.value; zeigen();
     });
     zeigen();
     await kontakteLaden(); zeigen();
