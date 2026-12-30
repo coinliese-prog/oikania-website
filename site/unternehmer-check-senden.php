@@ -91,14 +91,23 @@ if (count($zeiten) >= $MAX_JE_STUNDE) antwort(429, ['fehler' => 'Zu viele Anfrag
 $zeiten[] = time(); @file_put_contents($ipDatei, implode(',', $zeiten));
 
 // ---- Mail-Helfer ----------------------------------------------------------------
-function mailSenden($an, $betreff, $html, $text, $absender, $absenderName, $antwortAn = null) {
+function mailSenden($an, $betreff, $html, $text, $absender, $absenderName, $antwortAn = null, $anhang = null) {
   $grenze = 'oik' . bin2hex(random_bytes(8));
   $kopf  = "From: =?UTF-8?B?" . base64_encode($absenderName) . "?= <$absender>\r\n";
   if ($antwortAn) $kopf .= "Reply-To: $antwortAn\r\n";
-  $kopf .= "MIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"$grenze\"\r\n";
-  $inhalt = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
-          . "--$grenze\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
-          . "--$grenze--";
+  $alt = "--$grenze\r\nContent-Type: text/plain; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($text))
+       . "--$grenze\r\nContent-Type: text/html; charset=UTF-8\r\nContent-Transfer-Encoding: base64\r\n\r\n" . chunk_split(base64_encode($html))
+       . "--$grenze--";
+  if ($anhang) {
+    $aussen = 'oikm' . bin2hex(random_bytes(8));
+    $kopf .= "MIME-Version: 1.0\r\nContent-Type: multipart/mixed; boundary=\"$aussen\"\r\n";
+    $inhalt = "--$aussen\r\nContent-Type: multipart/alternative; boundary=\"$grenze\"\r\n\r\n$alt\r\n"
+            . "--$aussen\r\nContent-Type: application/pdf; name=\"{$anhang['name']}\"\r\nContent-Transfer-Encoding: base64\r\nContent-Disposition: attachment; filename=\"{$anhang['name']}\"\r\n\r\n"
+            . chunk_split(base64_encode($anhang['daten'])) . "--$aussen--";
+  } else {
+    $kopf .= "MIME-Version: 1.0\r\nContent-Type: multipart/alternative; boundary=\"$grenze\"\r\n";
+    $inhalt = $alt;
+  }
   return mail($an, '=?UTF-8?B?' . base64_encode($betreff) . '?=', $inhalt, $kopf, "-f$absender");
 }
 $h = function ($s) { return htmlspecialchars((string)$s, ENT_QUOTES, 'UTF-8'); };
@@ -190,7 +199,32 @@ $text .= "JETZT DIE SCHWACHSTELLEN BESEITIGEN, BEVOR SIE MEHR KOSTEN\nIn einem k
   . ($foerderMoeglich ? " und ob die Begleitung gefördert werden kann" : '') . ".\nAntworte einfach auf diese E-Mail mit deinem Terminwunsch oder schreib an $GESPRAECH.\n"
   . ($foerderMoeglich ? "FÖRDERMÖGLICHKEITEN PRÜFEN: $fcUrl\n" : '') . "\nHerzliche Grüße\nDein OIKANIA-Team\n\nP.S. Jeder Monat, in dem ein dringendes Thema liegen bleibt, kostet Zeit, Nerven und Geld.\n";
 
-$ok = mailSenden($email, 'Deine kostenlose Auswertung: OIKANIA Unternehmer-Check', $rahmen($html), $text, $ABSENDER, $ABSENDER_NAME, $EMPFAENGER);
+// PDF-Auswertung zum Anhängen (falls die Erzeugung scheitert, geht die Mail ohne PDF raus)
+$pdf = null;
+if (is_file(__DIR__ . '/lib/uc-pdf.php')) {
+  require_once __DIR__ . '/lib/uc-pdf.php';
+  $pdf = ucPdfErzeugen([
+    'anrede' => $anrede, 'name' => $name, 'firma' => $firma, 'datum' => date('d.m.Y'), 'basis' => preg_replace('#^https://#', '', $basis),
+    'headline' => $headline, 'branche' => $FRAGEN['sector'][$wahl['sector']], 'groesse' => $groesse, 'ziel' => $ziel, 'anzahl' => $anzahlText,
+    'timingText' => $TIMING_TEXT[$wahl['timing']], 'foerder' => $foerderMoeglich, 'kontakt' => $GESPRAECH,
+    'top' => array_map(function ($x) use ($THEMEN) { $t = $THEMEN[$x['id']];
+      return ['name' => $t[0], 'problem' => $t[1], 'loesung' => $t[2], 'risiko' => $t[4], 'schritt' => $t[5], 'hoch' => $x['v'] === 3]; }, $top),
+    'rest' => array_map(function ($x) use ($THEMEN) { return $THEMEN[$x['id']][0]; }, $rest),
+    'gespraech' => array_values(array_filter([
+      $top ? 'welcher deiner Schwerpunkte den größten Hebel für dein Ziel „' . $ziel . '“ hat' : 'wo in deinem Unternehmen noch ungenutztes Potenzial steckt',
+      'welche Lösungen und Partner aus dem OIKANIA-Netzwerk zu deinem Unternehmen passen',
+      $foerderMoeglich ? 'ob und wie die Begleitung deiner Unternehmensentwicklung gefördert werden kann' : 'wie du die nächsten Schritte konkret planst',
+    ])),
+  ]);
+}
+if ($pdf) {
+  $html = str_replace('Hier ist deine persönliche, kostenlose Auswertung.</p>', 'Hier ist deine persönliche, kostenlose Auswertung. <b>Im Anhang findest du sie zusätzlich als PDF</b> zum Speichern, Ausdrucken oder Weitergeben.</p>', $html);
+  $text = str_replace('Hier ist deine persönliche, kostenlose Auswertung.', 'Hier ist deine persönliche, kostenlose Auswertung. Im Anhang findest du sie zusätzlich als PDF.', $text);
+}
+$pdfName = 'OIKANIA-Unternehmer-Check-' . date('Y-m-d') . '.pdf';
+
+$ok = mailSenden($email, 'Deine kostenlose Auswertung: OIKANIA Unternehmer-Check', $rahmen($html), $text, $ABSENDER, $ABSENDER_NAME, $EMPFAENGER,
+  $pdf ? ['name' => $pdfName, 'daten' => $pdf] : null);
 if (!$ok) antwort(500, ['fehler' => 'Die E-Mail konnte gerade nicht verschickt werden.']);
 @touch($sperre);
 
@@ -227,4 +261,4 @@ if ($f = @fopen($csvDatei, 'a')) {
   fclose($f);
 }
 
-antwort(200, ['ok' => true]);
+antwort(200, ['ok' => true, 'pdf' => (bool)$pdf]);
