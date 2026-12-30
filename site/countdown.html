@@ -8,11 +8,42 @@
 <link rel="icon" type="image/png" href="/assets/favicon-2026.png">
 <meta name="theme-color" content="#1a1f41">
 <link rel="stylesheet" href="/assets/fonts/fonts.css">
-<link rel="stylesheet" href="/assets/vorschalt.css?v=1">
+<link rel="stylesheet" href="/assets/vorschalt.css?v=2">
+<style>
+/* Nachthimmel mit Sternen, Stadt-Silhouette und Feuerwerk */
+body.nacht{background:linear-gradient(180deg,#070917 0%,#11163a 45%,#1f2556 78%,#2e2a55 100%)}
+.sterne{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:
+radial-gradient(1px 1px at 8% 12%,#fff8 50%,transparent),radial-gradient(1px 1px at 22% 30%,#fff6 50%,transparent),
+radial-gradient(1.5px 1.5px at 35% 8%,#fffa 50%,transparent),radial-gradient(1px 1px at 48% 22%,#fff7 50%,transparent),
+radial-gradient(1px 1px at 61% 5%,#fff8 50%,transparent),radial-gradient(1.5px 1.5px at 74% 18%,#fff9 50%,transparent),
+radial-gradient(1px 1px at 86% 9%,#fff6 50%,transparent),radial-gradient(1px 1px at 93% 32%,#fff7 50%,transparent),
+radial-gradient(1px 1px at 15% 45%,#fff5 50%,transparent),radial-gradient(1px 1px at 55% 40%,#fff5 50%,transparent),
+radial-gradient(1px 1px at 80% 48%,#fff5 50%,transparent),radial-gradient(1.5px 1.5px at 4% 28%,#fff8 50%,transparent)}
+#feuerwerk{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.skyline{position:fixed;left:0;right:0;bottom:0;width:100%;height:22vh;min-height:120px;z-index:0;pointer-events:none}
+.uhr .feld{background:rgba(10,12,32,.45)}
+.gross{position:fixed;inset:0;z-index:2;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.gross span{font-family:var(--display);font-size:min(52vw,60vh);line-height:1;color:#fff;
+text-shadow:0 0 40px rgba(226,180,94,.9),0 0 120px rgba(226,180,94,.5);opacity:0}
+.gross span.puls{animation:puls 1s ease-out}
+@keyframes puls{0%{transform:scale(1.5);opacity:0}15%{opacity:1}100%{transform:scale(.85);opacity:0}}
+body.final main .uhr,body.final main .lead,body.final main .ziel{opacity:.25;transition:opacity .6s}
+.jubel{font-family:var(--display);font-size:clamp(44px,9vw,96px);margin:0;color:#fff;text-shadow:0 0 30px rgba(226,180,94,.8)}
+.jubel[hidden]{display:none}
+body.jubelt main h1,body.jubelt main .lead,body.jubelt main .uhr{display:none}
+body.jubelt main .ziel{opacity:1}
+.testhinweis{position:fixed;top:10px;left:50%;transform:translateX(-50%);z-index:3;background:#fff1c2;color:#6b4d00;font-size:13px;padding:6px 12px;border-radius:999px}
+@media (prefers-reduced-motion:reduce){.gross span.puls{animation:none;opacity:1}}
+</style>
 <!--OIK_SERVERZEIT-->
 </head>
-<body>
-<canvas class="funken" aria-hidden="true"></canvas>
+<body class="nacht">
+<div class="sterne" aria-hidden="true"></div>
+<canvas id="feuerwerk" aria-hidden="true"></canvas>
+<svg class="skyline" viewBox="0 0 1440 220" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#0a0c1f" d="M0 220V150h40v-30h30v20h25V95h35v45h20v-60h18v-18h14v18h18v80h30v-50h45v40h25v-90h12v-25h10v25h12v90h30v-35h40v55h22V105h50v65h28v-45h20V80h40v95h26v-60h34v40h30V70h16V40h8v30h16v100h30v-45h40v60h24V95h44v80h30v-55h26v-30h30v85h20v-40h50v50h30V85h12V60h12v25h12v95h34v-50h40v40h30v-75h44v85h22v-35h36v45h30v-60h40v70h28v-30h30v50z"/>
+</svg>
+<div class="gross" aria-hidden="true"><span id="gross"></span></div>
 <main>
   <img class="logo" src="/assets/oikania-logo-2026.png" alt="OIKANIA">
   <p class="kicker">Das neue OIKANIA</p>
@@ -24,23 +55,40 @@
     <div class="feld"><span class="zahl" id="m">--</span><span class="einheit">Minuten</span></div>
     <div class="feld"><span class="zahl" id="k">--</span><span class="einheit">Sekunden</span></div>
   </div>
-  <p class="ziel" id="ziel">Start: 31. Dezember 2026 um 23:59 Uhr</p>
+  <p class="jubel" id="jubel" hidden>Frohes neues Jahr 2027!</p>
+  <p class="ziel" id="ziel">Start: 1. Januar 2027 um 00:00 Uhr</p>
 </main>
 <footer><a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></footer>
-<script src="/assets/vorschalt.js?v=1"></script>
+<script src="/assets/feuerwerk.js?v=1"></script>
 <script>
 (function(){
-  // Zielzeit: 31.12.2026, 23:59:00 deutscher Zeit (MEZ = UTC+1)
-  var ZIEL = (typeof window.OIK_ZIEL_MS === 'number') ? window.OIK_ZIEL_MS : Date.UTC(2026, 11, 31, 22, 59, 0);
+  // Zielzeit: 1.1.2027, 0:00 Uhr deutscher Zeit (MEZ = UTC+1)
+  var ZIEL = (typeof window.OIK_ZIEL_MS === 'number') ? window.OIK_ZIEL_MS : Date.UTC(2026, 11, 31, 23, 0, 0);
   // Startzeit in deutscher Zeit anzeigen
   try {
     var d = new Date(ZIEL);
     document.getElementById('ziel').textContent = 'Start: ' +
       d.toLocaleDateString('de-DE', {day:'numeric', month:'long', year:'numeric', timeZone:'Europe/Berlin'}) + ' um ' +
       d.toLocaleTimeString('de-DE', {hour:'2-digit', minute:'2-digit', timeZone:'Europe/Berlin'}) + ' Uhr';
+    // Zum Jahreswechsel „Frohes neues Jahr“, sonst ein Willkommen
+    var berlin = d.toLocaleString('de-DE', {day:'numeric', month:'numeric', hour:'numeric', minute:'numeric', timeZone:'Europe/Berlin'});
+    if (!/^1\.1\.,? 0?0:00$/.test(berlin)) document.getElementById('jubel').textContent = 'Willkommen bei OIKANIA!';
+    else document.getElementById('jubel').textContent = 'Frohes neues Jahr ' + d.toLocaleDateString('de-DE', {year:'numeric', timeZone:'Europe/Berlin'}) + '!';
   } catch (e) {}
   // Abweichung der Geräteuhr ausgleichen, wenn der Server seine Zeit mitliefert
   var versatz = (typeof window.OIK_SERVER_MS === 'number') ? window.OIK_SERVER_MS - Date.now() : 0;
+  // Testmodus nur auf der Vorschau-Seite: countdown.html?test=15 startet 15 Sekunden vor dem Ziel
+  var test = /[?&]test=(\d{1,3})/.exec(location.search);
+  if (test && typeof window.OIK_SERVER_MS !== 'number') {
+    versatz = ZIEL - Date.now() - Number(test[1]) * 1000 - 999;
+    var th = document.createElement('div'); th.className = 'testhinweis'; th.textContent = 'Testlauf: ' + test[1] + ' Sekunden vor dem Start';
+    document.body.appendChild(th);
+  }
+  var gross = document.getElementById('gross'), zuletzt = -1;
+  function grosseZahl(n) {
+    if (n === zuletzt) return; zuletzt = n;
+    gross.textContent = n; gross.classList.remove('puls'); void gross.offsetWidth; gross.classList.add('puls');
+  }
   var el = {t:document.getElementById('t'), s:document.getElementById('s'), m:document.getElementById('m'), k:document.getElementById('k')};
   var fertig = false;
   function zwei(n){ return n < 10 ? '0' + n : '' + n; }
@@ -50,14 +98,23 @@
     el.s.textContent = zwei(Math.floor(rest % 86400 / 3600));
     el.m.textContent = zwei(Math.floor(rest % 3600 / 60));
     el.k.textContent = zwei(rest % 60);
+    if (rest <= 10 && rest > 0) {
+      document.body.classList.add('final');
+      if (window.Feuerwerk) Feuerwerk.stufe(1);
+      grosseZahl(rest);
+    } else if (rest > 10 && window.Feuerwerk) Feuerwerk.stufe(0);
     if (rest === 0 && !fertig) {
       fertig = true;
+      if (window.Feuerwerk) Feuerwerk.stufe(2);
+      gross.textContent = '';
+      document.getElementById('jubel').hidden = false;
+      document.body.classList.add('jubelt');
       document.getElementById('uhr').classList.add('null');
-      document.getElementById('ziel').textContent = 'Willkommen! Die Seite öffnet sich …';
+      document.getElementById('ziel').textContent = 'Willkommen beim neuen OIKANIA! Die Seite öffnet sich …';
       // Merker für den Server, falls dessen Uhr ein paar Sekunden nachgeht
       document.cookie = 'oik_countdown_vorbei=1; path=/; max-age=31536000; SameSite=Lax; Secure';
       // Nur auf der echten Vorschaltung neu laden, nicht in der Vorschau unter /countdown.html
-      if (typeof window.OIK_SERVER_MS === 'number') setTimeout(function(){ location.reload(); }, 1500);
+      if (typeof window.OIK_SERVER_MS === 'number') setTimeout(function(){ location.reload(); }, 9000);
       return;
     }
     setTimeout(tick, 1000 - ((Date.now() + versatz) % 1000) + 5);

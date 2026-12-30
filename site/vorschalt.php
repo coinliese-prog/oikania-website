@@ -10,7 +10,7 @@
  */
 date_default_timezone_set('Europe/Berlin');
 const OIK_VORSCHAU = 'cfbbe23f42936da7';
-const OIK_ZIEL_STANDARD = '2026-12-31 23:59';
+const OIK_ZIEL_STANDARD = '2027-01-01 00:00';
 
 function oik_zustand() {
   $z = @json_decode((string)@file_get_contents(__DIR__ . '/daten/vorschaltung.json'), true);
