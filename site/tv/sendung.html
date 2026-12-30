@@ -237,15 +237,20 @@ footer nav { display: flex; flex-wrap: wrap; gap: 18px; }
 footer a { text-decoration: none; }
 footer a:hover { color: var(--on-stage); }
 </style>
-<link rel="stylesheet" href="../assets/menue.css?v=20261230-2">
+<link rel="stylesheet" href="../assets/menue.css?v=20261230-3">
 </head>
 <body>
 <header class="oik-kopf">
   <div class="ok-wrap">
     <a class="ok-brand" href="../index.html"><img src="../assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
     <nav class="ok-links" aria-label="Hauptnavigation">
-      <a href="../foerder-check.html">Förder-Check</a>
-      <a href="../tv/" aria-current="page">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+      <div class="ok-dd">
+        <a href="../foerder-check.html" class="ok-dd-top" aria-haspopup="true">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ok-dd-panel">
+          <a href="../unternehmer-check.html"><b>Unternehmer-Check</b><span>Wo hat mein Unternehmen Potenzial?</span></a>
+          <a href="../foerder-check.html"><b>Förder-Check</b><span>Welche Förderung ist für mich drin?</span></a>
+        </div>
+      </div>
       <a href="../kids.html">KIDS &amp; CARE</a>
       <a href="../tao.html">TAO</a>
       <a href="../mitglieder.html">Mitgliederbereich</a>
@@ -257,8 +262,9 @@ footer a:hover { color: var(--on-stage); }
       <summary>Menü</summary>
       <nav class="ok-panel" aria-label="Mobile Navigation">
         <a href="../index.html">Startseite</a>
-        <a href="../foerder-check.html">Förder-Check</a>
-        <a href="../tv/" aria-current="page">OIKANIA TV <span class="ok-soon">Coming soon</span></a>
+        <span class="ok-label">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span></span>
+        <a class="ok-sub-link" href="../unternehmer-check.html">Unternehmer-Check</a>
+        <a class="ok-sub-link" href="../foerder-check.html">Förder-Check</a>
         <a href="../kids.html">KIDS &amp; CARE</a>
         <a href="../tao.html">TAO</a>
         <a href="../mitglieder.html">Mitgliederbereich</a>
