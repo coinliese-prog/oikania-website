@@ -46,3 +46,17 @@ html body .oik-kopf .ok-panel .ok-studio { justify-content: center; margin-top: 
 html body .oik-kopf .ok-panel .ok-studio .ok-neu { top: -7px; right: 10px; }
 @keyframes okStudioGlanz { 0% { background-position: 0 0, 0% 50%; } 100% { background-position: 0 0, 300% 50%; } }
 @media (prefers-reduced-motion: reduce) { html body .oik-kopf .ok-studio { animation: none; } }
+/* Einheitlicher Footer (30.12.2026) */
+html body footer.ok-fuss { line-height: 1.5 !important; background: #1a1f41 !important; color: #c9cce0 !important; padding: 36px 0 28px !important; margin: 0 !important; border: 0 !important; text-align: left !important; font-family: Figtree, system-ui, -apple-system, "Segoe UI", sans-serif !important; font-size: 15px !important; }
+html body .ok-fuss .ok-fuss-wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; display: flex; flex-wrap: wrap; gap: 28px 56px; justify-content: space-between; align-items: flex-start; }
+html body .ok-fuss .ok-fuss-marke { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; }
+html body .ok-fuss .ok-fuss-marke img { width: 36px !important; height: 36px !important; grid-row: span 2; margin: 0 !important; }
+html body .ok-fuss .ok-fuss-marke b { color: #fff; letter-spacing: .16em; font-size: 16px; }
+html body .ok-fuss .ok-fuss-marke span { color: #a7abc6; font-size: 13px; }
+html body .ok-fuss .ok-fuss-marke small { grid-column: 1 / -1; margin-top: 14px; color: #8b8fab; font-size: 12px; }
+html body .ok-fuss .ok-fuss-spalten { display: flex; flex-wrap: wrap; gap: 24px 48px; }
+html body .ok-fuss .ok-fuss-spalten div { display: flex; flex-direction: column; gap: 6px; min-width: 130px; }
+html body .ok-fuss .ok-fuss-spalten strong { color: #e9c27a; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+html body .ok-fuss a { color: #dfe2f1 !important; text-decoration: none !important; }
+html body .ok-fuss a:hover { color: #fff !important; text-decoration: underline !important; }
+@media (max-width: 640px) { html body .ok-fuss .ok-fuss-spalten { gap: 20px 32px; } html body .ok-fuss .ok-fuss-spalten div { min-width: 120px; } }
