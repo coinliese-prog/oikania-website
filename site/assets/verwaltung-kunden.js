@@ -306,6 +306,19 @@
     await kontakteLaden(); zeigen();
   }
 
+  async function importLoeschen(q) {
+    var alleQ = q === '__alle__', liste = (kontakte || []).filter(function (c) { return alleQ || (c.quelle || '') === q; });
+    if (!liste.length) return;
+    if (!confirm(alleQ ? 'Wirklich ALLE ' + liste.length + ' importierten Kontakte löschen? Mitgliederkonten bleiben erhalten.' : 'Den Import „' + (q || 'ohne Angabe') + '“ mit ' + liste.length + ' Kontakten löschen?')) return;
+    var m = document.getElementById('kuMeldung'), ids = liste.map(function (c) { return c.id; });
+    for (var i = 0; i < ids.length; i += 200) {
+      var r = await sb.from('kunden_kontakte').delete().in('id', ids.slice(i, i + 200));
+      if (r.error) { m.textContent = 'Löschen ging nicht: ' + r.error.message; await kontakteLaden(); zeigen(); return; }
+    }
+    letzteDubletten = [];
+    await kontakteLaden(); zeigen();
+    document.getElementById('kuMeldung').textContent = liste.length + ' Kontakte gelöscht. Du kannst jetzt eine neue Liste importieren.';
+  }
   async function freischalten(id, frei) {
     var r = await sb.rpc('admin_kunde_freischalten', { p_id: id, p_frei: frei });
     if (r.error) { document.getElementById('kuMeldung').textContent = 'Freischalten ging nicht: ' + r.error.message; return; }
@@ -354,6 +367,13 @@
       h += '<p style="margin-top:14px"><b>' + kontakte.length + ' importierte Kontakte</b>' + (wartend ? ' ' + marke('⏳ ' + wartend + ' warten auf Freischaltung') : (kontakte.length ? ' ' + marke('✓ alle freigeschaltet', 'gut') : '')) +
         (kontakte.length ? ' · <a href="#" data-ku="liste">' + (offen ? 'ausblenden' : 'anzeigen') + '</a>' : '') +
         (offen && kontakte.length ? ' · <label style="font-weight:400"><input type="checkbox" data-ku="nuroffen"' + (nurOffene ? ' checked' : '') + '> nur nicht freigeschaltete</label>' : '') + '</p>';
+      if (kontakte.length) {
+        var gruppen = {}; kontakte.forEach(function (c) { var q = c.quelle || ''; gruppen[q] = (gruppen[q] || 0) + 1; });
+        h += '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:6px 0 10px"><span>Import löschen:</span><select id="kuImporte" style="padding:8px 10px;border:1px solid var(--line);border-radius:10px;font:inherit;max-width:100%">' +
+          Object.keys(gruppen).map(function (q) { return '<option value="' + esc(q) + '">' + esc(q || 'ohne Angabe') + ' (' + gruppen[q] + ')</option>'; }).join('') +
+          '<option value="__alle__">Alle importierten Kontakte (' + kontakte.length + ')</option></select>' +
+          '<button class="btn small" type="button" data-ku="importweg">Löschen</button></div>';
+      }
       if (letzteDubletten.length) h += '<details style="margin:6px 0 10px"><summary>' + letzteDubletten.length + ' Dubletten beim letzten Import nicht übernommen</summary><small>' +
         letzteDubletten.map(function (d) { return esc((d.name || '') + (d.email ? ' <' + d.email + '>' : '')) + ' (' + esc(d.grund) + ')'; }).join('<br>') + '</small></details>';
       var sicht = kontakte.filter(function (c) { return !nurOffene || !c.freigeschaltet; });
@@ -392,6 +412,7 @@
       else if (a === 'los') importieren();
       else if (a === 'abbrechen') { vorschau = null; zeigen(); }
       else if (a === 'liste') { offen = !offen; zeigen(); }
+      else if (a === 'importweg') importLoeschen(document.getElementById('kuImporte').value);
     });
     zeigen();
     await kontakteLaden(); zeigen();
