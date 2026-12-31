@@ -55,6 +55,16 @@ function ortsauswahl(){
  const orte=[...new Set(members.filter(m=>(m.looking_for||"").trim()&&(m.offering||"").trim()).map(ortVon).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"de"));
  sel.innerHTML='<option value="">Alle Orte</option>'+orte.map(o=>`<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join("");
 }
+// Anzahl sichtbarer Profile (Heiko 31.12.2026): Standard 10, unten wählbar 20/50/100
+function anzahlProSeite(){const n=parseInt(localStorage.getItem("oik_mitglieder_anzahl")||"10",10);return [10,20,50,100].includes(n)?n:10}
+function anzahlLeiste(gesamt){
+ let el=document.getElementById("mgAnzahl");
+ if(!el){el=document.createElement("div");el.id="mgAnzahl";el.className="mg-anzahl";document.getElementById("memberGrid").insertAdjacentElement("afterend",el);
+  el.addEventListener("change",e=>{if(e.target.id==="mgAnzahlWahl"){try{localStorage.setItem("oik_mitglieder_anzahl",e.target.value)}catch(_){}renderMembers()}})}
+ const n=anzahlProSeite();
+ el.hidden=gesamt<=10;
+ el.innerHTML=`<span>${Math.min(n,gesamt)} von ${gesamt} Profilen</span><label>Anzeigen: <select id="mgAnzahlWahl" aria-label="Anzahl der angezeigten Profile">${[10,20,50,100].map(x=>`<option value="${x}"${x===n?" selected":""}>${x}</option>`).join("")}</select></label>`;
+}
 function renderMembers(){
  const q=(document.getElementById("search").value||"").toLowerCase().trim();
  const list=members.filter(m=>{
@@ -73,6 +83,8 @@ function renderMembers(){
  const sort=kriterium("fSort")||"az";
  list.sort((a,b)=>sort==="neu"?((b.offers||[]).length-(a.offers||[]).length)||(a.full_name||"").localeCompare(b.full_name||"","de"):(sort==="za"?-1:1)*(a.full_name||"").localeCompare(b.full_name||"","de"));
  document.getElementById("count").textContent=`${list.length} ${list.length===1?"Profil":"Profile"} sichtbar`;
+ const gesamt=list.length; list.splice(anzahlProSeite());
+ anzahlLeiste(gesamt);
  document.getElementById("memberGrid").innerHTML=list.length?list.map((m,idx)=>{
    const ava=m.avatar_url?`<img src="${escapeHtml(m.avatar_url)}" alt="">`:escapeHtml(initials(m.full_name));
    // Eigenes Titelbild, sonst Bild der Visitenkarte, sonst das OIKANIA-Standardbild
