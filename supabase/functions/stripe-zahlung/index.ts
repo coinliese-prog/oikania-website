@@ -1,7 +1,8 @@
 // Stripe-Webhook „stripe-zahlung“ (29.12.2026)
 // - Premium-Abo (Zahlungslink im Abo-Modus): schaltet Premium frei, verlängert bei jeder Jahreszahlung,
 //   merkt sich Kündigungen und setzt nach Abo-Ende auf Community zurück.
-// - Einmalzahlung (alte Partner-Visitenkarte): verlängert visitenkarten.bezahlt_bis um ein Jahr.
+// - NUR das Premium-Produkt zählt (PREMIUM_PRODUKTE, Heiko 31.12.2026: prod_VttBwdYNIz8SSF).
+//   Alle anderen Käufe im selben Stripe-Konto (z. B. Shop auf oikania.com, Einmalzahlungen) werden nur protokolliert.
 // Zuordnung: Der Zahlungslink bekommt die Konto-ID als client_reference_id (assets/premium.js),
 // sonst über die E-Mail-Adresse. Alles wird in stripe_ereignisse protokolliert (Admin sieht es in Supabase).
 // Secrets: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET. Verify JWT: AUS.
@@ -14,11 +15,17 @@ const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SE
   auth: { persistSession: false },
 });
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+// Weitere Produkte: Secret PREMIUM_PRODUKTE mit Komma getrennt setzen (ersetzt die Vorgabe)
+const PREMIUM_PRODUKTE = (Deno.env.get("PREMIUM_PRODUKTE") || "prod_VttBwdYNIz8SSF").split(",").map((p) => p.trim()).filter(Boolean);
+const istPremiumAbo = (sub: any): boolean =>
+  (sub?.items?.data ?? []).some((i: any) => {
+    const p = i?.price?.product ?? i?.plan?.product;
+    return PREMIUM_PRODUKTE.includes(typeof p === "string" ? p : p?.id);
+  });
 const KULANZ_TAGE = 3; // Premium läuft so viele Tage über das bezahlte Ende hinaus (Zahlung kann sich verzögern)
 
 const tag = (unix: number | null | undefined, plus = 0) =>
   unix ? new Date((unix + plus * 86400) * 1000).toISOString().slice(0, 10) : null;
-const heute = () => new Date().toISOString().slice(0, 10);
 // Je nach API-Version des Webhooks liegen Felder an anderer Stelle – daher robust auslesen
 const periodeEnde = (sub: any): number | null => sub?.current_period_end ?? sub?.items?.data?.[0]?.current_period_end ?? null;
 const aboVonRechnung = (inv: any): string | null => {
@@ -74,27 +81,24 @@ async function checkoutFertig(ev: Stripe.Event) {
     await protokoll(ev, null, email, { ergebnis: "noch nicht bezahlt (z. B. SEPA), warte auf async_payment_succeeded" });
     return;
   }
+  // Nur ein Abo mit dem Premium-Produkt schaltet frei
+  if (s.mode !== "subscription" || !s.subscription) {
+    await protokoll(ev, null, email, { ergebnis: "kein Premium-Abo (Einmalzahlung), ignoriert", session: s.id });
+    return;
+  }
+  const sub = await stripe.subscriptions.retrieve(typeof s.subscription === "string" ? s.subscription : s.subscription.id);
+  if (!istPremiumAbo(sub)) {
+    await protokoll(ev, null, email, { ergebnis: "anderes Produkt, nicht Premium – ignoriert", abo: sub.id });
+    return;
+  }
   const userId = UUID.test(s.client_reference_id ?? "") ? s.client_reference_id! : await kontoPerEmail(email);
   if (!userId) {
-    await protokoll(ev, null, email, { ergebnis: "NICHT ZUGEORDNET – bitte in der Verwaltung von Hand freischalten", session: s.id });
+    await protokoll(ev, null, email, { ergebnis: "NICHT ZUGEORDNET – bitte in der Verwaltung von Hand freischalten", session: s.id, abo: sub.id });
     return;
   }
-  if (s.mode === "subscription" && s.subscription) {
-    const sub = await stripe.subscriptions.retrieve(typeof s.subscription === "string" ? s.subscription : s.subscription.id);
-    await aboSpeichern(userId, sub);
-    const r = await premiumSetzen(userId, tag(periodeEnde(sub), KULANZ_TAGE));
-    await protokoll(ev, userId, email, { ergebnis: r, abo: sub.id });
-    return;
-  }
-  // Einmalzahlung: Partner-Visitenkarte ein Jahr verlängern
-  const { data: karte } = await db.from("visitenkarten").select("bezahlt_bis").eq("id", userId).maybeSingle();
-  if (!karte) { await protokoll(ev, userId, email, { ergebnis: "Einmalzahlung ohne Visitenkarte – bitte prüfen" }); return; }
-  const ab = karte.bezahlt_bis && karte.bezahlt_bis !== "2099-12-31" && karte.bezahlt_bis > heute() ? karte.bezahlt_bis : heute();
-  const d = new Date(ab + "T00:00:00Z"); d.setUTCFullYear(d.getUTCFullYear() + 1);
-  const bis = d.toISOString().slice(0, 10);
-  const { error } = await db.from("visitenkarten").update({ bezahlt_bis: bis, kostenlos: false }).eq("id", userId);
-  if (error) throw error;
-  await protokoll(ev, userId, email, { ergebnis: `Visitenkarte bis ${bis}` });
+  await aboSpeichern(userId, sub);
+  const r = await premiumSetzen(userId, tag(periodeEnde(sub), KULANZ_TAGE));
+  await protokoll(ev, userId, email, { ergebnis: r, abo: sub.id });
 }
 
 async function rechnungBezahlt(ev: Stripe.Event) {
@@ -105,6 +109,7 @@ async function rechnungBezahlt(ev: Stripe.Event) {
   // Die erste Rechnung kommt oft vor checkout.session.completed – dann übernimmt das der Checkout
   if (!userId) { await protokoll(ev, null, inv.customer_email, { ergebnis: "Abo noch unbekannt (Checkout folgt)", abo: subId }); return; }
   const sub = await stripe.subscriptions.retrieve(subId);
+  if (!istPremiumAbo(sub)) { await protokoll(ev, null, inv.customer_email, { ergebnis: "anderes Produkt, nicht Premium – ignoriert", abo: subId }); return; }
   await aboSpeichern(userId, sub);
   const r = await premiumSetzen(userId, tag(periodeEnde(sub), KULANZ_TAGE));
   await protokoll(ev, userId, inv.customer_email, { ergebnis: `Verlängert: ${r}`, abo: subId, grund: inv.billing_reason });
