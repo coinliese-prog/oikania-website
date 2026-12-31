@@ -1,5 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verwaltung – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
+<title>Verwaltung – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}.adm-seiten{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin:18px 0 6px;font-size:14px;color:var(--muted)}.adm-seiten[hidden]{display:none}.adm-seiten button[disabled]{opacity:.4;cursor:default}.adm-seiten label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600}.adm-seiten select{width:auto;padding:6px 28px 6px 10px;border-radius:999px}
+</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
 /* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
    Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
 :root {
@@ -177,7 +178,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div id="admInhalt"><div class="adm-hinweis">Zugang wird geprüft …</div></div>
 </div></main>
 <div id="toast" class="toast"></div>
-<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/verwaltung-umfrage.js?v=20261229-1"></script><script src="assets/verwaltung-kunden.js?v=20261230-7"></script>
+<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/verwaltung-umfrage.js?v=20261229-1"></script><script src="assets/verwaltung-kunden.js?v=20261231-1"></script>
 <script>
 /* OIKANIA Verwaltung. Die Rechte prüft Supabase in jeder Funktion selbst (siehe 20261117_admin.sql). */
 (function(){
@@ -241,14 +242,37 @@ function zahlen(){
   if(window.kundenFreigeschaltet){var kf=window.kundenFreigeschaltet().length;if(kf)z.push([kf,'importierte Kontakte (freigeschaltet)'])}
   document.getElementById('admZahlen').innerHTML=z.map(function(x){return '<div class="adm-zahl"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
 }
+// Seitenweise Anzeige (Heiko 31.12.2026): 10 je Seite, Weiter/Zurück, wählbar 20/50/100
+var admSeite=0, admSeitenKey='';
+function admProSeite(){var n=parseInt(localStorage.getItem('oik_verw_anzahl')||'10',10);return [10,20,50,100].indexOf(n)>=0?n:10}
+function seiteZeigen(box,zeilen){
+  var n=admProSeite(), seiten=Math.max(1,Math.ceil(zeilen.length/n));
+  if(admSeite>=seiten)admSeite=seiten-1; if(admSeite<0)admSeite=0;
+  box.innerHTML=zeilen.slice(admSeite*n,admSeite*n+n).join('');
+  seitenLeiste(zeilen.length);
+}
+function seitenLeiste(gesamt){
+  var el=document.getElementById('admSeiten');
+  if(!el){el=document.createElement('div');el.id='admSeiten';el.className='adm-seiten';document.getElementById('admListe').insertAdjacentElement('afterend',el);
+    el.addEventListener('click',function(e){var b=e.target.closest('[data-seite]');if(!b)return;admSeite+=parseInt(b.dataset.seite,10);zeigen();document.getElementById('admListe').scrollIntoView({behavior:'smooth',block:'start'})});
+    el.addEventListener('change',function(e){if(e.target.id==='admAnzahl'){try{localStorage.setItem('oik_verw_anzahl',e.target.value)}catch(_){}admSeite=0;zeigen()}})}
+  var n=admProSeite(), seiten=Math.max(1,Math.ceil(gesamt/n));
+  el.hidden=gesamt<=10;
+  var von=gesamt?admSeite*n+1:0, bis=Math.min(gesamt,admSeite*n+n);
+  el.innerHTML='<button class="btn small" type="button" data-seite="-1"'+(admSeite<=0?' disabled':'')+'>‹ Zurück</button>'+
+    '<span>'+von+'–'+bis+' von '+gesamt+' · Seite '+(admSeite+1)+' von '+seiten+'</span>'+
+    '<button class="btn small" type="button" data-seite="1"'+(admSeite>=seiten-1?' disabled':'')+'>Weiter ›</button>'+
+    '<label>Anzeigen: <select id="admAnzahl">'+[10,20,50,100].map(function(x){return '<option value="'+x+'"'+(x===n?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>';
+}
 function zeigen(){
   var q=(document.getElementById('admSuche').value||'').toLowerCase().trim(), f=document.getElementById('admFilter').value;
   // Freigeschaltete importierte Kontakte (assets/verwaltung-kunden.js, Tabelle kunden_kontakte): ohne Login, nur Anzeige
   var kliste=(f==='alle'||f==='kontakte')&&window.kundenFreigeschaltet?window.kundenFreigeschaltet().filter(function(c){
     var t=[c.vorname,c.nachname,c.firma,c.email,c.ort].join(' ').toLowerCase(); return !q||t.indexOf(q)>=0}):[];
-  var kHtml=kliste.map(function(c){
+  var kArr=kliste.map(function(c){
     return '<div class="adm-zeile"><div><div class="adm-name">'+esc([c.vorname,c.nachname].filter(Boolean).join(' ')||c.firma||c.email||'(ohne Namen)')+'</div><div class="adm-mail">'+esc([c.email,c.telefon,c.firma,[c.plz,c.ort].filter(Boolean).join(' ')].filter(Boolean).join(' · '))+'</div><div class="adm-marken"><span class="adm-marke" style="background:#e8eefc;border-color:rgba(60,90,170,.3);color:#2a4380">Importierter Kontakt</span><span class="adm-marke gut">✓ Freigeschaltet</span><span class="adm-marke">kein Login</span></div></div>'+
-      '<div class="adm-info">Importiert: '+datum(c.erstellt_am)+(c.quelle?'<br><small>'+esc(c.quelle)+'</small>':'')+'</div><div class="adm-knoepfe"><a class="btn small" href="#admKunden">In der Kundenliste</a></div></div>'}).join('');
+      '<div class="adm-info">Importiert: '+datum(c.erstellt_am)+(c.quelle?'<br><small>'+esc(c.quelle)+'</small>':'')+'</div><div class="adm-knoepfe"><a class="btn small" href="#admKunden">In der Kundenliste</a></div></div>'});
+  var kHtml=kArr.join('');
   var liste=f==='kontakte'?[]:alle.filter(function(p){
     var t=[p.full_name,p.company,p.email,p.location].join(' ').toLowerCase(); if(q&&t.indexOf(q)<0)return false;
     if(f==='sichtbar')return sichtbar(p); if(f==='unvollstaendig')return !voll(p); if(f==='gesperrt')return p.admin_gesperrt; if(f==='admins')return !!p.rolle;
@@ -256,8 +280,9 @@ function zeigen(){
     if(f==='kids')return !!(kids&&kids[p.id]); if(f==='tao')return !!(tao&&tao[p.id]); if(f==='privat')return !p.is_public&&!p.admin_gesperrt;
     if(f==='visitenkarte')return !!p.hat_visitenkarte; if(f==='ohnekarte')return !p.hat_visitenkarte; if(f==='angebote')return p.angebote>0; if(f==='veranstaltungen')return p.veranstaltungen>0; return true});
   var box=document.getElementById('admListe');
-  if(!liste.length){box.innerHTML=kHtml||'<div class="adm-hinweis">'+(f==='kontakte'?'Keine freigeschalteten importierten Kontakte.':'Keine passenden Konten.')+'</div>';return}
-  box.innerHTML=liste.map(function(p){
+  var seitenKey=q+'|'+f; if(seitenKey!==admSeitenKey){admSeitenKey=seitenKey;admSeite=0}
+  if(!liste.length){if(kArr.length){seiteZeigen(box,kArr)}else{box.innerHTML='<div class="adm-hinweis">'+(f==='kontakte'?'Keine freigeschalteten importierten Kontakte.':'Keine passenden Konten.')+'</div>';seitenLeiste(0)}return}
+  var zeilen=liste.map(function(p){
     var m=[];
     if(p.rolle)m.push('<span class="adm-marke admin">'+(p.rolle==='superadmin'?'Super-Admin':'Admin')+'</span>');
     if(stufen)m.push(istPremium(p)?'<span class="adm-marke gut">★ Premium'+(stufen[p.id]&&stufen[p.id].premium_bis?' bis '+datum(stufen[p.id].premium_bis):'')+'</span>':'<span class="adm-marke">Community</span>'+(stufen[p.id]&&stufen[p.id].wunsch==='premium'?' <span class="adm-marke" style="background:#fff1c2;color:#6b4d00">wünscht Premium</span>':''));
@@ -279,7 +304,8 @@ function zeigen(){
     if(!selbst&&p.rolle==='admin'&&rolle==='superadmin')k.push('<button class="btn small" data-aktion="adminweg" data-id="'+esc(p.id)+'">Admin-Rechte entziehen</button>');
     if(!selbst&&!p.rolle)k.push('<button class="btn small adm-rot" data-aktion="loeschen" data-id="'+esc(p.id)+'">Löschen</button>');
     return '<div class="adm-zeile'+(p.admin_gesperrt?' gesperrt':'')+'"><div><div class="adm-name">'+esc(p.full_name||'(noch kein Name)')+(selbst?' <small style="font-weight:500;color:var(--muted)">(du)</small>':'')+'</div><div class="adm-mail">'+esc([p.email,p.company,p.location].filter(Boolean).join(' · '))+'</div><div class="adm-marken">'+m.join('')+'</div></div>'+
-      '<div class="adm-info">Registriert: '+datum(p.registriert)+'<br>Zuletzt eingeloggt: '+datum(p.zuletzt_eingeloggt)+'</div><div class="adm-knoepfe">'+k.join('')+'</div></div>'}).join('')+kHtml;
+      '<div class="adm-info">Registriert: '+datum(p.registriert)+'<br>Zuletzt eingeloggt: '+datum(p.zuletzt_eingeloggt)+'</div><div class="adm-knoepfe">'+k.join('')+'</div></div>'}).concat(kArr);
+  seiteZeigen(box,zeilen);
   box.querySelectorAll('[data-aktion]').forEach(function(b){b.onclick=function(){aktion(b.dataset.aktion,b.dataset.id,b)}});
 }
 async function aktion(was,id,knopf){

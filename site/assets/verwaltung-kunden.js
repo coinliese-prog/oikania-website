@@ -7,6 +7,9 @@
 (function () {
   'use strict';
   var kontakte = null, vorschau = null, offen = false, nurOffene = false, letzteDubletten = [];
+  // Seitenweise Kontaktliste (Heiko 31.12.2026): 10 je Seite, wählbar 20/50/100 (gleiche Einstellung wie die Kontenliste)
+  var kuSeite = 0;
+  function kuProSeite() { var n = parseInt(localStorage.getItem('oik_verw_anzahl') || '10', 10); return [10, 20, 50, 100].indexOf(n) >= 0 ? n : 10; }
 
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (z) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[z]; }); }
   function box() { return document.getElementById('admKunden'); }
@@ -434,14 +437,18 @@
       }
       if (letzteDubletten.length) h += '<details style="margin:6px 0 10px"><summary>' + letzteDubletten.length + ' Dubletten beim letzten Import nicht übernommen</summary><small>' +
         letzteDubletten.map(function (d) { return esc((d.name || '') + (d.email ? ' <' + d.email + '>' : '')) + ' (' + esc(d.grund) + ')'; }).join('<br>') + '</small></details>';
-      var sicht = kontakte.filter(function (c) { return !nurOffene || !c.freigeschaltet; });
+      var sichtAlle = kontakte.filter(function (c) { return !nurOffene || !c.freigeschaltet; });
+      var kuN = kuProSeite(), kuSeiten = Math.max(1, Math.ceil(sichtAlle.length / kuN));
+      if (kuSeite >= kuSeiten) kuSeite = kuSeiten - 1; if (kuSeite < 0) kuSeite = 0;
+      var sicht = sichtAlle.slice(kuSeite * kuN, kuSeite * kuN + kuN);
+      var kuLeiste = sichtAlle.length > 10 ? '<div class="adm-seiten"><button class="btn small" type="button" data-ku="seite-zurueck"' + (kuSeite <= 0 ? ' disabled' : '') + '>‹ Zurück</button><span>' + (kuSeite * kuN + 1) + '–' + Math.min(sichtAlle.length, kuSeite * kuN + kuN) + ' von ' + sichtAlle.length + ' · Seite ' + (kuSeite + 1) + ' von ' + kuSeiten + '</span><button class="btn small" type="button" data-ku="seite-weiter"' + (kuSeite >= kuSeiten - 1 ? ' disabled' : '') + '>Weiter ›</button><label>Anzeigen: <select data-ku-anzahl>' + [10, 20, 50, 100].map(function (x) { return '<option value="' + x + '"' + (x === kuN ? ' selected' : '') + '>' + x + '</option>'; }).join('') + '</select></label></div>' : '';
       if (offen && kontakte.length) h += '<div style="overflow:auto;max-height:480px"><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th align="left">Status</th><th align="left">Name</th><th align="left">Firma</th><th align="left">E-Mail</th><th align="left">Telefon</th><th align="left">Ort</th><th align="left">Quelle</th><th></th></tr>' +
         (sicht.length ? sicht.map(function (c) {
           return '<tr style="border-top:1px solid var(--line)' + (c.freigeschaltet ? '' : ';background:#fffaf0') + '"><td>' + (c.konto_id ? marke('✉ Eingeladen ' + datum(c.eingeladen_am), 'gut') : c.freigeschaltet ? marke('✓ Freigeschaltet', 'gut') : marke('⏳ Wartet')) + '</td><td>' + esc([c.vorname, c.nachname].filter(Boolean).join(' ')) + '</td><td>' + esc(c.firma) + '</td><td>' + (c.email ? '<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + '</a>' : '') + '</td><td>' + esc(c.telefon) + '</td><td>' + esc([c.plz, c.ort].filter(Boolean).join(' ')) + '</td><td><small>' + esc(c.quelle) + '</small></td><td style="white-space:nowrap">' +
             (einladbar(c) ? '<button class="btn small primary" type="button" data-ku-einladen="' + esc(c.id) + '">Einladen</button> ' : '') +
             (c.konto_id ? '' : c.freigeschaltet ? '<button class="btn small" type="button" data-ku-frei="0" data-id="' + esc(c.id) + '">Zurücknehmen</button> ' : '<button class="btn small primary" type="button" data-ku-frei="1" data-id="' + esc(c.id) + '">Freischalten</button> ') +
             '<button class="btn small" type="button" data-ku-weg="' + esc(c.id) + '">Löschen</button></td></tr>';
-        }).join('') : '<tr><td colspan="8"><small>Alle Kontakte sind freigeschaltet.</small></td></tr>') + '</table></div>';
+        }).join('') : '<tr><td colspan="8"><small>Alle Kontakte sind freigeschaltet.</small></td></tr>') + '</table></div>' + kuLeiste;
     }
     b.innerHTML = h;
     document.getElementById('kuMeldung').textContent = alt;
@@ -462,7 +469,8 @@
       if (k.hasAttribute('data-ku-einladen')) { einladen([k.getAttribute('data-ku-einladen')]); return; }
       if (k.getAttribute('data-ku') === 'alleeinladen') { einladen((kontakte || []).filter(einladbar).map(function (c) { return c.id; })); return; }
       if (k.hasAttribute('data-ku-frei')) { freischalten(k.getAttribute('data-id'), k.getAttribute('data-ku-frei') === '1'); return; }
-      if (k.getAttribute('data-ku') === 'nuroffen') { nurOffene = k.checked; zeigen(); return; }
+      if (k.getAttribute('data-ku') === 'nuroffen') { nurOffene = k.checked; kuSeite = 0; zeigen(); return; }
+      if (k.getAttribute('data-ku') === 'seite-weiter' || k.getAttribute('data-ku') === 'seite-zurueck') { kuSeite += k.getAttribute('data-ku') === 'seite-weiter' ? 1 : -1; zeigen(); return; }
       if (k.hasAttribute('data-ku-ja')) { vorschau.eintraege[+k.getAttribute('data-ku-ja')].aktion = k.checked ? 'import' : 'skip'; zeigen(); return; }
       var w = k.getAttribute('data-ku');
       if (w === 'allefrei' || w === 'handfrei') { vorschau.freischalten = w === 'allefrei'; zeigen(); return; }
@@ -485,6 +493,7 @@
       else if (a === 'importweg') importLoeschen(document.getElementById('kuImporte').value);
     });
     b.addEventListener('change', function (e) {
+      if (e.target.hasAttribute('data-ku-anzahl')) { try { localStorage.setItem('oik_verw_anzahl', e.target.value); } catch (_) {} kuSeite = 0; zeigen(); return; }
       var sel = e.target.closest('[data-ku-aktion]'); if (!sel || !vorschau) return;
       vorschau.eintraege[+sel.getAttribute('data-ku-aktion')].aktion = sel.value; zeigen();
     });
