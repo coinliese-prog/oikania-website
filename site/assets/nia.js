@@ -94,6 +94,42 @@
     });
   }
 
+  // NIA bleibt über dem Footer: sobald der Footer ins Bild kommt, rutschen Knopf, Hinweis und Widget nach oben.
+  var hoehe = 0;
+  function ziele() {
+    return document.querySelectorAll('.nia-knopf,.nia-box,[data-structuraos-voice-widget]');
+  }
+  function anpassen() {
+    var basis = document.body.classList.contains('nia-hat-entwurf') ? 64 : 18;
+    var f = document.querySelector('footer.ok-fuss') || document.querySelector('footer');
+    var b = basis;
+    if (f) {
+      var r = f.getBoundingClientRect();
+      var sicht = window.innerHeight - r.top;
+      if (sicht > 0) b = Math.max(basis, sicht + 14);
+    }
+    b = Math.min(b, Math.max(basis, window.innerHeight - (hoehe || 70) - 12));
+    ziele().forEach(function (el) {
+      el.style.setProperty('bottom', b + 'px', 'important');
+      el.style.setProperty('transition', 'bottom .2s ease-out');
+    });
+  }
+  var geplant = false;
+  function bald() {
+    if (geplant) return; geplant = true;
+    requestAnimationFrame(function () {
+      geplant = false;
+      var k = document.querySelector('.nia-box,.nia-knopf,[data-structuraos-voice-widget]');
+      hoehe = k ? k.offsetHeight : 0;
+      anpassen();
+    });
+  }
+  window.addEventListener('scroll', bald, { passive: true });
+  window.addEventListener('resize', bald);
+  if (window.MutationObserver) {
+    new MutationObserver(bald).observe(document.documentElement, { childList: true, subtree: true });
+  }
+
   function start() { (SOFORT_LADEN || gespeichert()) ? laden() : knopfZeigen(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
