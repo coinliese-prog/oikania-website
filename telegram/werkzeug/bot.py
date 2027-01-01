@@ -115,6 +115,8 @@ def pruefen(_):
     print(f"Bot: @{ich['username']} ({ich['first_name']})")
     chat = api("getChat", {"chat_id": EINST["kanal"]})
     print(f"Kanal: {chat.get('title')} ({EINST['kanal']})", "Diskussionsgruppe verknüpft" if chat.get("linked_chat_id") else "KEINE Diskussionsgruppe verknüpft")
+    rk = chat.get("available_reactions")
+    print("Erlaubte Reaktionen:", "alle" if rk is None else " ".join(r.get("emoji", r.get("type", "?")) for r in rk) or "keine")
     m = api("getChatMember", {"chat_id": EINST["kanal"], "user_id": ich["id"]})
     print("Rolle im Kanal:", m.get("status"), "| darf posten:", m.get("can_post_messages"))
     if m.get("status") != "administrator" or not m.get("can_post_messages"):
