@@ -1,0 +1,13 @@
+{
+  "typ": "quiz",
+  "format": "Quiz",
+  "frage": "🧠 Freitags-Quiz: Über wie viele Ecken ist laut einer bekannten Theorie jeder Mensch mit jedem anderen auf der Welt verbunden?",
+  "optionen": [
+    "Über 3 Ecken",
+    "Über 6 Ecken",
+    "Über 12 Ecken",
+    "Über 20 Ecken"
+  ],
+  "richtig": 1,
+  "erklaerung": "Das Kleine-Welt-Phänomen: rund 6 Ecken. Dein nächster wichtiger Kontakt ist näher, als du denkst. Genau dafür gibt es OIKANIA."
+}

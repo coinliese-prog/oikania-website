@@ -1,0 +1,76 @@
+# OIKANIA Telegram-Kanal: postet täglich den geplanten Beitrag aus telegram/beitraege/ und sammelt die Zahlen.
+# Geplante Läufe (schedule) startet GitHub nur auf dem Standard-Branch main.
+# Secret: TELEGRAM_BOT_TOKEN (Token vom @BotFather). Schalter: telegram/einstellungen.json → "aktiv".
+name: Telegram-Kanal
+
+on:
+  schedule:
+    - cron: '10 6,7 * * *'    # 8:10 Uhr Berliner Zeit im Sommer bzw. Winter (das Skript prüft die Uhrzeit)
+    - cron: '30 19 * * *'     # abends nur Zahlen sammeln
+  workflow_dispatch:
+    inputs:
+      modus:
+        description: 'pruefen | posten | statistik | test (Beitrag an Test-Chat statt Kanal)'
+        default: pruefen
+      datum:
+        description: 'Datum des Beitrags (JJJJ-MM-TT), leer = heute'
+        required: false
+      ziel:
+        description: 'nur bei test: Chat-ID oder @Benutzername für den Testbeitrag'
+        required: false
+
+concurrency:
+  group: telegram
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  telegram:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      MODUS: ${{ github.event.inputs.modus }}
+      DATUM: ${{ github.event.inputs.datum }}
+      ZIEL: ${{ github.event.inputs.ziel }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -q requests
+
+      - name: Ausführen
+        run: |
+          set -euo pipefail
+          B=telegram/werkzeug/bot.py
+          D=${DATUM:+--datum $DATUM}
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "30 19 * * *" ]; then
+              python $B statistik
+            else
+              python $B posten
+              python $B statistik || echo "::warning::Zahlen konnten nicht gelesen werden"
+            fi
+          else
+            case "$MODUS" in
+              pruefen)   python $B pruefen ;;
+              posten)    python $B posten $D --erzwingen ;;
+              statistik) python $B statistik ;;
+              test)      [ -n "$ZIEL" ] || { echo "::error::Bitte ziel angeben"; exit 1; }
+                         python $B posten $D --erzwingen --nochmal --ziel "$ZIEL" ;;
+              *) echo "::error::Unbekannter Modus $MODUS"; exit 1 ;;
+            esac
+          fi
+
+      - name: Zahlen und Versandprotokoll speichern
+        run: |
+          git config user.name "OIKANIA Telegram-Bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add telegram/daten
+          if git diff --cached --quiet; then echo "Keine Änderungen."; exit 0; fi
+          git commit -q -m "Telegram: Versand/Zahlen $(date -u +%F)"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

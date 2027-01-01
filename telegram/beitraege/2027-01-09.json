@@ -1,0 +1,11 @@
+{
+  "typ": "foto",
+  "format": "Spruch mit Abstimmung",
+  "bild": "2027-01-09.jpg",
+  "bild_vorlage": {
+    "foto": "umfrage-hero.webp",
+    "spruch": "Wer teilt,<br>wird <em>reicher.</em>",
+    "frage": "🔥 Stimmt genau &nbsp;·&nbsp; 🤔 Sehe ich anders"
+  },
+  "text": "<b>Wer teilt, wird reicher.</b>\n\nWissen, Kontakte, Zeit: Was wir teilen, kommt oft vielfach zurück.\n\nStimmst du zu?\n🔥 = stimmt genau\n🤔 = sehe ich anders\n\nErzähl uns in den Kommentaren, wann dir Teilen zuletzt etwas gebracht hat. 💛"
+}

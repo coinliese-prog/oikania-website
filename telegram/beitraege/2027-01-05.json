@@ -1,0 +1,11 @@
+{
+  "typ": "umfrage",
+  "format": "Umfrage",
+  "frage": "🗳 Kurze Frage an dich: Was bremst dich 2027 am meisten?",
+  "optionen": [
+    "Zu wenig Zeit",
+    "Zu wenig passende Kontakte",
+    "Zu wenig Geld für Investitionen",
+    "Ich weiß nicht, wo ich anfangen soll"
+  ]
+}

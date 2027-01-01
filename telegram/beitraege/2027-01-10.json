@@ -1,0 +1,5 @@
+{
+  "typ": "text",
+  "format": "Wochenrückblick",
+  "text": "<b>☀️ Sonntag: Dein Wochenrückblick</b>\n\n<b>Das bremst euch 2027 am meisten:</b>\n{{umfrage:2027-01-05}}\n\nDanke fürs Mitmachen! Genau darauf gehen wir in den nächsten Wochen ein.\n\n<b>📅 Termine der kommenden Woche:</b>\n{{termine:7}}\n\nAlle Zugänge: {{link}}/veranstaltungen.html\n\n👉 Welchen Termin nimmst du mit? Schreib es in die Kommentare."
+}

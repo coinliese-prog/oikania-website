@@ -1,0 +1,12 @@
+{
+  "typ": "foto",
+  "format": "Termin des Tages",
+  "bild": "2027-01-07.jpg",
+  "bild_vorlage": {
+    "foto": "nadja-network.png",
+    "etikett": "Heute, 19 Uhr",
+    "spruch": "Energie<br><em>neu denken.</em>",
+    "frage": "Online dabei sein, Fragen stellen, Menschen kennenlernen."
+  },
+  "text": "<b>Heute Abend, 19 Uhr: OIKANIA Energie neu denken.</b> ⚡\n\nWie können wir Energie günstiger, fairer und gemeinsam nutzen? Darüber sprechen wir heute online, und du kannst deine Fragen direkt stellen.\n\n📅 Alle Termine und der Zugang:\n{{link}}/veranstaltungen.html\n\nDabei? Dann reagiere mit 👍, damit wir wissen, mit wem wir rechnen dürfen."
+}
