@@ -1,5 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mitglieder entdecken – OIKANIA</title><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
+<title>Mitglieder entdecken – OIKANIA</title><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}.mg-anzahl{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:center;margin:22px auto 0;font-size:14px;color:var(--muted)}.mg-anzahl label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--ink)}.mg-anzahl select{width:auto;padding:6px 30px 6px 12px;border-radius:999px;font:inherit}.mg-anzahl[hidden]{display:none}
+</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
 /* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
    Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
 :root {
@@ -118,13 +119,20 @@ html body footer a { color: var(--on-stage) !important; }
 @media (max-width:640px){.kriterien select{min-width:0;width:100%}.kriterien label:not(.check){flex:1 1 100%}.kriterien-reset{margin-left:0}}
 </style>
 <link rel="stylesheet" href="assets/angebote.css?v=20261113-1">
-<link rel="stylesheet" href="assets/menue.css?v=20261230-2">
+<link rel="stylesheet" href="assets/menue.css?v=20261230-3">
 </head><body><header class="oik-kopf">
   <div class="ok-wrap">
     <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
     <nav class="ok-links" aria-label="Hauptnavigation">
-      <a href="foerder-check.html">Förder-Check</a>
+      <div class="ok-dd">
+        <a href="foerder-check.html" class="ok-dd-top" aria-haspopup="true">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ok-dd-panel">
+          <a href="unternehmer-check.html"><b>Unternehmer-Check</b><span>Wo hat mein Unternehmen Potenzial?</span></a>
+          <a href="foerder-check.html"><b>Förder-Check</b><span>Welche Förderung ist für mich drin?</span></a>
+        </div>
+      </div>
       <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="tao.html">TAO 365</a>
       <a href="mitglieder.html" aria-current="page">Mitgliederbereich</a>
       <a href="login.html" data-konto>Login</a>
       <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
@@ -134,8 +142,11 @@ html body footer a { color: var(--on-stage) !important; }
       <summary>Menü</summary>
       <nav class="ok-panel" aria-label="Mobile Navigation">
         <a href="index.html">Startseite</a>
-        <a href="foerder-check.html">Förder-Check</a>
+        <span class="ok-label">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span></span>
+        <a class="ok-sub-link" href="unternehmer-check.html">Unternehmer-Check</a>
+        <a class="ok-sub-link" href="foerder-check.html">Förder-Check</a>
         <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="tao.html">TAO 365</a>
         <a href="mitglieder.html" aria-current="page">Mitgliederbereich</a>
         <a href="login.html" data-konto>Login</a>
         <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
@@ -164,10 +175,12 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="profile-content"><div class="profile-identity"><div class="avatar" id="pAvatar">OI</div><div><h3 id="pName"></h3><div id="pRole"></div><small id="pLocation"></small></div></div>
 <div class="profile-sections"><div class="info"><h4>WAS SUCHE ICH?</h4><p id="pSeek"></p></div><div class="info"><h4>WAS BIETE ICH?</h4><p id="pOffer"></p></div><div class="info full"><h4>ÜBER MICH</h4><p id="pAbout"></p></div>
 <div class="info full"><h4>MEINE ANGEBOTE</h4><div class="contact-list" id="pOffers"></div></div><div class="info full" id="pContactBox"><h4>KONTAKT</h4><div class="contact-list" id="pContacts"></div></div></div></div></div></div>
-<footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer><div id="toast" class="toast"></div>
-<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/angebote.js?v=20261113-1"></script><script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/members.js?v=20261228-1"></script>
+<footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© <span data-oik-jahr>2027</span> MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer><div id="toast" class="toast"></div>
+<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/angebote.js?v=20261113-1"></script><script src="assets/kontakt-netzwerke.js?v=20261120-1"></script><script src="assets/members.js?v=20261231-1"></script>
 <script src="assets/konto.js?v=20261117-1"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
-<script src="assets/werber.js?v=20261229-1"></script>
-<script src="assets/studio-hinweis.js?v=20261230-1"></script>
+<script src="assets/werber.js?v=20261230-ck1"></script>
+<script src="assets/studio-hinweis.js?v=20261230-ck1"></script>
+<script src="/assets/nia.js?v=20270101-2" defer></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body></html>

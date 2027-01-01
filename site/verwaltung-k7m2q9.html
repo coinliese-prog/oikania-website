@@ -1,5 +1,6 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Verwaltung – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
+<title>Verwaltung – OIKANIA</title><meta name="robots" content="noindex,nofollow"><link rel="icon" type="image/png" href="assets/favicon-2026.png"><link rel="apple-touch-icon" href="assets/apple-touch-icon.png"><link rel="stylesheet" href="assets/styles.css"><style>header{background:#1a1f41!important;border-bottom-color:rgba(255,255,255,.08)!important}header .brand,header .brand strong{color:#fff!important}header .brand small{color:#bcc0da!important}header .links a:not(.btn){color:#d4d7ea!important}header .links a:not(.btn):hover,header .links a.active{color:#fff!important}.adm-seiten{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:center;margin:18px 0 6px;font-size:14px;color:var(--muted)}.adm-seiten[hidden]{display:none}.adm-seiten button[disabled]{opacity:.4;cursor:default}.adm-seiten label{display:inline-flex;align-items:center;gap:8px;margin:0;font-weight:600}.adm-seiten select{width:auto;padding:6px 28px 6px 10px;border-radius:999px}
+</style><link rel="stylesheet" href="assets/fonts/fonts.css"><style id="oikania-theme">
 /* OIKANIA-Farbwelt der Startseite für alle Unterseiten.
    Wird NACH assets/styles.css geladen und überschreibt Farben, Schriften und Buttons. */
 :root {
@@ -155,6 +156,14 @@ html body footer a { color: var(--on-stage) !important; }
 .adm-topf input{font:inherit;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;width:180px;background:#fff;color:inherit}
 .adm-topf-jetzt{margin-top:12px;font-size:14px;color:var(--muted)}
 .adm-topf-jetzt b{color:var(--ink,#171b34)}
+.adm-vs-knoepfe{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 4px}
+.adm-vs-knoepfe button{font:inherit;font-weight:600;padding:10px 18px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink,#171b34);cursor:pointer}
+.adm-vs-knoepfe button.an{background:var(--stage,#1a1f41);border-color:var(--stage,#1a1f41);color:#fff}
+.adm-vs-ziel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:10px;font-size:14px;color:var(--muted)}
+.adm-vs-ziel label{display:inline;margin:0;font-size:14px;font-weight:600}
+.adm-vs-ziel input{width:auto!important;max-width:100%;margin:0;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:inherit}
+.adm-vs-status{margin-top:12px;padding:10px 14px;border-radius:12px;background:var(--bg-soft,#ecedf5);font-size:14px}
+.adm-vs-status.warn{background:#fff1c2;color:#6b4d00}
 .adm-rechte{display:flex;gap:10px;flex-wrap:wrap}
 .adm-rechte input{flex:1 1 260px;min-width:0}
 .adm-hinweis{padding:40px 24px;text-align:center;border:1px dashed var(--line);border-radius:18px;background:#fff;color:var(--muted)}
@@ -169,7 +178,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div id="admInhalt"><div class="adm-hinweis">Zugang wird geprüft …</div></div>
 </div></main>
 <div id="toast" class="toast"></div>
-<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/verwaltung-umfrage.js?v=20261229-1"></script>
+<script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/verwaltung-umfrage.js?v=20261229-1"></script><script src="assets/verwaltung-kunden.js?v=20261231-1"></script>
 <script>
 /* OIKANIA Verwaltung. Die Rechte prüft Supabase in jeder Funktion selbst (siehe 20261117_admin.sql). */
 (function(){
@@ -193,16 +202,18 @@ async function start(){
 }
 function geruest(){
   inhalt.innerHTML='<div class="adm-kopf"><div><div class="eyebrow">OIKANIA Verwaltung</div><h1>Partner verwalten</h1><p>Partner ausblenden, wieder einblenden oder endgültig löschen.</p></div><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><a class="btn small" href="'+(rolle==='superadmin'?'handbuch-superadmin-r9t3.html':'handbuch-admin-p4w8.html')+'">\ud83d\udcd6 Handbuch</a><span class="adm-rolle">'+(rolle==='superadmin'?'Super-Admin':'Admin')+'</span></div></div>'+
+  '<section class="adm-karte" id="admVs" style="margin:0 0 24px"><div class="eyebrow">Website</div><h2>Wartung &amp; Countdown</h2><p>Schaltet eine Seite vor die ganze Website, sofort oder zu einer geplanten Zeit. Login, Mein Profil, Verwaltung, Impressum und Datenschutz bleiben immer erreichbar. Als Admin siehst du weiter die echte Seite (7 Tage lang auf diesem Gerät).</p><div class="adm-vs-status" id="admVsStatus">Wird geladen …</div><div class="adm-vs-knoepfe" role="radiogroup" aria-label="Modus"><button type="button" role="radio" data-vs="aus">Aus (Website normal)</button><button type="button" role="radio" data-vs="wartung">\ud83d\udee0 Wartung</button><button type="button" role="radio" data-vs="countdown">\u23f3 Countdown</button></div><div class="adm-vs-ziel" id="admVsZeiten"><label for="admVsAb">Beginn</label><input id="admVsAb" type="datetime-local" step="60"><button type="button" class="btn small" id="admVsSofort">sofort</button><label for="admVsZiel" style="margin-left:8px">Ende</label><input id="admVsZiel" type="datetime-local" step="60"></div><div class="adm-topf-jetzt" id="admVsHilfe"></div><div style="margin-top:12px"><button class="btn primary" type="button" id="admVsSpeichern">Speichern</button></div><div class="adm-topf-jetzt">So sehen die Seiten aus: <a href="countdown.html" target="_blank" rel="noopener">Countdown</a> (<a href="countdown.html?test=15" target="_blank" rel="noopener">Testlauf mit Feuerwerk</a>) · <a href="wartung.html" target="_blank" rel="noopener">Wartung</a></div></section>'+
   '<section class="adm-karte" id="admTopf" style="margin:0 0 24px"><div class="eyebrow">KIDS &amp; CARE</div><h2>Spendenstand „Bisheriges Guthaben“</h2><p>Was hier steht, zeigt die Seite kids.html über dem Spenden-Knopf. Betrag und Anzahl aus PayPal übertragen und speichern.</p><div class="adm-topf"><label>Betrag im Topf (€)<input id="admTopfSumme" inputmode="decimal" placeholder="z. B. 1.250,00"></label><label>Anzahl Spenden<input id="admTopfAnzahl" type="number" min="0" step="1" placeholder="z. B. 42"></label><button class="btn primary" id="admTopfBtn" type="button">Speichern</button></div><div class="adm-topf-jetzt" id="admTopfJetzt">Wird geladen …</div></section>'+
   '<section class="adm-karte" id="admUmfrage" style="margin:0 0 24px" hidden></section>'+
+  '<section class="adm-karte" id="admKunden" style="margin:0 0 24px"></section>'+
   '<div class="adm-zahlen" id="admZahlen"></div>'+
-  '<div class="adm-werkzeuge"><input id="admSuche" type="search" placeholder="Name, Firma, E-Mail oder Ort suchen …"><select id="admFilter"><option value="alle">Alle Konten</option><optgroup label="Mitgliedschaft"><option value="premium">★ Premium</option><option value="community">Community</option><option value="wunsch">Wünscht Premium</option></optgroup><optgroup label="Rollen"><option value="kids">KIDS-Team</option><option value="admins">Admins</option></optgroup><optgroup label="Sichtbarkeit"><option value="sichtbar">Sichtbar auf der Partner-Seite</option><option value="privat">Profil privat</option><option value="gesperrt">Ausgeblendet durch Admin</option></optgroup><optgroup label="Profil"><option value="unvollstaendig">Sucht/Bietet fehlt</option><option value="visitenkarte">Mit Visitenkarte</option><option value="ohnekarte">Ohne Visitenkarte</option><option value="angebote">Mit Angeboten</option><option value="veranstaltungen">Mit Veranstaltungen</option></optgroup></select></div>'+
+  '<div class="adm-werkzeuge"><input id="admSuche" type="search" placeholder="Name, Firma, E-Mail oder Ort suchen …"><select id="admFilter"><option value="alle">Alle Konten</option><option value="kontakte">Importierte Kontakte (freigeschaltet)</option><optgroup label="Mitgliedschaft"><option value="premium">★ Premium</option><option value="community">Community</option><option value="wunsch">Wünscht Premium</option></optgroup><optgroup label="Rollen"><option value="kids">KIDS-Team</option><option value="tao">TAO-Experten</option><option value="admins">Admins</option></optgroup><optgroup label="Sichtbarkeit"><option value="sichtbar">Sichtbar auf der Partner-Seite</option><option value="privat">Profil privat</option><option value="gesperrt">Ausgeblendet durch Admin</option></optgroup><optgroup label="Profil"><option value="unvollstaendig">Sucht/Bietet fehlt</option><option value="visitenkarte">Mit Visitenkarte</option><option value="ohnekarte">Ohne Visitenkarte</option><option value="angebote">Mit Angeboten</option><option value="veranstaltungen">Mit Veranstaltungen</option></optgroup></select></div>'+
   '<div class="adm-liste" id="admListe"></div>'+
   (rolle==='superadmin'?'<section class="adm-karte"><div class="eyebrow">Nur Super-Admin</div><h2>Admin-Rechte vergeben</h2><p>Die Person muss sich vorher auf oikania.com registriert haben. Admins können Partner ausblenden und löschen, aber keine Rechte vergeben.</p><div class="adm-rechte"><input id="admNeuMail" type="email" placeholder="E-Mail-Adresse des neuen Admins"><button class="btn primary" type="button" id="admNeuBtn">Zum Admin machen</button></div></section>':'');
   document.getElementById('admSuche').oninput=zeigen;
   document.getElementById('admFilter').onchange=zeigen;
   var nb=document.getElementById('admNeuBtn'); if(nb)nb.onclick=adminVergeben;
-  document.getElementById('admTopfBtn').onclick=topfSpeichern; topfLaden(); if(window.umfrageLaden)umfrageLaden();
+  document.getElementById('admTopfBtn').onclick=topfSpeichern; topfLaden(); vsStart(); if(window.umfrageLaden)umfrageLaden(); if(window.kundenStart)kundenStart();
 }
 async function laden(){
   var r=await sb.rpc('admin_partner_liste');
@@ -214,31 +225,69 @@ async function laden(){
   // KIDS-Team (SQL 20261229_kids-team-blog.sql); ohne SQL kein Kids-Knopf
   kids=null; var kt=await sb.rpc('admin_kids_liste');
   if(!kt.error&&Array.isArray(kt.data)){kids={};kt.data.forEach(function(x){kids[typeof x==='string'?x:(x.admin_kids_liste||x.user_id)]=true})}
+  // TAO-Experten (SQL 20261230_tao-team-blog.sql); ohne SQL kein TAO-Knopf
+  tao=null; var tt=await sb.rpc('admin_tao_liste');
+  if(!tt.error&&Array.isArray(tt.data)){tao={};tt.data.forEach(function(x){tao[typeof x==='string'?x:(x.admin_tao_liste||x.user_id)]=true})}
   zahlen(); zeigen();
 }
-var stufen=null, kids=null;
+document.addEventListener('oikania-kontakte',function(){if(document.getElementById('admListe')){zahlen();zeigen()}});
+document.addEventListener('oikania-konten-neu',function(){if(document.getElementById('admListe'))laden()});
+var stufen=null, kids=null, tao=null;
 function istPremium(p){return !!(stufen&&stufen[p.id]&&stufen[p.id].aktiv)}
 function zahlen(){
   var z=[[alle.length,'Konten gesamt'],[alle.filter(sichtbar).length,'sichtbar auf der Partner-Seite'],[alle.filter(function(p){return !voll(p)&&!p.rolle}).length,'ohne Sucht/Bietet'],[alle.filter(function(p){return p.admin_gesperrt}).length,'ausgeblendet']];
   if(stufen)z.push([alle.filter(istPremium).length,'Premium-Mitglieder']);
   if(kids)z.push([alle.filter(function(p){return kids[p.id]}).length,'im KIDS-Team']);
+  if(tao)z.push([alle.filter(function(p){return tao[p.id]}).length,'TAO-Experten']);
+  if(window.kundenFreigeschaltet){var kf=window.kundenFreigeschaltet().length;if(kf)z.push([kf,'importierte Kontakte (freigeschaltet)'])}
   document.getElementById('admZahlen').innerHTML=z.map(function(x){return '<div class="adm-zahl"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>'}).join('');
+}
+// Seitenweise Anzeige (Heiko 31.12.2026): 10 je Seite, Weiter/Zurück, wählbar 20/50/100
+var admSeite=0, admSeitenKey='';
+function admProSeite(){var n=parseInt(localStorage.getItem('oik_verw_anzahl')||'10',10);return [10,20,50,100].indexOf(n)>=0?n:10}
+function seiteZeigen(box,zeilen){
+  var n=admProSeite(), seiten=Math.max(1,Math.ceil(zeilen.length/n));
+  if(admSeite>=seiten)admSeite=seiten-1; if(admSeite<0)admSeite=0;
+  box.innerHTML=zeilen.slice(admSeite*n,admSeite*n+n).join('');
+  seitenLeiste(zeilen.length);
+}
+function seitenLeiste(gesamt){
+  var el=document.getElementById('admSeiten');
+  if(!el){el=document.createElement('div');el.id='admSeiten';el.className='adm-seiten';document.getElementById('admListe').insertAdjacentElement('afterend',el);
+    el.addEventListener('click',function(e){var b=e.target.closest('[data-seite]');if(!b)return;admSeite+=parseInt(b.dataset.seite,10);zeigen();document.getElementById('admListe').scrollIntoView({behavior:'smooth',block:'start'})});
+    el.addEventListener('change',function(e){if(e.target.id==='admAnzahl'){try{localStorage.setItem('oik_verw_anzahl',e.target.value)}catch(_){}admSeite=0;zeigen()}})}
+  var n=admProSeite(), seiten=Math.max(1,Math.ceil(gesamt/n));
+  el.hidden=gesamt<=10;
+  var von=gesamt?admSeite*n+1:0, bis=Math.min(gesamt,admSeite*n+n);
+  el.innerHTML='<button class="btn small" type="button" data-seite="-1"'+(admSeite<=0?' disabled':'')+'>‹ Zurück</button>'+
+    '<span>'+von+'–'+bis+' von '+gesamt+' · Seite '+(admSeite+1)+' von '+seiten+'</span>'+
+    '<button class="btn small" type="button" data-seite="1"'+(admSeite>=seiten-1?' disabled':'')+'>Weiter ›</button>'+
+    '<label>Anzeigen: <select id="admAnzahl">'+[10,20,50,100].map(function(x){return '<option value="'+x+'"'+(x===n?' selected':'')+'>'+x+'</option>'}).join('')+'</select></label>';
 }
 function zeigen(){
   var q=(document.getElementById('admSuche').value||'').toLowerCase().trim(), f=document.getElementById('admFilter').value;
-  var liste=alle.filter(function(p){
+  // Freigeschaltete importierte Kontakte (assets/verwaltung-kunden.js, Tabelle kunden_kontakte): ohne Login, nur Anzeige
+  var kliste=(f==='alle'||f==='kontakte')&&window.kundenFreigeschaltet?window.kundenFreigeschaltet().filter(function(c){
+    var t=[c.vorname,c.nachname,c.firma,c.email,c.ort].join(' ').toLowerCase(); return !q||t.indexOf(q)>=0}):[];
+  var kArr=kliste.map(function(c){
+    return '<div class="adm-zeile"><div><div class="adm-name">'+esc([c.vorname,c.nachname].filter(Boolean).join(' ')||c.firma||c.email||'(ohne Namen)')+'</div><div class="adm-mail">'+esc([c.email,c.telefon,c.firma,[c.plz,c.ort].filter(Boolean).join(' ')].filter(Boolean).join(' · '))+'</div><div class="adm-marken"><span class="adm-marke" style="background:#e8eefc;border-color:rgba(60,90,170,.3);color:#2a4380">Importierter Kontakt</span><span class="adm-marke gut">✓ Freigeschaltet</span><span class="adm-marke">kein Login</span></div></div>'+
+      '<div class="adm-info">Importiert: '+datum(c.erstellt_am)+(c.quelle?'<br><small>'+esc(c.quelle)+'</small>':'')+'</div><div class="adm-knoepfe"><a class="btn small" href="#admKunden">In der Kundenliste</a></div></div>'});
+  var kHtml=kArr.join('');
+  var liste=f==='kontakte'?[]:alle.filter(function(p){
     var t=[p.full_name,p.company,p.email,p.location].join(' ').toLowerCase(); if(q&&t.indexOf(q)<0)return false;
     if(f==='sichtbar')return sichtbar(p); if(f==='unvollstaendig')return !voll(p); if(f==='gesperrt')return p.admin_gesperrt; if(f==='admins')return !!p.rolle;
     if(f==='premium')return istPremium(p); if(f==='community')return !istPremium(p); if(f==='wunsch')return !!(stufen&&stufen[p.id]&&stufen[p.id].wunsch==='premium');
-    if(f==='kids')return !!(kids&&kids[p.id]); if(f==='privat')return !p.is_public&&!p.admin_gesperrt;
+    if(f==='kids')return !!(kids&&kids[p.id]); if(f==='tao')return !!(tao&&tao[p.id]); if(f==='privat')return !p.is_public&&!p.admin_gesperrt;
     if(f==='visitenkarte')return !!p.hat_visitenkarte; if(f==='ohnekarte')return !p.hat_visitenkarte; if(f==='angebote')return p.angebote>0; if(f==='veranstaltungen')return p.veranstaltungen>0; return true});
   var box=document.getElementById('admListe');
-  if(!liste.length){box.innerHTML='<div class="adm-hinweis">Keine passenden Konten.</div>';return}
-  box.innerHTML=liste.map(function(p){
+  var seitenKey=q+'|'+f; if(seitenKey!==admSeitenKey){admSeitenKey=seitenKey;admSeite=0}
+  if(!liste.length){if(kArr.length){seiteZeigen(box,kArr)}else{box.innerHTML='<div class="adm-hinweis">'+(f==='kontakte'?'Keine freigeschalteten importierten Kontakte.':'Keine passenden Konten.')+'</div>';seitenLeiste(0)}return}
+  var zeilen=liste.map(function(p){
     var m=[];
     if(p.rolle)m.push('<span class="adm-marke admin">'+(p.rolle==='superadmin'?'Super-Admin':'Admin')+'</span>');
     if(stufen)m.push(istPremium(p)?'<span class="adm-marke gut">★ Premium'+(stufen[p.id]&&stufen[p.id].premium_bis?' bis '+datum(stufen[p.id].premium_bis):'')+'</span>':'<span class="adm-marke">Community</span>'+(stufen[p.id]&&stufen[p.id].wunsch==='premium'?' <span class="adm-marke" style="background:#fff1c2;color:#6b4d00">wünscht Premium</span>':''));
     if(kids&&kids[p.id])m.push('<span class="adm-marke" style="background:#fde7d9;border-color:rgba(214,110,50,.35);color:#8a3d12">KIDS-Team</span>');
+    if(tao&&tao[p.id])m.push('<span class="adm-marke" style="background:#e6efe9;border-color:rgba(52,88,74,.35);color:#2c4d40">TAO-Experte</span>');
     if(p.admin_gesperrt)m.push('<span class="adm-marke rot">Ausgeblendet</span>');
     else if(sichtbar(p))m.push('<span class="adm-marke gut">Sichtbar</span>');
     else if(!p.is_public)m.push('<span class="adm-marke">Profil privat</span>');
@@ -251,10 +300,12 @@ function zeigen(){
     if(!selbst&&(!p.rolle||rolle==='superadmin'))k.push(p.admin_gesperrt?'<button class="btn small primary" data-aktion="einblenden" data-id="'+esc(p.id)+'">Einblenden</button>':'<button class="btn small" data-aktion="ausblenden" data-id="'+esc(p.id)+'">Ausblenden</button>');
     if(stufen&&!p.rolle)k.push(stufen[p.id]&&stufen[p.id].stufe==='premium'?'<button class="btn small" data-aktion="community" data-id="'+esc(p.id)+'">Auf Community setzen</button>':'<button class="btn small primary" data-aktion="premium" data-id="'+esc(p.id)+'">Premium freischalten</button>');
     if(kids)k.push(kids[p.id]?'<button class="btn small" data-aktion="kidsweg" data-id="'+esc(p.id)+'" title="Karte auf der KIDS-&amp;-CARE-Seite und Blog-Rechte entfernen">Kids entfernen</button>':'<button class="btn small primary" data-aktion="kids" data-id="'+esc(p.id)+'" title="Karte auf der KIDS-&amp;-CARE-Seite zeigen und Blog-Rechte geben">Kids</button>');
+    if(tao)k.push(tao[p.id]?'<button class="btn small" data-aktion="taoweg" data-id="'+esc(p.id)+'" title="Karte auf der TAO-Seite und Blog-Rechte entfernen">TAO entfernen</button>':'<button class="btn small primary" data-aktion="tao" data-id="'+esc(p.id)+'" title="Karte auf der TAO-Seite unter Experten zeigen und Blog-Rechte geben">TAO</button>');
     if(!selbst&&p.rolle==='admin'&&rolle==='superadmin')k.push('<button class="btn small" data-aktion="adminweg" data-id="'+esc(p.id)+'">Admin-Rechte entziehen</button>');
     if(!selbst&&!p.rolle)k.push('<button class="btn small adm-rot" data-aktion="loeschen" data-id="'+esc(p.id)+'">Löschen</button>');
     return '<div class="adm-zeile'+(p.admin_gesperrt?' gesperrt':'')+'"><div><div class="adm-name">'+esc(p.full_name||'(noch kein Name)')+(selbst?' <small style="font-weight:500;color:var(--muted)">(du)</small>':'')+'</div><div class="adm-mail">'+esc([p.email,p.company,p.location].filter(Boolean).join(' · '))+'</div><div class="adm-marken">'+m.join('')+'</div></div>'+
-      '<div class="adm-info">Registriert: '+datum(p.registriert)+'<br>Zuletzt eingeloggt: '+datum(p.zuletzt_eingeloggt)+'</div><div class="adm-knoepfe">'+k.join('')+'</div></div>'}).join('');
+      '<div class="adm-info">Registriert: '+datum(p.registriert)+'<br>Zuletzt eingeloggt: '+datum(p.zuletzt_eingeloggt)+'</div><div class="adm-knoepfe">'+k.join('')+'</div></div>'}).concat(kArr);
+  seiteZeigen(box,zeilen);
   box.querySelectorAll('[data-aktion]').forEach(function(b){b.onclick=function(){aktion(b.dataset.aktion,b.dataset.id,b)}});
 }
 async function aktion(was,id,knopf){
@@ -265,6 +316,8 @@ async function aktion(was,id,knopf){
   else if(was==='community'){if(!confirm(name+' auf Community setzen?\n\nPremium-Bereiche werden gesperrt. Eingetragene Daten bleiben gespeichert.'))return; r=await sb.rpc('admin_stufe_setzen',{p_id:id,p_stufe:'community',p_bis:null})}
   else if(was==='kids'){if(!confirm(name+' ins KIDS-Team aufnehmen?\n\n• Die Visitenkarte erscheint auf der KIDS-&-CARE-Seite unter „Projektpaten und Unterstützer“.\n• '+name+' darf im Projektblog Beiträge schreiben, bearbeiten und löschen.'))return; r=await sb.rpc('admin_kids_setzen',{p_id:id,p_an:true})}
   else if(was==='kidsweg'){if(!confirm(name+' aus dem KIDS-Team nehmen?\n\nDie Karte verschwindet von der KIDS-&-CARE-Seite, die Blog-Rechte enden. Geschriebene Beiträge bleiben.'))return; r=await sb.rpc('admin_kids_setzen',{p_id:id,p_an:false})}
+  else if(was==='tao'){if(!confirm(name+' als TAO-Experte aufnehmen?\n\n• Die Visitenkarte erscheint auf der TAO-Seite unter „Experten“.\n• '+name+' darf im TAO-Blog Beiträge schreiben, bearbeiten und löschen.'))return; r=await sb.rpc('admin_tao_setzen',{p_id:id,p_an:true})}
+  else if(was==='taoweg'){if(!confirm(name+' aus den TAO-Experten nehmen?\n\nDie Karte verschwindet von der TAO-Seite, die Blog-Rechte enden. Geschriebene Beiträge bleiben.'))return; r=await sb.rpc('admin_tao_setzen',{p_id:id,p_an:false})}
   else if(was==='adminweg'){if(!confirm(name+' die Admin-Rechte entziehen?'))return; r=await sb.rpc('admin_rolle_setzen',{p_email:p.email,p_rolle:'keine'})}
   else if(was==='loeschen'){
     var e=prompt('ENDGÜLTIG LÖSCHEN: '+name+'\n\nLogin-Konto, Profil, Visitenkarte, Angebote und Veranstaltungen werden gelöscht. Das kann nicht rückgängig gemacht werden.\n\nZur Bestätigung bitte die E-Mail-Adresse eintippen:\n'+p.email);
@@ -272,10 +325,63 @@ async function aktion(was,id,knopf){
     r=await sb.rpc('admin_partner_loeschen',{p_id:id})}
   if(knopf)knopf.disabled=true;
   if(r&&r.error){meldung('Nicht möglich: '+r.error.message);if(knopf)knopf.disabled=false;return}
-  meldung(was==='loeschen'?name+' wurde gelöscht.':was==='ausblenden'?name+' ist ausgeblendet.':was==='einblenden'?name+' ist wieder eingeblendet.':was==='premium'?name+' ist jetzt Premium.':was==='community'?name+' ist jetzt Community.':was==='kids'?name+' ist jetzt im KIDS-Team.':was==='kidsweg'?name+' ist nicht mehr im KIDS-Team.':'Admin-Rechte entzogen.');
+  meldung(was==='loeschen'?name+' wurde gelöscht.':was==='ausblenden'?name+' ist ausgeblendet.':was==='einblenden'?name+' ist wieder eingeblendet.':was==='premium'?name+' ist jetzt Premium.':was==='community'?name+' ist jetzt Community.':was==='kids'?name+' ist jetzt im KIDS-Team.':was==='kidsweg'?name+' ist nicht mehr im KIDS-Team.':was==='tao'?name+' ist jetzt TAO-Experte.':was==='taoweg'?name+' ist kein TAO-Experte mehr.':'Admin-Rechte entzogen.');
   await laden();
 }
 function euro(v){return Number(v).toLocaleString('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2})+' €'}
+// Wartung & Countdown (30.12.2026): Schalter liegt in vorschalt-schalter.php, prüft Admin-Rolle bei Supabase
+async function vsAnfrage(daten){
+  var se=await sb.auth.getSession(), t=se&&se.data&&se.data.session&&se.data.session.access_token;
+  if(!t)throw new Error('Bitte neu einloggen.');
+  daten.token=t;
+  var r=await fetch('vorschalt-schalter.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(daten),credentials:'same-origin'});
+  var j=null; try{j=await r.json()}catch(e){}
+  if(!r.ok)throw new Error((j&&j.fehler)||('Fehler '+r.status));
+  return j;
+}
+var vsModus='aus';
+function vsDatum(t){if(!t)return '';var p=t.split(' ');return p[0].split('-').reverse().join('.')+' um '+p[1]+' Uhr'}
+function vsWahl(m){
+  vsModus=m;
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){var an=b.getAttribute('data-vs')===m;b.classList.toggle('an',an);b.setAttribute('aria-checked',an)});
+  document.getElementById('admVsZeiten').style.display=m==='aus'?'none':'';
+  var ende=document.getElementById('admVsZiel');
+  if(m==='countdown'&&!ende.value)ende.value='2027-01-01T00:00';
+  document.getElementById('admVsHilfe').textContent=m==='wartung'?'Beginn leer = sofort. Ende leer = bis jemand wieder auf „Aus“ stellt. Mit Ende öffnet sich die Website von selbst wieder.'
+    :m==='countdown'?'Beginn leer = sofort. Ende = Startzeit der Website: Der Countdown zählt bis dahin herunter, danach öffnet sich die Website von selbst.'
+    :'Die Website ist für alle normal sichtbar.';
+}
+function vsZeigen(z){
+  vsWahl(z.modus);
+  document.getElementById('admVsAb').value=z.ab?z.ab.replace(' ','T'):'';
+  document.getElementById('admVsZiel').value=z.ziel?z.ziel.replace(' ','T'):(z.modus==='countdown'?'2027-01-01T00:00':'');
+  var box=document.getElementById('admVsStatus'), wer=z.gesetzt_von?' <span style="opacity:.7">· gespeichert von '+esc(z.gesetzt_von)+' am '+esc(vsDatum(z.gesetzt_am))+'</span>':'';
+  var name=z.modus==='wartung'?'Wartung':'Countdown', bis=z.ziel?(z.modus==='wartung'?' bis '+esc(vsDatum(z.ziel)):' bis zum Start am '+esc(vsDatum(z.ziel))):(z.modus==='wartung'?' bis jemand auf „Aus“ stellt':'');
+  box.className='adm-vs-status'+(z.phase==='aktiv'||z.phase==='geplant'?' warn':'');
+  box.innerHTML=z.phase==='aus'?'<b>Aus.</b> Die Website ist für alle normal sichtbar.'+wer
+    :z.phase==='geplant'?'<b>'+name+' geplant</b> ab '+esc(vsDatum(z.ab))+bis+'. Bis dahin ist die Website normal sichtbar.'+wer
+    :z.phase==='aktiv'?'<b>'+name+' ist AN</b>'+bis+'. Besucher sehen die '+(z.modus==='wartung'?'Wartungsseite':'Countdown-Seite')+'.'+wer
+    :name+' ist beendet ('+esc(vsDatum(z.ziel))+'). Die Website ist für alle offen.'+wer;
+}
+async function vsStart(){
+  document.querySelectorAll('#admVs [data-vs]').forEach(function(b){b.onclick=function(){vsWahl(b.getAttribute('data-vs'))}});
+  document.getElementById('admVsSofort').onclick=function(){document.getElementById('admVsAb').value=''};
+  document.getElementById('admVsSpeichern').onclick=vsSpeichern;
+  try{vsZeigen(await vsAnfrage({aktion:'lesen'}))}catch(e){document.getElementById('admVsStatus').textContent='Stand konnte nicht geladen werden: '+e.message}
+}
+async function vsSpeichern(){
+  var m=vsModus, f=function(id){return (document.getElementById(id).value||'').replace('T',' ').slice(0,16)};
+  var ab=m==='aus'?'':f('admVsAb'), ziel=m==='aus'?'':f('admVsZiel');
+  if(m==='countdown'&&!ziel){meldung('Bitte beim Countdown das Ende eintragen (Startzeit der Website).');return}
+  var name=m==='wartung'?'Wartung':'Countdown';
+  var frage=m==='aus'?'Vorschaltung ausschalten? Die Website ist dann sofort wieder für alle sichtbar.'
+    :name+(ab?' ab '+vsDatum(ab):' ab sofort')+(ziel?' bis '+vsDatum(ziel):' ohne Ende')+' speichern?\n\nIn dieser Zeit sehen alle Besucher die '+(m==='wartung'?'Wartungsseite':'Countdown-Seite')+'.';
+  if(!confirm(frage))return;
+  var b=document.getElementById('admVsSpeichern'); b.disabled=true;
+  try{var z=await vsAnfrage({aktion:'setzen',modus:m,ab:ab,ziel:ziel}); vsZeigen(z); meldung('Gespeichert.')}
+  catch(e){meldung('Nicht möglich: '+e.message)}
+  b.disabled=false;
+}
 async function topfLaden(){
   var box=document.getElementById('admTopfJetzt'), r=await sb.rpc('spendenstand_oeffentlich');
   if(r.error||!r.data){box.innerHTML=/spendenstand/i.test((r.error&&r.error.message)||'')?'Noch nicht eingerichtet: Bitte einmal das SQL <b>20261118_spendenstand.sql</b> in Supabase ausführen.':'Stand konnte nicht geladen werden.';return}

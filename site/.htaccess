@@ -1,19 +1,12 @@
 # ============================================================
 # NUR FÜR DEN TESTSERVER – diese Datei NIEMALS auf oikania.com hochladen!
 # ============================================================
-# Passwortschutz für die ganze Testseite
-AuthType Basic
-AuthName "OIKANIA Testserver"
-# Pfad ggf. anpassen: pfad.php im Browser aufrufen, angezeigten Pfad + /.htpasswd eintragen
-AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd
-# Ohne Passwort offen (Heiko, 29.12.2026): Umfrage, Registrierung/Login samt Bestätigungs-Ziel, Rechtstexte und assets/
-SetEnvIf Request_URI "^/(umfrage|login|mein-profil|premium|reset-password|datenschutz|impressum|agb|widerruf|kuendigung)\.html$" oik_offen
-SetEnvIf Request_URI "^/kuendigung-senden\.php$" oik_offen
-SetEnvIf Request_URI "^/assets/" oik_offen
-<RequireAny>
-  Require env oik_offen
-  Require valid-user
-</RequireAny>
+# Passwortschutz am 30.12.2026 auf Heikos Wunsch entfernt: oikania.info ist öffentlich erreichbar.
+# Zum Wiederherstellen: AuthType Basic / AuthUserFile /homepages/33/d832887362/htdocs/oikania-info/.htpasswd / Require valid-user
+
+# Keine Ordnerlisten; gespeicherte Formulardaten (daten/) nie ausliefern
+Options -Indexes
+RedirectMatch 403 ^/daten(/|$)
 
 # Zugangsdatei niemals ausliefern
 <Files ".ht*">
@@ -25,6 +18,24 @@ SetEnvIf Request_URI "^/assets/" oik_offen
   RewriteEngine On
   RewriteCond %{HTTPS} !=on
   RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+  # Empfehlungs-Cookie (30.12.2026, gehört auch auf oikania.com): Kommt jemand über ?ref=<Konto-ID>,
+  # merkt der Server das Mitglied 400 Tage als Cookie oik_ref (Höchstwert der Browser; vom Server gesetzt,
+  # damit Safari ihn nicht auf 7 Tage kürzt). Der erste Empfehler gilt: ein vorhandener Cookie bleibt.
+  RewriteCond %{HTTP_COOKIE} !(^|;\s*)oik_ref=
+  RewriteCond %{QUERY_STRING} (^|&)ref=([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})(&|$)
+  RewriteRule ^ - [CO=oik_ref:%2:%{HTTP_HOST}:576000:/:secure:false]
+
+  # ---------- VORSCHALTUNG: Wartung oder Countdown (30.12.2026) ----------
+  # Admins schalten in der Verwaltung (Bereich „Wartung & Countdown“), Zustand in daten/vorschaltung.json.
+  # Alle Seiten (/ und *.html) laufen über vorschalt.php; steht der Schalter auf „Aus“, kommt die Seite ganz normal.
+  # Immer erreichbar: Rechtstexte, Login, Mein Profil, Verwaltung, Handbücher, assets/, tv/ und alle PHP-Dateien.
+  # Notbremse, falls vorschalt.php Probleme macht: die RewriteRule-Zeile unten mit # auskommentieren.
+  RewriteCond %{REQUEST_URI} ^/$ [OR]
+  RewriteCond %{REQUEST_URI} \.html$
+  RewriteCond %{REQUEST_URI} !^/(wartung|countdown|impressum|datenschutz|agb|widerruf|login|reset-password|mein-profil|verwaltung-k7m2q9|handbuch-[a-z0-9-]+)\.html$
+  RewriteCond %{REQUEST_URI} !^/(tv|assets)/
+  RewriteRule ^ /vorschalt.php [L]
 </IfModule>
 
 # Nicht in Suchmaschinen, nicht zwischenspeichern
@@ -36,5 +47,6 @@ SetEnvIf Request_URI "^/assets/" oik_offen
   Header always set X-Content-Type-Options "nosniff"
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
-  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+  # Mikrofon nur für die eigene Seite und NIA (KI-Assistentin, 30.12.2026)
+  Header always set Permissions-Policy "camera=(), microphone=(self \"https://app.structura-os.com\"), autoplay=(self \"https://app.structura-os.com\"), screen-wake-lock=(self \"https://app.structura-os.com\"), geolocation=(), payment=()"
 </IfModule>

@@ -524,7 +524,7 @@ footer a:hover { color: var(--on-stage); }
 
 <footer>
   <div class="wrap">
-    <span class="foot-brand"><img src="assets/oikania-logo-2026.png" alt="" width="28" height="28">© 2026 OIKANIA · Gemeinsam Zukunft gestalten</span>
+    <span class="foot-brand"><img src="assets/oikania-logo-2026.png" alt="" width="28" height="28">© <span data-oik-jahr>2027</span> OIKANIA · Gemeinsam Zukunft gestalten</span>
     <nav aria-label="Rechtliches">
       <a href="foerderung.html">Förderung</a>
       <a href="mailto:info@oikania.com">Kontakt</a>
@@ -683,5 +683,6 @@ footer a:hover { color: var(--on-stage); }
 })();
 </script>
 <script src="assets/konto.js?v=20261020-1"></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>

@@ -9,6 +9,11 @@ on:
     branches: [main]
     paths: ['site/**', '.github/workflows/testserver.yml']
   workflow_dispatch:
+    inputs:
+      erzwingen:
+        description: 'Älteren Stand trotzdem hochladen (nur im Notfall, z. B. bewusster Rückweg)'
+        type: boolean
+        default: false
 
 concurrency:
   group: testserver
@@ -20,6 +25,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Kein Passwortschutz (oikania.info ist seit 30.12.2026 öffentlich)
+        run: |
+          if grep -nE '^[[:space:]]*(AuthType|AuthUserFile|Require[[:space:]]+valid-user)' site/.htaccess; then
+            echo "::error::site/.htaccess schaltet den Passwortschutz ein. oikania.info soll ohne Passwort erreichbar sein (Heiko, 30.12.2026 und 1.1.2027). Upload abgebrochen."
+            exit 1
+          fi
 
       - name: lftp installieren
         run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
@@ -54,7 +68,34 @@ jobs:
             ZIEL='.'
           fi
           echo "Ziel: $ZIEL"
+
+          # Schutz gegen veraltete Stände: Auf dem Server liegt in .htstand der zuletzt hochgeladene Commit
+          # (.ht*-Dateien liefert der Server nicht aus). Hochgeladen wird nur, wenn dieser Commit im
+          # neuen Stand enthalten ist. So überschreibt ein alter Branch (z. B. ein veraltetes main) nie die Live-Seite.
+          NEU=$(git rev-parse HEAD)
+          ALT=''
+          if run "cls -1a $ZIEL/" | sed 's#.*/##' | grep -qx '.htstand'; then
+            rm -f /tmp/htstand-alt
+            timeout 60 lftp --env-password -u "$SFTP_BENUTZER" "sftp://$HOST" -e "$OPTS; get $ZIEL/.htstand -o /tmp/htstand-alt; bye"
+            ALT=$(tr -dc '0-9a-f' < /tmp/htstand-alt | head -c 40)
+          fi
+          if [ -n "$ALT" ]; then
+            echo "Live-Stand: $ALT, neuer Stand: $NEU"
+            if ! git cat-file -e "$ALT^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$ALT" "$NEU"; then
+              if [ "${{ inputs.erzwingen }}" = "true" ]; then
+                echo "::warning::Neuer Stand enthält den Live-Stand $ALT nicht, wird auf Wunsch trotzdem hochgeladen."
+              else
+                echo "::error::Abbruch: Dieser Stand ($NEU, Branch ${GITHUB_REF_NAME}) enthält den aktuellen Live-Stand $ALT nicht und würde neuere Änderungen überschreiben. Erst den Live-Stand hineinmergen."
+                exit 1
+              fi
+            fi
+          else
+            echo "Noch kein Live-Stand auf dem Server vermerkt."
+          fi
           run "mirror -R --no-perms --parallel=4 --exclude-glob .DS_Store site/ $ZIEL/"
           # Hilfsdateien, die auf dem Server nicht (mehr) liegen sollen
           for f in pfad.php; do run "rm -f $ZIEL/$f" >/dev/null 2>&1 || true; done
+          echo "$NEU" > /tmp/htstand
+          run "put /tmp/htstand -o $ZIEL/.htstand"
+          echo "Live-Stand vermerkt: $NEU"
           echo "Fertig: https://oikania.info/"

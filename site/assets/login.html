@@ -118,7 +118,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div class="form-row"><label>Passwort</label><input id="password" type="password" autocomplete="current-password"></div>
 <div id="status" class="status"></div><button id="submitBtn" class="btn primary" style="width:100%" onclick="submitAuth()">Einloggen</button>
 <div style="display:flex;justify-content:space-between;gap:12px;margin-top:14px"><span class="help" id="modeHelp"></span><button class="btn small" onclick="forgotPassword()">Passwort vergessen</button></div>
-</div></div></main><footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 OIKANIA</div></footer><div id="toast" class="toast"></div>
+</div></div></main><footer><div class="wrap"><img src="assets/oikania-logo-2026.png" alt="" width="24" height="24" style="width:24px;height:24px;vertical-align:middle;margin-right:8px">OIKANIA · Gemeinsam Zukunft gestalten · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © <span data-oik-jahr>2027</span> OIKANIA</div></footer><div id="toast" class="toast"></div>
 <script src="../assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/auth.js"></script><script src="assets/konto.js?v=20261117-1"></script>
 <script>
 /* Hinweis zu den Pflichtfeldern nur im Tab „Registrieren“ zeigen */
@@ -131,4 +131,5 @@ html body footer a { color: var(--on-stage) !important; }
 })();
 </script>
 <script src="assets/partner-werden.js?v=20261117-1"></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body></html>

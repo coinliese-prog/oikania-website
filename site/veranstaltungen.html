@@ -123,35 +123,45 @@ html body footer a { color: var(--on-stage) !important; }
 @media(max-width:980px){#eventList.event-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){#eventList.event-list{grid-template-columns:1fr;gap:14px}#eventList .event-card{padding:16px}}
 </style>
-<link rel="stylesheet" href="assets/menue.css?v=20261230-2">
+<link rel="stylesheet" href="assets/menue.css?v=20261230-3">
 </head><body><header class="oik-kopf">
   <div class="ok-wrap">
     <a class="ok-brand" href="index.html"><img src="assets/oikania-logo-2026.png" alt=""><span><b>OIKANIA</b><small>Gemeinsam Zukunft gestalten</small></span></a>
     <nav class="ok-links" aria-label="Hauptnavigation">
-      <a href="foerder-check.html">Förder-Check</a>
+      <div class="ok-dd">
+        <a href="foerder-check.html" class="ok-dd-top" aria-haspopup="true">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></a>
+        <div class="ok-dd-panel">
+          <a href="unternehmer-check.html"><b>Unternehmer-Check</b><span>Wo hat mein Unternehmen Potenzial?</span></a>
+          <a href="foerder-check.html"><b>Förder-Check</b><span>Welche Förderung ist für mich drin?</span></a>
+        </div>
+      </div>
       <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="tao.html">TAO 365</a>
       <a href="mitglieder.html">Mitgliederbereich</a>
       <a href="login.html" data-konto>Login</a>
       <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
-      <a class="ok-btn" href="veranstaltungen.html" aria-current="page">Zu allen Events</a>
+      <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
     </nav>
     <details class="ok-menu">
       <summary>Menü</summary>
       <nav class="ok-panel" aria-label="Mobile Navigation">
         <a href="index.html">Startseite</a>
-        <a href="foerder-check.html">Förder-Check</a>
+        <span class="ok-label">Förderungen <span class="ok-soon">Kostenloser Vorab-Check</span></span>
+        <a class="ok-sub-link" href="unternehmer-check.html">Unternehmer-Check</a>
+        <a class="ok-sub-link" href="foerder-check.html">Förder-Check</a>
         <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="tao.html">TAO 365</a>
         <a href="mitglieder.html">Mitgliederbereich</a>
         <a href="login.html" data-konto>Login</a>
         <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
-        <a class="ok-btn" href="veranstaltungen.html" aria-current="page">Zu allen Events</a>
+        <a class="ok-btn" href="veranstaltungen.html">Zu allen Events</a>
       </nav>
     </details>
   </div>
 </header>
 <main><section class="page-hero"><div class="wrap page-hero-grid"><div><div class="eyebrow">OIKANIA Hauptkalender</div><h1>Begegnungen, die etwas bewegen.</h1><p>Alle freigegebenen Veranstaltungen aus dem OIKANIA-Netzwerk an einem Ort – von Infoabenden und Trainings bis zu Unternehmer-Treffen, Workshops und besonderen Events.</p><div class="hero-actions"><a class="btn primary" href="#kalender">Kalender entdecken ↓</a><a class="btn" href="mein-profil.html#veranstaltungen">Eigene Veranstaltung anlegen</a></div></div><div class="page-hero-visual"><img src="assets/nadja-community.png" alt="Menschen im gemeinsamen Austausch"><span class="photo-label">Treffen. Austauschen. Gestalten.</span></div></div></section>
 <section class="section soft" id="kalender" style="padding-top:42px"><div class="wrap"><div class="setup-warning">Supabase ist noch nicht konfiguriert.</div><div class="calendar-toolbar"><button class="btn small" id="prevMonth">←</button><div><div class="eyebrow">Monatsübersicht</div><h2 id="calendarTitle">Kalender</h2></div><button class="btn small" id="nextMonth">→</button></div><div class="calendar-layout"><div><div class="calendar-weekdays"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div id="calendarGrid" class="calendar-grid"></div></div><aside class="calendar-side"><div class="eyebrow">Demnächst</div><h3>Nächste Veranstaltungen</h3><div id="upcomingEvents" class="upcoming-events"><div class="help">Veranstaltungen werden geladen …</div></div></aside></div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">Alle Termine</div><h2>Was steht als Nächstes an?</h2><p>Die Termine werden direkt aus den öffentlichen Veranstaltungsprofilen der Mitglieder zusammengeführt.</p></div><div id="eventList" class="event-list"><div class="empty">Veranstaltungen werden geladen …</div></div></div></section></main><footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer><div id="toast" class="toast"></div><script>
+<section class="section"><div class="wrap"><div class="section-head"><div class="eyebrow">Alle Termine</div><h2>Was steht als Nächstes an?</h2><p>Die Termine werden direkt aus den öffentlichen Veranstaltungsprofilen der Mitglieder zusammengeführt.</p></div><div id="eventList" class="event-list"><div class="empty">Veranstaltungen werden geladen …</div></div></div></section></main><footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© <span data-oik-jahr>2027</span> MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer><div id="toast" class="toast"></div><script>
 /* Lange Beschreibungen in den Kacheln kürzen, mit „Mehr lesen“ aufklappbar */
 (function(){var liste=document.getElementById('eventList');if(!liste)return;
 function pruefen(){liste.querySelectorAll('.event-card').forEach(function(k){if(k.querySelector('.mehr-lesen'))return;var p=k.querySelector('.event-description-text');if(!p||p.scrollHeight<=p.clientHeight+2)return;var b=document.createElement('button');b.type='button';b.className='mehr-lesen';b.textContent='Mehr lesen';b.onclick=function(){var auf=k.classList.toggle('offen');b.textContent=auf?'Weniger anzeigen':'Mehr lesen'};p.insertAdjacentElement('afterend',b)})}
@@ -160,6 +170,8 @@ new MutationObserver(pruefen).observe(liste,{childList:true});pruefen();})();
 
 <script src="assets/vendor/supabase-js-2.121.0.js"></script><script src="assets/config.js"></script><script src="assets/common.js"></script><script src="assets/calendar.js?v=20261229-1"></script><script src="assets/konto.js?v=20261117-1"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
-<script src="assets/werber.js?v=20261229-1"></script>
-<script src="assets/studio-hinweis.js?v=20261230-1"></script>
+<script src="assets/werber.js?v=20261230-ck1"></script>
+<script src="assets/studio-hinweis.js?v=20261230-ck1"></script>
+<script src="/assets/nia.js?v=20270101-2" defer></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body></html>

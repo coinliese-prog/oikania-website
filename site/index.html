@@ -322,6 +322,9 @@ footer a:hover { color: var(--on-stage); }
 .e27-knoten:hover { border-color: var(--brass); transform: translate(-50%, -50%) scale(1.04); }
 .e27-knoten[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #1a1407; }
 .e27-knoten[aria-pressed="true"] span { color: #1a1407; }
+.e27-knoten { transition: background .45s, border-color .45s, color .45s, transform .15s; }
+.e27-wechsel > * { animation: e27Rein .5s ease-out both; }
+@keyframes e27Rein { from { opacity: 0; transform: translateY(6px); } }
 .e27-detail { padding: 30px; border-radius: 26px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; }
 .e27-detail .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0; }
 .e27-detail h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); color: #fff; }
@@ -385,7 +388,7 @@ footer a:hover { color: var(--on-stage); }
 </style>
 <link rel="stylesheet" href="assets/visitenkarte.css?v=20261115-1">
 <link rel="stylesheet" href="assets/partner-werden.css?v=20261228-2">
-<link rel="stylesheet" href="assets/menue.css?v=20261230-2">
+<link rel="stylesheet" href="assets/menue.css?v=20261230-3">
 <style>
 /* Menü "Förderungen" mit Aufklappmenü (ergänzt menue.css) */
 html body .oik-kopf .ok-dd { position: relative; }
@@ -443,6 +446,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
         </div>
       </div>
       <a href="kids.html">KIDS &amp; CARE</a>
+      <a href="tao.html">TAO 365</a>
       <a href="mitglieder.html">Mitgliederbereich</a>
       <a href="login.html" data-konto>Login</a>
       <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
@@ -456,6 +460,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
         <a class="ok-sub-link" href="unternehmer-check.html">Unternehmer-Check</a>
         <a class="ok-sub-link" href="foerder-check.html">Förder-Check</a>
         <a href="kids.html">KIDS &amp; CARE</a>
+        <a href="tao.html">TAO 365</a>
         <a href="mitglieder.html">Mitgliederbereich</a>
         <a href="login.html" data-konto>Login</a>
         <a class="ok-studio" href="https://demo.structura-os.com/oikania" target="_blank" rel="noopener"><span class="ok-studio-stern" aria-hidden="true">✦</span>Studio<span class="ok-neu">NEU</span></a>
@@ -612,7 +617,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   </section>
 </main>
 
-<footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
+<footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© <span data-oik-jahr>2027</span> MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
@@ -649,6 +654,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 </dialog>
 
 <script src="assets/config.js"></script>
+<script src="assets/naechste-termine.js?v=20261230-2"></script>
 <script src="assets/visitenkarte.js?v=20261113-1"></script>
 <script>
 // Mitgliederzahl im Hero: zählt öffentliche Profile live aus Supabase, erst ab 20 sichtbar
@@ -802,7 +808,7 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 <script src="assets/konto.js?v=20261117-1"></script>
 <script src="assets/partner-werden.js?v=20261229-3"></script>
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
-<script src="assets/werber.js?v=20261229-1"></script><script src="assets/programme.js?v=20261229-2"></script><script src="assets/startseite-empfehler.js?v=20261229-1"></script>
+<script src="assets/werber.js?v=20261230-ck1"></script><script src="assets/programme.js?v=20261229-2"></script><script src="assets/startseite-empfehler.js?v=20261230-ck1"></script>
 <script>
 // Entwurf 2027: „Was möchtest du bewegen?“ + Ökosystem-Kreis (aus Heikos Entwurf, an echte Seiten angebunden)
 (function () {
@@ -833,12 +839,24 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   function sinFn(i) { var a = -Math.PI / 2 + i * 2 * Math.PI / REIHE.length; return { x: 50 + 38 * Math.cos(a), y: 50 + 38 * Math.sin(a) }; }
   function ext(u) { return /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ''; }
   var aktWelt = 'menschen', aktZiel = 'menschen';
+  // Kasten unter dem Knopf: nächster Termin zum Thema aus dem Eventkalender (assets/naechste-termine.js)
+  function escT(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function liveKasten(id, w) {
+    var T = window.OIKANIA_TERMINE, alle = '<a href="veranstaltungen.html">Alle Veranstaltungen</a>';
+    if (!T || !T.hatThema(id)) return '';
+    if (!T.geladen()) return w.live ? '<div class="live"><b>Nächster Termin:</b> wird geladen …</div>' : '';
+    var t = T.naechster(id);
+    if (t) return '<div class="live"><b>Nächster Termin: ' + escT(t.wann) + '</b><br>' + escT(t.titel) + '<br>' +
+      (t.url ? '<a href="' + escT(t.url) + '" target="_blank" rel="noopener">' + (t.zoom ? 'Zum Zoom-Raum →' : 'Mehr erfahren →') + '</a> · ' : '') + alle + '</div>';
+    return w.live ? '<div class="live"><b>Neue Termine folgen in Kürze.</b><br>' + alle + '</div>' : '';
+  }
+  document.addEventListener('oikania-termine', function () { if (aktWelt) welt(aktWelt); });
   function welt(id) {
     var w = W[id]; aktWelt = id;
     document.querySelectorAll('.e27-knoten').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.welt === id)); });
     detail.innerHTML = '<p class="tag">' + w.tag + '</p><h3>' + w.name + '</h3><p>' + w.text + '</p><p>Im Ökosystem mit: <b>' + w.partner + '</b></p>' +
       '<a class="btn btn-gold" href="' + w.url + '"' + ext(w.url) + '>' + w.cta + ' →</a>' +
-      (w.live ? '<div class="live"><b>' + w.live[0] + ' · live erleben:</b> ' + w.live[1] + '<br><a href="' + Z + '" target="_blank" rel="noopener">Zum Zoom-Raum →</a> · <a href="veranstaltungen.html">Alle Veranstaltungen</a></div>' : '');
+      liveKasten(id, w);
   }
   function ziel(id) {
     var w = W[id]; aktZiel = id;
@@ -849,6 +867,34 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   kreis.addEventListener('click', function (e) { var b = e.target.closest('.e27-knoten'); if (b) welt(b.dataset.welt); });
   document.querySelector('.e27-ziele').addEventListener('click', function (e) { var b = e.target.closest('.e27-ziel'); if (b) ziel(b.dataset.welt); });
   ziel('menschen');
+
+  // Kacheln im Kreis wechseln automatisch im Uhrzeigersinn (Heiko 1.1.2027). Pause bei Maus/Fokus auf dem Bereich,
+  // nach eigenem Klick 20 s Pause, nur wenn der Kreis sichtbar ist; bei „Bewegung reduzieren“ kein Wechsel.
+  (function () {
+    var TAKT = 4000, PAUSE_NACH_KLICK = 20000;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bereich = document.getElementById('oekosystem') || kreis, sichtbar = false, drueber = false, ruheBis = 0;
+    function weiter() {
+      if (!sichtbar || drueber || document.hidden || Date.now() < ruheBis) return;
+      detail.setAttribute('aria-live', 'off'); // automatischer Wechsel nicht vorlesen
+      var i = REIHE.indexOf(aktWelt);
+      welt(REIHE[(i + 1) % REIHE.length]);
+      detail.classList.remove('e27-wechsel'); void detail.offsetWidth; detail.classList.add('e27-wechsel');
+    }
+    setInterval(weiter, TAKT);
+    [kreis, detail].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { drueber = true; });
+      el.addEventListener('mouseleave', function () { drueber = false; });
+      el.addEventListener('focusin', function () { drueber = true; });
+      el.addEventListener('focusout', function () { drueber = false; });
+    });
+    function ruhe() { ruheBis = Date.now() + PAUSE_NACH_KLICK; detail.setAttribute('aria-live', 'polite'); }
+    kreis.addEventListener('click', ruhe);
+    document.querySelector('.e27-ziele').addEventListener('click', ruhe);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; }, { threshold: 0.35 }).observe(kreis);
+    } else { sichtbar = true; }
+  })();
 
   // Empfehlungslinks: VOLTAG (Stromtarife & Speicher) und Novaro (Geldkreislauf & Cashback) laufen über den Link
   // des Mitglieds, das empfohlen hat (?ref=… oder persönliche Landingpage, gemerkt von werber.js), sonst über OIKANIA.
@@ -960,6 +1006,9 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
 })();
 
 </script>
-<script src="assets/studio-hinweis.js?v=20261230-1"></script>
+<script src="assets/studio-hinweis.js?v=20261230-ck1"></script>
+<script src="/assets/nia.js?v=20270101-2" defer></script>
+<script src="assets/neujahr-popup.js?v=20261231-1"></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body>
 </html>

@@ -19,8 +19,10 @@
     }).then(function (r) { return r.ok ? r.json() : []; }).then(function (d) { return Array.isArray(d) ? d[0] : null; });
   }
   function merken(id) {
+    if (window.OIKANIA_WERBER_SETZEN) return window.OIKANIA_WERBER_SETZEN(id); // Cookie 400 Tage + Local Storage (werber.js)
     try { if (UUID.test(id || '') && !(window.OIKANIA_WERBER && window.OIKANIA_WERBER())) localStorage.setItem('oik_ref', JSON.stringify({ id: id.toLowerCase(), t: Date.now() })); } catch (e) {}
   }
+
 
   // /?ref= oder gemerkter Empfehler: hat das Mitglied eine OIKANIA-Landingpage, kommen deren freigegebene
   // Kontaktwege mit (RPC empfehler_reflinks liefert die Adresse), sonst nur Name und Foto.
