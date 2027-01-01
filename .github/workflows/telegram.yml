@@ -4,6 +4,9 @@
 name: Telegram-Kanal
 
 on:
+  push:                       # Änderungen an Bot/Beiträgen: nur Verbindung prüfen und Zahlen lesen, nie posten
+    branches: ['claude/**']
+    paths: ['telegram/werkzeug/**', '.github/workflows/telegram.yml']
   schedule:
     - cron: '10 6,7 * * *'    # 8:10 Uhr Berliner Zeit im Sommer bzw. Winter (das Skript prüft die Uhrzeit)
     - cron: '30 19 * * *'     # abends nur Zahlen sammeln
@@ -47,7 +50,10 @@ jobs:
           set -euo pipefail
           B=telegram/werkzeug/bot.py
           D=${DATUM:+--datum $DATUM}
-          if [ "${{ github.event_name }}" = "schedule" ]; then
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python $B pruefen
+            python $B statistik
+          elif [ "${{ github.event_name }}" = "schedule" ]; then
             if [ "${{ github.event.schedule }}" = "30 19 * * *" ]; then
               python $B statistik
             else
