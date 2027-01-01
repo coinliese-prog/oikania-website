@@ -1,0 +1,9 @@
+{
+  "aktiv": true,
+  "kanal": "@oikania",
+  "kanal_name": "oikania",
+  "uhrzeit": "08:10",
+  "zeitzone": "Europe/Berlin",
+  "link_basis": "https://oikania.info",
+  "hinweis": "aktiv=false stoppt den täglichen Versand sofort. uhrzeit = frühester Versand (Berliner Zeit)."
+}
