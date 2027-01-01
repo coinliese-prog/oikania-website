@@ -322,6 +322,9 @@ footer a:hover { color: var(--on-stage); }
 .e27-knoten:hover { border-color: var(--brass); transform: translate(-50%, -50%) scale(1.04); }
 .e27-knoten[aria-pressed="true"] { background: var(--brass); border-color: var(--brass); color: #1a1407; }
 .e27-knoten[aria-pressed="true"] span { color: #1a1407; }
+.e27-knoten { transition: background .45s, border-color .45s, color .45s, transform .15s; }
+.e27-wechsel > * { animation: e27Rein .5s ease-out both; }
+@keyframes e27Rein { from { opacity: 0; transform: translateY(6px); } }
 .e27-detail { padding: 30px; border-radius: 26px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); display: grid; gap: 12px; }
 .e27-detail .tag { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--brass); margin: 0; }
 .e27-detail h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(30px, 3.4vw, 40px); color: #fff; }
@@ -864,6 +867,34 @@ html body .oik-kopf .ok-panel a.ok-sub-link { padding-left: 24px; }
   kreis.addEventListener('click', function (e) { var b = e.target.closest('.e27-knoten'); if (b) welt(b.dataset.welt); });
   document.querySelector('.e27-ziele').addEventListener('click', function (e) { var b = e.target.closest('.e27-ziel'); if (b) ziel(b.dataset.welt); });
   ziel('menschen');
+
+  // Kacheln im Kreis wechseln automatisch im Uhrzeigersinn (Heiko 1.1.2027). Pause bei Maus/Fokus auf dem Bereich,
+  // nach eigenem Klick 20 s Pause, nur wenn der Kreis sichtbar ist; bei „Bewegung reduzieren“ kein Wechsel.
+  (function () {
+    var TAKT = 4000, PAUSE_NACH_KLICK = 20000;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var bereich = document.getElementById('oekosystem') || kreis, sichtbar = false, drueber = false, ruheBis = 0;
+    function weiter() {
+      if (!sichtbar || drueber || document.hidden || Date.now() < ruheBis) return;
+      detail.setAttribute('aria-live', 'off'); // automatischer Wechsel nicht vorlesen
+      var i = REIHE.indexOf(aktWelt);
+      welt(REIHE[(i + 1) % REIHE.length]);
+      detail.classList.remove('e27-wechsel'); void detail.offsetWidth; detail.classList.add('e27-wechsel');
+    }
+    setInterval(weiter, TAKT);
+    [kreis, detail].forEach(function (el) {
+      el.addEventListener('mouseenter', function () { drueber = true; });
+      el.addEventListener('mouseleave', function () { drueber = false; });
+      el.addEventListener('focusin', function () { drueber = true; });
+      el.addEventListener('focusout', function () { drueber = false; });
+    });
+    function ruhe() { ruheBis = Date.now() + PAUSE_NACH_KLICK; detail.setAttribute('aria-live', 'polite'); }
+    kreis.addEventListener('click', ruhe);
+    document.querySelector('.e27-ziele').addEventListener('click', ruhe);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; }, { threshold: 0.35 }).observe(kreis);
+    } else { sichtbar = true; }
+  })();
 
   // Empfehlungslinks: VOLTAG (Stromtarife & Speicher) und Novaro (Geldkreislauf & Cashback) laufen über den Link
   // des Mitglieds, das empfohlen hat (?ref=… oder persönliche Landingpage, gemerkt von werber.js), sonst über OIKANIA.
