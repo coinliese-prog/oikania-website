@@ -761,7 +761,7 @@ function renderResult(){
   saveForm();
   const ev = evaluate(toAnswers(S.sel)), B = ev.bafa, I = ev.inqa;
   if (S.sent) return renderDone();
-  const bAmt = `<div class="amount"><span class="big">bis ${fmt(B.max||2800)}</span><span class="small">${B.rate||"50–80"} % Zuschuss je Vorhaben, bis zu 2 Vorhaben pro Jahr und 5 insgesamt.</span></div>`;
+  const bAmt = `<div class="amount"><span class="big">bis ${fmt(B.max||2800)}</span><span class="small">${B.rate||"50–80"} % Zuschuss je Vorhaben, bis zu 2 Vorhaben pro Jahr und 3 insgesamt.</span></div>`;
   const iAmt = `<div class="amount"><span class="big">bis ${fmt(I.max)}</span><span class="small">80 % von bis zu 12 Coaching-Tagen à max. 1.200 € netto</span></div>`;
   const head = {
     apply:{pill:"ok",pt:"Gute Aussichten",h:"Für dich ist <em>Förderung drin.</em>",p:"Dein Unternehmen erfüllt die Grundvoraussetzungen. Wir übernehmen Antrag und Abwicklung, du konzentrierst dich auf die Weiterentwicklung deines Unternehmens."},
