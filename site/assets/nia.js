@@ -1,7 +1,7 @@
 /* NIA – KI-Assistentin von OIKANIA (30.12.2026)
  * Lädt das Sprach-Widget unseres CRM-/KI-Dienstleisters erst, wenn die Besucherin / der Besucher
  * auf „Mit NIA sprechen“ klickt und zustimmt (Datenschutz: vorher keine Verbindung zum Dienstleister).
- * Die Zustimmung bleibt im Browser gespeichert (localStorage „oik_nia“), danach lädt NIA auf allen Seiten direkt.
+ * Die Zustimmung wird gespeichert (localStorage „oik_nia“). Seit 1.1.2027 zeigt NIA immer zuerst die Karte mit Text-Chat (Funktion nia-chat) und „Lieber sprechen“.
  * Widerruf: Link mit data-nia-widerruf (z. B. in datenschutz.html) oder window.oikNiaWiderruf().
  * SOFORT_LADEN = true lädt das Widget ohne vorherige Zustimmung (nur nach Rücksprache mit dem Anwalt).
  */
@@ -72,6 +72,19 @@
     '.nia-los{display:flex;width:100%;justify-content:center;align-items:center;gap:8px;border:0;border-radius:999px;padding:12px;background:#1a1f41;color:#fff;' +
     'font:700 14.5px Figtree,system-ui,sans-serif;cursor:pointer}.nia-los:hover{background:#262c5c}.nia-los svg{width:17px;height:17px}' +
     '.nia-inh small{display:block;margin-top:10px;color:#5a5f7a;font-size:11.5px;line-height:1.45}.nia-inh small a{color:#1a1f41}' +
+    '.nia-box [hidden]{display:none!important}' +
+    '.nia-verlauf{display:flex;flex-direction:column;gap:8px;max-height:min(44vh,340px);overflow:auto;margin:0 -4px;padding:0 4px}' +
+    '.nia-m{max-width:88%;padding:9px 12px;border-radius:14px;font:400 14px/1.45 Figtree,system-ui,sans-serif;word-wrap:break-word}' +
+    '.nia-m.nia{align-self:flex-start;background:#f1f2f8;color:#171b34;border-bottom-left-radius:4px}' +
+    '.nia-m.ich{align-self:flex-end;background:#1a1f41;color:#fff;border-bottom-right-radius:4px}' +
+    '.nia-m a{color:#8a5a00;font-weight:600}.nia-m.ich a{color:#e2b45e}' +
+    '.nia-tippt{display:inline-flex;gap:4px}.nia-tippt i{width:6px;height:6px;border-radius:50%;background:#8b8fa8;animation:niaTipp 1s infinite}' +
+    '.nia-tippt i:nth-child(2){animation-delay:.15s}.nia-tippt i:nth-child(3){animation-delay:.3s}@keyframes niaTipp{50%{opacity:.25}}' +
+    '.nia-form{display:flex;gap:8px;margin-top:10px}.nia-form input{flex:1;min-width:0;border:1px solid #d9dcea;border-radius:999px;padding:11px 14px;' +
+    'font:400 14.5px Figtree,system-ui,sans-serif;color:#171b34;background:#fff}.nia-form input:focus{outline:2px solid #e2b45e;border-color:transparent}' +
+    '.nia-senden{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#1a1f41;color:#fff;cursor:pointer;display:grid;place-items:center}' +
+    '.nia-senden:disabled{opacity:.5;cursor:default}.nia-senden svg{width:18px;height:18px}' +
+    '.nia-los.nia-zweit{margin-top:8px;background:#eef0f8;color:#1a1f41}.nia-los.nia-zweit:hover{background:#e2e5f3}' +
     '@media (prefers-reduced-motion:reduce){.nia-orb,.nia-welle,.nia-welle i,.nia-live,.nia-box{animation:none}}' +
     '@media print{.nia-knopf,.nia-box{display:none}}';
 
@@ -80,6 +93,28 @@
     'stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/>' +
     '<path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>';
   var THEMEN = ['Was ist OIKANIA?', 'Welche Förderung passt?', 'Was bringt Premium?', 'Wie funktioniert das Studio?'];
+  var PFEIL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+  // Text-Chat über die Supabase-Funktion nia-chat (Claude). Fehlt sie, bleibt NIA reine Sprach-Assistentin.
+  var CHAT_URL = ((window.OIKANIA_CONFIG && window.OIKANIA_CONFIG.SUPABASE_URL) || 'https://abpittlfxejcsggsbumz.supabase.co') + '/functions/v1/nia-chat';
+  var VERLAUF_KEY = 'oik_nia_chat';
+  var chatDa = null; // null = unbekannt, true/false nach dem ersten Abruf
+  function esc(t) { return String(t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function formatieren(t) {
+    return esc(t)
+      .replace(/\[([^\]]{1,80})\]\(((?:https:\/\/|\/)[^\s)]{0,200})\)/g, function (m, txt, url) {
+        var extern = /^https:/.test(url);
+        return '<a href="' + url + '"' + (extern ? ' target="_blank" rel="noopener"' : '') + '>' + txt + '</a>';
+      })
+      .replace(/\*\*([^*]{1,120})\*\*/g, '<b>$1</b>')
+      .replace(/\n/g, '<br>');
+  }
+  function verlaufLesen() { try { return JSON.parse(sessionStorage.getItem(VERLAUF_KEY)) || []; } catch (e) { return []; } }
+  function verlaufSpeichern(v) { try { sessionStorage.setItem(VERLAUF_KEY, JSON.stringify(v.slice(-20))); } catch (e) {} }
+  function themenLaden() {
+    return fetch(CHAT_URL, { method: 'GET' }).then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (d) { chatDa = true; return (d.themen && d.themen.length) ? d.themen.slice(0, 4) : THEMEN; })
+      .catch(function () { chatDa = false; return THEMEN; });
+  }
 
   function knopfZeigen() {
     var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
@@ -92,6 +127,7 @@
     knopf.innerHTML = ORB + '<span><span class="nia-n">NIA<span class="nia-ki">KI</span></span>' +
       '<span class="nia-s"><span class="nia-live"></span>KI-Assistentin · online</span></span>';
     document.body.appendChild(knopf);
+    var themen = themenLaden();
 
     knopf.addEventListener('click', function () {
       knopf.style.display = 'none';
@@ -101,20 +137,73 @@
         '<div class="nia-kopf">' + ORB + '<div><span class="nia-n">NIA<span class="nia-ki">KI</span></span>' +
         '<span class="nia-s"><span class="nia-live"></span>KI-Assistentin von OIKANIA</span></div>' +
         '<button type="button" class="nia-zu" aria-label="Schließen">×</button></div>' +
-        '<div class="nia-inh"><p>Hallo, ich bin NIA! Ich beantworte deine Fragen per Sprache, rund um die Uhr. Frag mich zum Beispiel:</p>' +
-        '<div class="nia-chips">' + THEMEN.map(function (t) { return '<button type="button">' + t + '</button>'; }).join('') + '</div>' +
+        '<div class="nia-inh"><div class="nia-verlauf" aria-live="polite"></div>' +
+        '<div class="nia-chips"></div>' +
+        '<form class="nia-form" hidden><input type="text" maxlength="600" placeholder="Schreib mir deine Frage …" aria-label="Deine Frage an NIA">' +
+        '<button type="submit" class="nia-senden" aria-label="Frage senden">' + PFEIL + '</button></form>' +
         '<button type="button" class="nia-los">' + MIKRO + 'Jetzt mit NIA sprechen</button>' +
-        '<small>Beim Start wird NIA von unserem KI-Dienstleister geladen. Dabei werden deine IP-Adresse und im Gespräch ' +
-        'deine Sprache verarbeitet; dein Browser fragt nach dem Mikrofon. Bitte nenne keine sensiblen Daten. ' +
-        'Mehr in der <a href="/datenschutz.html#nia">Datenschutzerklärung</a>.</small></div>';
+        '<small class="nia-hinweis"></small></div>';
       document.body.appendChild(box);
-      box.querySelector('.nia-los').focus();
+      var verlaufEl = box.querySelector('.nia-verlauf'), chips = box.querySelector('.nia-chips'),
+        form = box.querySelector('.nia-form'), feld = form.querySelector('input'), senden = form.querySelector('.nia-senden'),
+        sprechen = box.querySelector('.nia-los'), hinweis = box.querySelector('.nia-hinweis');
+      var verlauf = verlaufLesen(), laeuft = false;
+
+      function blase(rolle, text, html) {
+        var d = document.createElement('div'); d.className = 'nia-m ' + rolle;
+        d.innerHTML = html ? text : formatieren(text);
+        verlaufEl.appendChild(d); verlaufEl.scrollTop = verlaufEl.scrollHeight; return d;
+      }
+      function zeichnen() {
+        verlaufEl.innerHTML = '';
+        blase('nia', chatDa ? 'Hallo, ich bin NIA! Schreib mir deine Frage oder sprich mit mir. Häufig gefragt:'
+          : 'Hallo, ich bin NIA! Ich beantworte deine Fragen per Sprache, rund um die Uhr. Frag mich zum Beispiel:');
+        verlauf.forEach(function (m) { blase(m.rolle, m.text); });
+      }
+      function hinweisSetzen() {
+        hinweis.innerHTML = (chatDa ? 'Deine geschriebenen Fragen beantwortet unser KI-Dienstleister; die Frage wird ohne Namen gespeichert, ' +
+          'damit wir häufige Themen zeigen können. ' : '') +
+          'Beim Sprechen wird NIA von unserem KI-Dienstleister geladen; dabei werden deine IP-Adresse und im Gespräch deine Sprache verarbeitet, ' +
+          'dein Browser fragt nach dem Mikrofon. Bitte nenne keine sensiblen Daten. Mehr in der <a href="/datenschutz.html#nia">Datenschutzerklärung</a>.';
+      }
+      function fragen(text, klick) {
+        text = String(text || '').trim(); if (!text || laeuft) return;
+        if (!chatDa) { sprachStart(); return; }
+        laeuft = true; senden.disabled = true; chips.hidden = true;
+        blase('ich', text);
+        var tippt = blase('nia', '<span class="nia-tippt" aria-label="NIA schreibt"><i></i><i></i><i></i></span>', true);
+        var vorher = verlauf.slice(-8);
+        verlauf.push({ rolle: 'ich', text: text });
+        fetch(CHAT_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ frage: text, verlauf: vorher, klick: !!klick }) })
+          .then(function (r) { return r.json(); })
+          .then(function (d) { return d.antwort || d.fehler || 'Das hat leider nicht geklappt.'; })
+          .catch(function () { return 'Ich bin gerade nicht erreichbar. Versuch es bitte gleich noch einmal, oder schreib an info@oikania.com.'; })
+          .then(function (antwort) {
+            tippt.remove(); blase('nia', antwort);
+            verlauf.push({ rolle: 'nia', text: antwort }); verlaufSpeichern(verlauf);
+            laeuft = false; senden.disabled = false; feld.focus();
+          });
+      }
+      function sprachStart() { speichern(true); box.remove(); knopf.remove(); laden(); }
       function zu() { box.remove(); knopf.style.display = ''; knopf.focus(); }
-      function los() { speichern(true); box.remove(); knopf.remove(); laden(); }
+
+      zeichnen(); hinweisSetzen();
+      themen.then(function (liste) {
+        zeichnen(); hinweisSetzen();
+        chips.innerHTML = liste.map(function (t) { return '<button type="button">' + esc(t) + '</button>'; }).join('');
+        chips.hidden = chatDa && verlauf.length > 0;
+        if (chatDa) {
+          form.hidden = false;
+          sprechen.classList.add('nia-zweit'); sprechen.innerHTML = MIKRO + 'Lieber sprechen';
+          feld.focus();
+        } else { sprechen.focus(); }
+      });
       box.querySelector('.nia-zu').addEventListener('click', zu);
       box.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
-      box.querySelector('.nia-los').addEventListener('click', los);
-      [].forEach.call(box.querySelectorAll('.nia-chips button'), function (b) { b.addEventListener('click', los); });
+      sprechen.addEventListener('click', sprachStart);
+      chips.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) fragen(b.textContent, true); });
+      form.addEventListener('submit', function (e) { e.preventDefault(); var t = feld.value; feld.value = ''; fragen(t, false); });
     });
   }
 
@@ -154,6 +243,7 @@
     new MutationObserver(bald).observe(document.documentElement, { childList: true, subtree: true });
   }
 
-  function start() { (SOFORT_LADEN || gespeichert()) ? laden() : knopfZeigen(); }
+  // Seit 1.1.2027 immer zuerst unsere Karte (Text-Chat + Sprechen); SOFORT_LADEN lädt das Sprach-Widget direkt.
+  function start() { SOFORT_LADEN ? laden() : knopfZeigen(); }
   document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start();
 })();
