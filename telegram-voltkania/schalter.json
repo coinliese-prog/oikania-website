@@ -1,0 +1,7 @@
+{
+  "aktiv": true,
+  "news_aktiv": true,
+  "strompreis_aktiv": true,
+  "infoabend_aktiv": true,
+  "hinweis": "Schalter für den Telegram-Kanal @voltag_oikania (Voltkania). aktiv=false stoppt alles; die anderen stoppen nur News, Strompreis bzw. Infoabend. Wird vor jedem Post gelesen."
+}
