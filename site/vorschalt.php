@@ -59,6 +59,11 @@ $vorschau = isset($_COOKIE['oik_vorschau']) && hash_equals(OIK_VORSCHAU, (string
 if ($z['modus'] === 'aus' || $z['phase'] === 'geplant' || $vorschau) oik_original($datei, $gueltig);
 
 header('X-Robots-Tag: noindex, nofollow');
+// Sicherheits-Header wie in .htaccess (gehen bei PHP-Seiten hinter der Vorschaltung sonst verloren)
+header('X-Content-Type-Options: nosniff');
+header('X-Frame-Options: SAMEORIGIN');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: camera=(), microphone=(self "https://app.structura-os.com"), autoplay=(self "https://app.structura-os.com"), screen-wake-lock=(self "https://app.structura-os.com"), geolocation=(), payment=()');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
 if ($z['modus'] === 'wartung') {
