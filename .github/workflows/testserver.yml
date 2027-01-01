@@ -73,7 +73,12 @@ jobs:
           # (.ht*-Dateien liefert der Server nicht aus). Hochgeladen wird nur, wenn dieser Commit im
           # neuen Stand enthalten ist. So überschreibt ein alter Branch (z. B. ein veraltetes main) nie die Live-Seite.
           NEU=$(git rev-parse HEAD)
-          ALT=$(run "cat $ZIEL/.htstand" 2>/dev/null | tr -dc '0-9a-f' | head -c 40 || true)
+          ALT=''
+          if run "cls -1a $ZIEL/" | sed 's#.*/##' | grep -qx '.htstand'; then
+            rm -f /tmp/htstand-alt
+            timeout 60 lftp --env-password -u "$SFTP_BENUTZER" "sftp://$HOST" -e "$OPTS; get $ZIEL/.htstand -o /tmp/htstand-alt; bye"
+            ALT=$(tr -dc '0-9a-f' < /tmp/htstand-alt | head -c 40)
+          fi
           if [ -n "$ALT" ]; then
             echo "Live-Stand: $ALT, neuer Stand: $NEU"
             if ! git cat-file -e "$ALT^{commit}" 2>/dev/null || ! git merge-base --is-ancestor "$ALT" "$NEU"; then
