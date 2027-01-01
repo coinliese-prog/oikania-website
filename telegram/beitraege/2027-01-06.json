@@ -1,0 +1,12 @@
+{
+  "typ": "foto",
+  "format": "Praxis-Tipp",
+  "bild": "2027-01-06.jpg",
+  "bild_vorlage": {
+    "foto": "entwurf-2027-hero.webp",
+    "etikett": "Tipp der Woche",
+    "spruch": "8 KI-Tools.<br><em>Null Euro.</em>",
+    "frage": "Unser Neujahrsgeschenk, nur bis 15. Januar."
+  },
+  "text": "<b>Tipp der Woche: 8 KI-Tools, die dir Arbeit abnehmen.</b> 🎁\n\nTexte, Ideen, Planung: Zum Start ins neue Jahr schenken wir dir den Zugang zu 8 KI-Tools im OIKANIA-Portal. Kostenfrei, ohne Haken, nur bis 15. Januar.\n\n👉 Hier kostenlos registrieren:\n{{link}}/login.html?registrieren\n\nSchon dabei? Dann sag uns mit einem 🔥, welches Tool du als Erstes ausprobierst."
+}
