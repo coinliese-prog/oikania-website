@@ -152,7 +152,7 @@ html body footer a { color: var(--on-stage) !important; }
 <div id="ungueltig" hidden><h1>Link nicht gültig</h1><p>Dieser Bestätigungslink ist ungültig oder unvollständig. Bitte melde dich auf der <a href="index.html#infoabend">Startseite</a> einfach noch einmal an.</p></div>
 <div id="fehler" hidden><h1>Fast geschafft</h1><p>Deine Adresse ist bestätigt, aber die Einladung konnte gerade nicht verschickt werden. Bitte schreib uns kurz an <a href="mailto:info@oikania.com">info@oikania.com</a>, dann schicken wir sie dir direkt.</p></div>
 <p style="margin-top:28px"><a href="index.html">Zur Startseite</a> · <a href="mitglieder.html">Mitglieder entdecken</a></p>
-</div></div></main><footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© 2026 MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
+</div></div></main><footer class="ok-fuss"><div class="ok-fuss-wrap"><div class="ok-fuss-marke"><img src="assets/oikania-logo-2026.png" alt="" width="36" height="36"><b>OIKANIA</b><span>Gemeinsam Zukunft gestalten</span><small>© <span data-oik-jahr>2027</span> MIND ENERGY INC.</small></div><nav class="ok-fuss-spalten" aria-label="Fußzeile"><div><strong>Hilfe &amp; Kontakt</strong><a href="faq.html">FAQ</a><a href="mailto:info@oikania.com">Kontakt</a></div><div><strong>Rechtliches</strong><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="agb.html">AGB</a></div><div><strong>Vertrag</strong><a href="widerruf.html">Widerruf</a><a href="kuendigung.html">Verträge hier kündigen</a></div></nav></div></footer>
 <script>
 (function () {
   var st = new URLSearchParams(location.search).get('status');
@@ -163,4 +163,5 @@ html body footer a { color: var(--on-stage) !important; }
 <script>/*__ok_menu_zu*/document.addEventListener("click",function(e){var d=document.querySelector(".ok-menu");if(d&&d.open&&(!d.contains(e.target)||e.target.closest(".ok-panel a")))d.open=false;});</script>
 <script src="assets/studio-hinweis.js?v=20261230-ck1"></script>
 <script src="/assets/nia.js?v=20270101-2" defer></script>
+<script>document.querySelectorAll("[data-oik-jahr]").forEach(function(e){e.textContent=new Date().getFullYear()})</script>
 </body></html>
