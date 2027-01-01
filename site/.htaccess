@@ -48,5 +48,5 @@ RedirectMatch 403 ^/daten(/|$)
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   # Mikrofon nur für die eigene Seite und NIA (KI-Assistentin, 30.12.2026)
-  Header always set Permissions-Policy "camera=(), microphone=(self \"https://app.structura-os.com\"), geolocation=(), payment=()"
+  Header always set Permissions-Policy "camera=(), microphone=(self \"https://app.structura-os.com\"), autoplay=(self \"https://app.structura-os.com\"), screen-wake-lock=(self \"https://app.structura-os.com\"), geolocation=(), payment=()"
 </IfModule>
