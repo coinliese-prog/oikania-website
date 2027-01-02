@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2027-01-02T06:51+01:00",
+ "aktualisiert": "2027-01-02T08:08+01:00",
  "kanal": "@voltag_oikania",
  "kanal_link": "https://t.me/voltag_oikania",
  "schalter": {
@@ -17,7 +17,7 @@
     "nr": 1,
     "titel": "☀️ Strom-Bilanz 2026: Solar überholt die Kohle",
     "link": "https://t.me/heise_online/30443",
-    "status": "geplant"
+    "status": "gepostet"
    }
   ]
  },
@@ -44,6 +44,11 @@
   }
  ],
  "letzte_posts": [
+  {
+   "zeit": "2027-01-02T08:08+01:00",
+   "art": "news",
+   "titel": "☀️ Strom-Bilanz 2026: Solar überholt die Kohle"
+  },
   {
    "zeit": "2027-01-01T17:53+01:00",
    "art": "strompreis",
