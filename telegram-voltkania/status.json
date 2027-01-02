@@ -1,5 +1,5 @@
 {
- "aktualisiert": "2027-01-01T20:54+01:00",
+ "aktualisiert": "2027-01-02T06:51+01:00",
  "kanal": "@voltag_oikania",
  "kanal_link": "https://t.me/voltag_oikania",
  "schalter": {
@@ -9,10 +9,17 @@
   "infoabend_aktiv": true
  },
  "heute": {
-  "datum": "2027-01-01",
-  "strompreis_fuer_morgen": "gepostet",
+  "datum": "2027-01-02",
+  "strompreis_fuer_morgen": "offen (18 Uhr)",
   "infoabend": "heute nicht",
-  "news": []
+  "news": [
+   {
+    "nr": 1,
+    "titel": "☀️ Strom-Bilanz 2026: Solar überholt die Kohle",
+    "link": "https://t.me/heise_online/30443",
+    "status": "geplant"
+   }
+  ]
  },
  "zeitplan": [
   {
