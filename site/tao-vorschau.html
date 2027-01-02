@@ -239,12 +239,22 @@ section[id] { scroll-margin-top: 140px; }
 .angebot .btn-ghost { color: var(--ink); }
 .stufen-fine { margin-top: 16px; font-size: 14px; color: var(--muted); }
 
-.angebot { position: relative; overflow: hidden; }
-.angebot .foerder-band { position: absolute; top: 34px; right: -54px; width: 220px; transform: rotate(45deg); text-align: center; padding: 6px 0; background: linear-gradient(90deg, #2f7a62, #3c9a7b); color: #fff; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 6px 16px rgba(20,60,45,.25); text-decoration: none; }
-.angebot .foerder-band:hover { filter: brightness(1.08); }
-.angebot .stufe-tag { margin-right: 80px; }
+.angebot { position: relative; }
+.foerder-ecke { position: absolute; top: -9px; right: -9px; width: 200px; height: 200px; overflow: hidden; z-index: 2; text-decoration: none; }
+.foerder-ecke::before, .foerder-ecke::after { content: ""; position: absolute; z-index: -1; border: 5px solid #7a4f12; border-top-color: transparent; border-right-color: transparent; }
+.foerder-ecke::before { top: 0; left: 22px; }
+.foerder-ecke::after { bottom: 22px; right: 0; }
+.foerder-band { position: absolute; left: -18px; top: 60px; width: 300px; transform: rotate(45deg); display: block; text-align: center; padding: 9px 0 8px; font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #2b1a04; text-shadow: 0 1px 0 rgba(255,255,255,.45);
+  background: linear-gradient(180deg, #ffe7a8 0%, #f2c15a 38%, #d69a2e 62%, #b9822c 100%);
+  box-shadow: 0 8px 18px rgba(90,55,10,.38), 0 2px 4px rgba(90,55,10,.35), inset 0 1px 0 rgba(255,255,255,.7), inset 0 -2px 0 rgba(122,79,18,.45); }
+.foerder-band::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255,255,255,.55) 45%, transparent 60%); background-size: 250% 100%; animation: glanz 4s ease-in-out infinite; }
+@keyframes glanz { 0%, 60% { background-position: 150% 0; } 100% { background-position: -100% 0; } }
+@media (prefers-reduced-motion: reduce) { .foerder-band::after { animation: none; } }
+.foerder-ecke:hover .foerder-band { filter: brightness(1.06); }
+.angebot .stufe-tag { margin-right: 110px; }
+.angebot h3 { padding-right: 40px; }
 .foerder-fuss { margin-top: 10px; font-size: 14px; color: var(--muted); }
-.foerder-fuss a { color: #2f7a62; font-weight: 600; }
+.foerder-fuss a { color: var(--brass); font-weight: 600; }
 .vorschau-band { background: #b9822c; color: #1a1407; text-align: center; font-weight: 600; font-size: 14px; padding: 8px 16px; }
 @media (max-width: 980px) { .angebote { grid-template-columns: 1fr; } }
 
@@ -572,7 +582,7 @@ section[id] { scroll-margin-top: 140px; }
       </div>
       <div class="angebote">
         <article class="angebot">
-          <a class="foerder-band" href="foerder-check.html" title="Förderung im Förder-Check prüfen">Förderfähig*</a>
+          <a class="foerder-ecke" href="foerder-check.html" title="Förderung im Förder-Check prüfen"><span class="foerder-band">Bis zu 80 % förderfähig*</span></a>
           <span class="stufe-tag">Discovery</span>
           <h3>Entdecke, was <em>in dir steckt.</em></h3>
           <p class="preis">699 € <small>einmalig, zzgl. MwSt.</small></p>
@@ -584,7 +594,7 @@ section[id] { scroll-margin-top: 140px; }
           <a class="btn btn-gold" href="tao-discovery.html">Mein Expertenteam zusammenstellen <span aria-hidden="true">→</span></a>
         </article>
         <article class="angebot">
-          <a class="foerder-band" href="foerder-check.html" title="Förderung im Förder-Check prüfen">Förderfähig*</a>
+          <a class="foerder-ecke" href="foerder-check.html" title="Förderung im Förder-Check prüfen"><span class="foerder-band">Bis zu 80 % förderfähig*</span></a>
           <span class="stufe-tag">Evolution</span>
           <h3>Entwickle dich <em>weiter.</em></h3>
           <p class="preis">3.500 € <small>zzgl. MwSt.</small></p>
@@ -597,7 +607,7 @@ section[id] { scroll-margin-top: 140px; }
           <a class="btn btn-ghost" href="https://calendly.com/oikania" rel="noopener">Beratung vereinbaren</a>
         </article>
         <article class="angebot">
-          <a class="foerder-band" href="foerder-check.html" title="Förderung im Förder-Check prüfen">Förderfähig*</a>
+          <a class="foerder-ecke" href="foerder-check.html" title="Förderung im Förder-Check prüfen"><span class="foerder-band">Bis zu 80 % förderfähig*</span></a>
           <span class="stufe-tag">Mastery</span>
           <h3>Gestalte dein Leben <em>neu.</em></h3>
           <p class="preis">7.000 € <small>zzgl. MwSt.</small></p>
@@ -610,7 +620,7 @@ section[id] { scroll-margin-top: 140px; }
           <a class="btn btn-ghost" href="https://calendly.com/oikania" rel="noopener">Beratung vereinbaren</a>
         </article>
       </div>
-      <p class="foerder-fuss">* Für Unternehmen kann eine Förderung der Beratungskosten möglich sein, zum Beispiel über das BAFA. Ob es bei dir passt, zeigt der kostenlose <a href="foerder-check.html">Förder-Check</a>. Keine Förderzusage.</p>
+      <p class="foerder-fuss">* Für Unternehmen kann eine Förderung der Beratungskosten möglich sein, zum Beispiel über das BAFA mit bis zu 80 % je nach Standort. Ob es bei dir passt, zeigt der kostenlose <a href="foerder-check.html">Förder-Check</a>. Keine Förderzusage.</p>
       <p class="stufen-fine">Die Angebote richten sich ausschließlich an Unternehmer und Selbstständige, alle Preise zzgl. gesetzlicher MwSt. Umfang und Dauer von Evolution und Mastery legen wir im kostenlosen Beratungsgespräch gemeinsam fest.</p>
       <div class="sub-head" id="tiefer">
         <span class="label">Für Unternehmer</span>
