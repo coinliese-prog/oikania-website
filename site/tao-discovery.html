@@ -445,10 +445,10 @@ section[id] { scroll-margin-top: 140px; }
 <main id="inhalt">
   <section class="hero hero-disc" id="oben">
     <div class="wrap">
-      <span class="label">TAO 365 · Discovery</span>
+      <span class="label">TAO 365 · Discovery · für Unternehmer und Selbstständige</span>
       <h1>Entdecke, was <em>in dir steckt.</em></h1>
       <p class="lead">Fünf Menschen. Fünf persönliche Stunden. Neue Perspektiven für dein Leben und dein Unternehmen.</p>
-      <p class="disc-preis">831,81 € <small>einmalig, inkl. 19 % MwSt.</small></p>
+      <p class="disc-preis">699 € <small>einmalig, zzgl. MwSt.</small></p>
       <div class="hero-actions">
         <a class="btn btn-gold" href="#team">Mein Expertenteam zusammenstellen <span aria-hidden="true">→</span></a>
       </div>
@@ -497,9 +497,9 @@ section[id] { scroll-margin-top: 140px; }
         <p class="label">Dein Discovery-Team</p>
         <ol id="teamListe"></ol>
         <p class="zaehler" id="teamZahl">0 von 5 gewählt</p>
-        <p class="disc-preis">831,81 € <small>inkl. 19 % MwSt.</small></p>
+        <p class="disc-preis">699 € <small>zzgl. MwSt.</small></p>
         <a class="btn btn-gold" id="teamAnfrage" href="#team" aria-disabled="true">Verbindlich anfragen <span aria-hidden="true">→</span></a>
-        <p class="fine">Du bekommst von uns eine Bestätigung mit den nächsten Schritten. Informationen zu deinem <a href="widerruf.html">Widerrufsrecht</a>.</p>
+        <p class="fine">Du bekommst von uns eine Bestätigung mit den nächsten Schritten. Angebot ausschließlich für Unternehmer und Selbstständige, Preis zzgl. gesetzlicher MwSt.</p>
       </aside>
     </div>
   </section>
@@ -539,7 +539,7 @@ section[id] { scroll-margin-top: 140px; }
     var a = document.getElementById('teamAnfrage');
     if (gewaehlt.length === Math.min(TEAM, EXPERTEN.length)) {
       a.setAttribute('aria-disabled', 'false');
-      a.href = 'mailto:info@oikania.com?subject=' + encodeURIComponent('Anfrage TAO 365 Discovery') + '&body=' + encodeURIComponent('Hallo OIKANIA-Team,\n\nich möchte TAO 365 Discovery (831,81 € inkl. MwSt.) buchen. Mein Expertenteam:\n' + gewaehlt.map(function (i) { return '- ' + EXPERTEN[i].name; }).join('\n') + '\n\nMein Name:\nMeine Telefonnummer:\n');
+      a.href = 'mailto:info@oikania.com?subject=' + encodeURIComponent('Anfrage TAO 365 Discovery') + '&body=' + encodeURIComponent('Hallo OIKANIA-Team,\n\nich möchte TAO 365 Discovery (699 € zzgl. MwSt.) buchen. Mein Expertenteam:\n' + gewaehlt.map(function (i) { return '- ' + EXPERTEN[i].name; }).join('\n') + '\n\nMein Name:\nMeine Telefonnummer:\n');
     } else { a.setAttribute('aria-disabled', 'true'); a.href = '#team'; }
   }
   box.addEventListener('click', function (ev) {
